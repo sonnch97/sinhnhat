@@ -1,0 +1,26 @@
+.album-demo-badge { width: fit-content; max-width: 100%; margin: -12px auto 14px; padding: 6px 15px; border-radius: 30px; background: #f9e4ec; border: 1px dashed #e8b6ca; color: #9e506e; font-size: 10px; text-align: center; }
+.album-count { color: #987b87; font-size: 10px; text-align: center; margin-bottom: 32px; min-height: 18px; }
+.filter .filter-count { font: inherit; font-size: 9px; margin-left: 5px; opacity: .8; }
+.album-pagination { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 36px; min-height: 53px; }
+.album-more { background: #f9e4ec; color: #a54469; border: 1px solid #e7bdcd; min-width: 205px; box-shadow: 0 4px 0 #f4d7e1; }
+.album-more:hover { background: #f4d6e2; box-shadow: 0 5px 0 #ecc1d2; }
+.album-more .icon { width: 17px; height: 17px; rotate: 90deg; }
+.album-end { font-size: 22px; color: #aa687f; text-align: center; }
+.memory-card { scroll-margin-top: 30px; }
+.album-empty { grid-column: 1 / -1; padding: 35px 15px; text-align: center; color: #a67a8b; font-family: var(--hand); font-size: 25px; }
+.photo-dialog-layout > img { object-fit: contain; background: #f5e9ee; }
+.photo-loading { display: block; min-height: 18px; font-size: 10px; color: #a6798a; margin-top: 12px; }
+.photo-credit { display: inline-block; max-width: 100%; overflow-wrap: anywhere; color: #977b87; font-size: 9px; line-height: 1.7; margin-top: 13px; text-decoration: underline; text-decoration-color: #d6b9c5; text-underline-offset: 3px; }
+.photo-credit:hover { color: var(--pink-dark); }
+.demo-tools { margin-top: 18px; }
+@media(max-width:600px) {
+  .album-demo-badge { font-size: 9px; padding: 5px 12px; margin-top: -7px; }
+  .album-count { font-size: 9px; margin-bottom: 27px; }
+  .filter .filter-count { font-size: 8px; margin-left: 2px; }
+  .filters { gap: 1px; }
+  .filter { padding-inline: 9px; }
+  .album-pagination { margin-top: 28px; }
+  .album-end { font-size: 20px; }
+  .photo-credit { font-size: 8px; }
+}
+@media(max-width:360px) { .filter { font-size: 8px; padding-inline: 7px; } }

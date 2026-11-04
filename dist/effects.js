@@ -69,6 +69,7 @@
       revealObserver.observe(element);
     });
   }
+  function forget(elements) { elements.forEach(element => revealObserver?.unobserve(element)); }
   observe(document.querySelectorAll('.section-heading, .album-toolbar, .zoro-note, .wish-copy, .cake-stage, .letter-intro, .letter-paper, .hug-section'));
   const hero = $('.hero');
   const art = $('.hero-art');
@@ -234,5 +235,5 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) { disposed = false; restartDust(); }
   });
-  window.BirthdayMotion = { openDialog, closeDialog, photo, observe, wish };
+  window.BirthdayMotion = { openDialog, closeDialog, photo, observe, forget, wish };
 })();

@@ -1,6 +1,7 @@
 // Thay nội dung và đường dẫn ảnh ở đây. Ảnh thật đặt trong dist/assets/memories/.
 window.BIRTHDAY = {
   recipient: 'Hà M',
+  demo100: true, // Đổi thành false để quay về 6 hình minh họa ban đầu.
   memories: [
     { id: 'smile', category: 'smiles', image: 'assets/memory-cat.svg', title: 'Nụ cười này, cất lại nhé.', tag: 'một chút đáng yêu', note: 'Ở đây sẽ là một tấm ảnh Hà M cười thật tươi. Và một câu chuyện nhỏ mà chỉ bạn mới biết. Một ngày bình thường cũng có thể trở thành kỷ niệm rất quý.' },
     { id: 'flowers', category: 'days', image: 'assets/memory-flowers.svg', title: 'Một ngày dịu dàng như thế.', tag: 'những ngày xinh xắn', note: 'Dành chỗ này cho một ngày thật đẹp của Hà M: một bó hoa, một chuyến đi, hay đơn giản là một buổi chiều có nhiều niềm vui.' },

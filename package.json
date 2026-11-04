@@ -1,8 +1,8 @@
 {
   "name": "ha-m-birthday",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Một chiếc hộp sinh nhật dành riêng cho Hà M",
-  "scripts": { "dev": "node serve.mjs", "check": "node --check dist/app.js && node --check dist/effects.js && node --check dist/content.js && node --check serve.mjs" },
+  "scripts": { "dev": "node serve.mjs", "check": "node --check dist/app.js && node --check dist/effects.js && node --check dist/content.js && node --check dist/demo-photos.js && node --check serve.mjs" },
   "engines": { "node": ">=20" }
 }
