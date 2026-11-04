@@ -2,6 +2,8 @@
 
 Website tĩnh, không cần tài khoản hay đăng nhập để xem. Thiết kế màu hồng, mèo minh họa tự vẽ, album Polaroid, góc mèo hóa trang Zoro, bánh sinh nhật có thể tắt/thắp nến và giai điệu hộp nhạc tự tổng hợp.
 
+Hiệu ứng trong `dist/effects.css` và `dist/effects.js`: ánh hồng chuyển sắc, sao lấp lánh, mèo và ảnh đung đưa, chiều sâu theo con trỏ, nội dung hiện dần khi cuộn, hộp thoại mở/đóng mềm, chuyển ảnh, ngọn nến lung linh và khói khi tắt nến. Bụi sao giới hạn 30 khung hình/giây và giảm số lượng trên điện thoại. Các hiệu ứng tuân theo `prefers-reduced-motion`; chuyển động nền dừng khi tab bị ẩn. Không dùng thêm thư viện.
+
 ## Chạy tại máy
 
 ```powershell

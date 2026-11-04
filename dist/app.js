@@ -4,6 +4,9 @@
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = window.BirthdayMotion;
+  const openDialog = dialog => motion ? motion.openDialog(dialog) : dialog.showModal();
+  const closeDialog = dialog => motion ? motion.closeDialog(dialog) : Promise.resolve(dialog.close());
   let memories = content.memories.map(item => ({ ...item }));
   let filter = 'all';
   let photoIndex = 0;
@@ -62,11 +65,12 @@
       card.addEventListener('click', () => {
         photoIndex = index;
         updatePhoto();
-        $('#photo-dialog').showModal();
+        openDialog($('#photo-dialog'));
       });
       fragment.append(card);
     });
     grid.replaceChildren(fragment);
+    motion?.observe(grid.querySelectorAll('.memory-card'));
   }
   function setFilter(value) {
     filter = value;
@@ -78,7 +82,7 @@
     renderMemories();
   }
   $$('.filter').forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
-  function updatePhoto() {
+  function updatePhoto(direction = 0) {
     const list = visibleMemories();
     if (!list.length) return;
     photoIndex = (photoIndex + list.length) % list.length;
@@ -89,30 +93,32 @@
     $('#photo-dialog-tag').textContent = item.tag;
     $('#photo-dialog-note').textContent = item.note;
     $('#photo-counter').textContent = `${photoIndex + 1} / ${list.length}`;
+    if (direction && $('#photo-dialog').open) motion?.photo(direction);
   }
-  $('#prev-photo').addEventListener('click', () => { photoIndex--; updatePhoto(); });
-  $('#next-photo').addEventListener('click', () => { photoIndex++; updatePhoto(); });
+  $('#prev-photo').addEventListener('click', () => { photoIndex--; updatePhoto(-1); });
+  $('#next-photo').addEventListener('click', () => { photoIndex++; updatePhoto(1); });
   $('#photo-dialog').addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') { event.preventDefault(); photoIndex--; updatePhoto(); }
-    if (event.key === 'ArrowRight') { event.preventDefault(); photoIndex++; updatePhoto(); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); photoIndex--; updatePhoto(-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); photoIndex++; updatePhoto(1); }
   });
   $$('dialog').forEach(dialog => {
-    dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
+    dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeDialog(dialog)));
+    dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(dialog); });
     dialog.addEventListener('click', event => {
       const rect = dialog.getBoundingClientRect();
-      if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+      if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) closeDialog(dialog);
     });
   });
   $('#gift-dialog').setAttribute('aria-label', 'Một món quà dành riêng cho Hà M');
   $('#photo-dialog').setAttribute('aria-labelledby', 'photo-dialog-title');
   $('#zoro-dialog').setAttribute('aria-label', 'Mèo M phiên bản Zoro');
-  $('#open-gift').addEventListener('click', () => $('#gift-dialog').showModal());
-  $('#start-journey').addEventListener('click', () => {
-    $('#gift-dialog').close();
+  $('#open-gift').addEventListener('click', () => openDialog($('#gift-dialog')));
+  $('#start-journey').addEventListener('click', async () => {
+    await closeDialog($('#gift-dialog'));
     $('#memories').scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
     celebrate(75);
   });
-  const showZoro = () => $('#zoro-dialog').showModal();
+  const showZoro = () => openDialog($('#zoro-dialog'));
   $('#meet-zoro').addEventListener('click', showZoro);
   $('#secret-star').addEventListener('click', showZoro);
   content.letter.forEach(text => {
@@ -160,6 +166,7 @@
       $('#make-wish').lastChild.textContent = ' Thắp nến lần nữa';
       $('#wish-message').textContent = content.wishes[wishCount++ % content.wishes.length];
       $('#wish-message').classList.add('wished');
+      motion?.wish($('#cake-art'), $('#wish-message'));
       celebrate(130);
     } else {
       candlesLit = true;
@@ -203,23 +210,54 @@
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const colors = ['#de7a9c', '#efb6c8', '#e9bd73', '#a8b68c', '#b98fae'];
-    const pieces = Array.from({ length: count }, () => ({ x: width * (.2 + Math.random() * .6), y: height * .3, vx: (Math.random() - .5) * 12, vy: -5 - Math.random() * 8, angle: Math.random() * 6, spin: (Math.random() - .5) * .15, color: colors[Math.floor(Math.random() * colors.length)], size: 4 + Math.random() * 5 }));
+    const colors = ['#dc7a9f', '#efb5cd', '#dfb570', '#c9a4c0', '#e8c9a0'];
+    const pieces = Array.from({ length: Math.min(count, width < 600 ? 82 : 130) }, (_, index) => ({
+      x: width * (.25 + Math.random() * .5), y: height * .36,
+      vx: (Math.random() - .5) * 8, vy: -3 - Math.random() * 6,
+      angle: Math.random() * 6, spin: (Math.random() - .5) * .085,
+      color: colors[index % colors.length], size: 4 + Math.random() * 5,
+      shape: index % 6 === 0 ? 'heart' : index % 3 === 0 ? 'star' : 'ribbon',
+      phase: Math.random() * Math.PI * 2
+    }));
     const start = performance.now();
     let previous = start;
     function frame(now) {
       const step = Math.min((now - previous) / 16.67, 2);
       previous = now;
       ctx.clearRect(0, 0, width, height);
-      const progress = (now - start) / 3400;
-      if (progress > 1) return;
-      ctx.globalAlpha = progress > .7 ? (1 - progress) / .3 : 1;
+      const progress = (now - start) / 4400;
+      if (progress > 1 || document.hidden || reduced.matches) return;
+      ctx.globalAlpha = progress > .72 ? (1 - progress) / .28 : 1;
       pieces.forEach(piece => {
-        piece.vy += .15 * step;
+        piece.vy += .095 * step;
+        piece.vx *= Math.pow(.995, step);
         piece.x += piece.vx * step;
         piece.y += piece.vy * step;
         piece.angle += piece.spin * step;
-        ctx.save();ctx.translate(piece.x, piece.y);ctx.rotate(piece.angle);ctx.fillStyle = piece.color;ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * .55);ctx.restore();
+        ctx.save();
+        ctx.translate(piece.x + Math.sin(progress * 8 + piece.phase) * 9, piece.y);
+        ctx.rotate(piece.angle);
+        ctx.fillStyle = piece.color;
+        const size = piece.size;
+        if (piece.shape === 'heart') {
+          ctx.beginPath();ctx.moveTo(0, size * .55);
+          ctx.bezierCurveTo(-size * 1.4, -size * .2, -size * .55, -size, 0, -size * .35);
+          ctx.bezierCurveTo(size * .55, -size, size * 1.4, -size * .2, 0, size * .55);
+          ctx.fill();
+        } else if (piece.shape === 'star') {
+          ctx.beginPath();
+          for (let tip=0; tip<8; tip++) {
+            const radius = tip % 2 ? size * .25 : size;
+            const angle = tip * Math.PI / 4;
+            if (tip === 0) ctx.moveTo(Math.cos(angle)*radius, Math.sin(angle)*radius);
+            else ctx.lineTo(Math.cos(angle)*radius, Math.sin(angle)*radius);
+          }
+          ctx.closePath();ctx.fill();
+        } else {
+          ctx.scale(1, Math.max(.25, Math.abs(Math.cos(progress * 12 + piece.phase))));
+          ctx.fillRect(-size / 2, -size / 2, size, size * .55);
+        }
+        ctx.restore();
       });
       celebrationFrame = requestAnimationFrame(frame);
     }
