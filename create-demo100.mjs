@@ -59,7 +59,13 @@ async function worker() {
 await Promise.all(Array.from({ length: 5 }, worker));
 const hashes = await Promise.all(memories.map(async item => createHash('sha256').update(await readFile(new URL(item.thumbnail.split('/').at(-1), output))).digest('hex')));
 if (new Set(hashes).size !== 100) throw new Error('The demo must contain 100 distinct photos');
-await writeFile(new URL('./dist/demo-photos.js', import.meta.url), '// 100 ảnh mẫu khác nhau, không phải ảnh cá nhân của Hà M.\nwindow.BIRTHDAY_DEMO100 = ' + JSON.stringify(memories, null, 2) + ';\n');
-const totals = { count: memories.length, uniqueThumbnails: new Set(hashes).size, thumbnailBytes: memories.reduce((sum,x)=>sum+x.thumbBytes,0), fullBytes: memories.reduce((sum,x)=>sum+x.fullBytes,0), initial18ThumbnailBytes: memories.slice(0,18).reduce((sum,x)=>sum+x.thumbBytes,0) };
-await writeFile(new URL('credits.json', output), JSON.stringify({ source: 'https://picsum.photos', photos: memories.map(item => ({number:item.number,...item.credit})), totals }, null, 2));
+// Spread neighboring source photos across the album, preserving each image's credit.
+const ordered = Array.from({length:100}, (_, index) => {
+  const item = memories[(index * 37 + 12) % 100];
+  const number = String(index + 1).padStart(3, '0');
+  return {...item, id:`demo-${number}`, number:index+1, title:item.title.replace(/#\d{3}$/,`#${number}`), note:item.note.replace(/số \d{3}/,`số ${number}`)};
+});
+await writeFile(new URL('./dist/demo-photos.js', import.meta.url), '// 100 ảnh mẫu khác nhau, không phải ảnh cá nhân của Hà M.\nwindow.BIRTHDAY_DEMO100 = ' + JSON.stringify(ordered, null, 2) + ';\n');
+const totals = { count: ordered.length, uniqueThumbnails: new Set(hashes).size, thumbnailBytes: ordered.reduce((sum,x)=>sum+x.thumbBytes,0), fullBytes: ordered.reduce((sum,x)=>sum+x.fullBytes,0), initial18ThumbnailBytes: ordered.slice(0,18).reduce((sum,x)=>sum+x.thumbBytes,0) };
+await writeFile(new URL('credits.json', output), JSON.stringify({ source: 'https://picsum.photos', photos: ordered.map(item => ({number:item.number,image:item.image,thumbnail:item.thumbnail,...item.credit})), totals }, null, 2));
 console.log(JSON.stringify(totals));
