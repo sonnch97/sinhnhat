@@ -2,13 +2,21 @@
 
 Website tĩnh, không cần tài khoản hay đăng nhập để xem. Thiết kế màu hồng, mèo minh họa tự vẽ, album Polaroid, góc mèo hóa trang Zoro, bánh sinh nhật có thể tắt/thắp nến và giai điệu hộp nhạc tự tổng hợp.
 
+## Bản 3.3 — cảnh bó hoa động
+
+Hành trình hiện có sáu cảnh: **Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm**. Ở cảnh bó hoa, những hạt sáng màu hồng tụ thành bó hoa rồi bó hoa đung đưa nhẹ. Nút **Cho hoa nở lại** chạy lại hiệu ứng. Ảnh bó hoa dựa sát ảnh người dùng cung cấp, có bản WebP nền trong suốt cho website và PNG dự phòng trong `dist/assets/bouquet/`.
+
+Cảnh hoạt động bằng Canvas và dừng khi chuyển cảnh hoặc ẩn tab. Người bật tùy chọn giảm chuyển động sẽ thấy bó hoa tĩnh ngay. Nhạc và thời lượng trình chiếu của cảnh bó hoa có thể chỉnh riêng như các cảnh khác; website ZIP đóng gói ảnh và hiệu ứng để chạy ngoại tuyến.
+
+EXE 3.3.0: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.3.0-Windows-x64.exe`. Mã SHA256 và báo cáo kiểm tra nằm cùng thư mục.
+
 ## Bản 3.2 — 5 bí mật và kho báu cuối
 
-Mỗi cảnh có một bất ngờ riêng: **nhặt chai thư** ở lời chào, **lật bưu thiếp** trong album, **thổi nến** để thấy ngôi sao, **mở dấu niêm phong** ở cuối lá thư và **nhận một cái ôm**. Tìm đủ 5 mảnh sẽ mở món quà cuối cùng với tên người nhận và những lời chúc lấy từ nội dung bạn đã viết; có thể rút thêm lời chúc hoặc mở lại kho báu. Thanh điều hướng cho biết đã tìm được bao nhiêu bí mật. Tất cả đều dùng được bằng chạm hoặc bàn phím và hoạt động ngoại tuyến trong website ZIP.
+Năm cảnh có một bí mật riêng: **nhặt chai thư** ở lời chào, **lật bưu thiếp** trong album, **thổi nến** để thấy ngôi sao, **mở dấu niêm phong** ở cuối lá thư và **nhận một cái ôm**. Cảnh bó hoa có hiệu ứng riêng và không làm đổi điều kiện tìm đủ 5 mảnh. Tìm đủ 5 mảnh sẽ mở món quà cuối cùng với tên người nhận và những lời chúc lấy từ nội dung bạn đã viết; có thể rút thêm lời chúc hoặc mở lại kho báu. Thanh điều hướng cho biết đã tìm được bao nhiêu bí mật. Tất cả đều dùng được bằng chạm hoặc bàn phím và hoạt động ngoại tuyến trong website ZIP.
 
 Cảnh đầu của theme Zoro được thu gọn trên điện thoại để tranh, nút **Mở quà** và chai thư cùng hiện sớm hơn. Mở project khác sẽ bắt đầu lại cuộc tìm kiếm; chuyển theme vẫn giữ những mảnh đã tìm trong lần xem hiện tại. Trải nghiệm này không thay đổi album, thư và nhạc của món quà.
 
-EXE mới: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.2.1-Windows-x64.exe`.
+EXE bản 3.2: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.2.1-Windows-x64.exe`.
 
 ## Bản 3.1 — One Piece · Zoro
 
@@ -19,7 +27,7 @@ Cả 4 tranh đều được tạo riêng bằng ImageGen, đóng gói tại `di
 
 ## Bản 3.0 — hành trình qua từng cảnh
 
-Món quà mở như một câu chuyện gồm 5 cảnh: **Lời chào → Hộp kỷ niệm → Một điều ước → Lá thư → Một cái ôm**. Chỉ cảnh hiện tại được hiển thị. Dùng **Tiếp**, **Quay lại**, các số cảnh hoặc phím mũi tên trái/phải; trên điện thoại có thể vuốt ngang ở vùng trống. Cảnh cuối có nút xem lại từ đầu.
+Bản 3.0 mở món quà như một câu chuyện gồm 5 cảnh; bản hiện tại thêm cảnh Bó hoa như mô tả ở đầu tài liệu. Chỉ cảnh hiện tại được hiển thị. Dùng **Tiếp**, **Quay lại**, các số cảnh hoặc phím mũi tên trái/phải; trên điện thoại có thể vuốt ngang ở vùng trống. Cảnh cuối có nút xem lại từ đầu.
 
 Thanh điều hướng luôn hiện. Ảnh nhiều và thư dài được cuộn trong cảnh hiện tại, không cuộn lẫn sang cảnh tiếp theo. Phím mũi tên trong trình xem ảnh vẫn dùng để chuyển ảnh; khi mở hộp thoại, điều hướng cảnh được khóa.
 

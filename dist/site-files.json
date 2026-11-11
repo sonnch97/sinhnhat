@@ -3,6 +3,8 @@
   "files": [
     "album.css",
     "app.js",
+    "assets/bouquet/bouquet.png",
+    "assets/bouquet/bouquet.webp",
     "assets/cat-cake.svg",
     "assets/cat-gift.svg",
     "assets/cat-letter.svg",
@@ -220,6 +222,8 @@
     "assets/themes/zoro/zoro-birthday.png",
     "assets/themes/zoro/zoro-gift.png",
     "assets/themes/zoro/zoro-siesta.png",
+    "bouquet-scene.css",
+    "bouquet-scene.js",
     "content.js",
     "demo-photos.js",
     "effects.css",

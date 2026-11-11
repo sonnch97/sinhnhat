@@ -45,6 +45,7 @@ try {
   await page.locator('#music-preview').click(); await played(page, first);
   assert.equal(await page.locator('#scene-audio').evaluate(a => a.loop), true);
   await page.locator('#music-preview').click(); assert.equal(await page.locator('#scene-audio').evaluate(a => a.paused), true);
+  await page.locator('#music-scene').selectOption('bouquet'); await page.locator('#music-track').selectOption(second); await page.locator('#music-volume').fill('80');
   await page.locator('#music-scene').selectOption('wish'); await page.locator('#music-track').selectOption(second); await page.locator('#music-volume').fill('50'); await page.locator('#music-loop').uncheck();
   await page.locator('#music-scene').selectOption('hug'); await page.locator('#music-track').selectOption('off');
   await page.locator('#music-scene').selectOption('gift'); await page.locator('#music-track').selectOption('builtin');
@@ -55,6 +56,8 @@ try {
   await page.screenshot({ path: path.join(output, 'editor-desktop.png') });
   await closeEditor(page);
   await page.locator('#sound-toggle').click(); await played(page, first);
+  await scene(page, '#bouquet', 'bouquet'); await played(page, second);
+  assert.ok(Math.abs(await page.locator('#scene-audio').evaluate(a => a.volume) - .28) < .001);
   await scene(page, '#wish', 'wish'); await played(page, second);
   const wishSettings = await page.locator('#scene-audio').evaluate(a => ({ volume: a.volume, loop: a.loop }));
   assert.ok(Math.abs(wishSettings.volume - .175) < .001); assert.equal(wishSettings.loop, false);

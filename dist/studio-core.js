@@ -15,7 +15,7 @@
   const path = value => typeof value === 'string' && /^assets\/[a-zA-Z0-9_./-]+$/.test(value) && !value.split('/').some(p => !p || p === '..' || p === '.');
   function appearance(raw = {}) {
     const key = Object.hasOwn(THEMES, raw.theme) ? raw.theme : 'rose', preset = THEMES[key];
-    return { theme: key, font: ['round', 'classic', 'modern'].includes(raw.font) ? raw.font : preset.font, transition: ['soft', 'slide', 'none'].includes(raw.transition) ? raw.transition : preset.transition, cover: path(raw.cover) ? raw.cover : '', slideSeconds: Math.max(2, Math.min(60, Number(raw.slideSeconds) || 6)), sceneSeconds: Object.fromEntries(['hero', 'memories', 'wish', 'letter', 'hug'].map(id => [id, Math.max(2, Math.min(120, Number(raw.sceneSeconds?.[id]) || 8))])) };
+    return { theme: key, font: ['round', 'classic', 'modern'].includes(raw.font) ? raw.font : preset.font, transition: ['soft', 'slide', 'none'].includes(raw.transition) ? raw.transition : preset.transition, cover: path(raw.cover) ? raw.cover : '', slideSeconds: Math.max(2, Math.min(60, Number(raw.slideSeconds) || 6)), sceneSeconds: Object.fromEntries(['hero', 'memories', 'bouquet', 'wish', 'letter', 'hug'].map(id => [id, Math.max(2, Math.min(120, Number(raw.sceneSeconds?.[id]) || 8))])) };
   }
   function content(raw = {}) {
     const lines = (value, fallback) => Array.isArray(value) && value.length ? value.slice(0, 100).map(v => text(v, '', 10000)) : fallback;

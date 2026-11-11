@@ -196,7 +196,7 @@
     if (open) next = open[0] === 'photo' && currentPhoto ? 'memory:' + currentPhoto.id : open[0];
     else if (window.BirthdayStory) next = window.BirthdayStory.current;
     else {
-      const sections = [['hero', '.hero'], ['memories', '#memories'], ['wish', '#wish'], ['letter', '#letter'], ['hug', '.hug-section']], anchor = Math.min(innerHeight * .38, 260);
+      const sections = [['hero', '.hero'], ['memories', '#memories'], ['bouquet', '#bouquet'], ['wish', '#wish'], ['letter', '#letter'], ['hug', '.hug-section']], anchor = Math.min(innerHeight * .38, 260);
       next = 'hero'; for (const [key, selector] of sections) if ($(selector).getBoundingClientRect().top <= anchor) next = key;
       const hug = $('.hug-section').getBoundingClientRect();
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 8 && hug.top < innerHeight && hug.bottom > 0) next = 'hug';

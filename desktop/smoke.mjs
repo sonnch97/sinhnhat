@@ -33,9 +33,9 @@ try {
   assert.equal(data.content.appearance.theme, 'zoro');
   checks.push('Offline desktop opens a self-contained project, edits content and writes the complete project through the native save bridge');
   await page.locator('#studio-close').click();
-  for (const scene of ['memories','wish','letter','hug','hero']) { await page.locator('#story-next').click(); await page.waitForFunction(id=>BirthdayStory.current===id&&document.body.dataset.musicScene===id,scene); assert.equal(await page.locator('.story-scene:visible').count(),1); }
+  for (const scene of ['memories','bouquet','wish','letter','hug','hero']) { await page.locator('#story-next').click(); await page.waitForFunction(id=>BirthdayStory.current===id&&document.body.dataset.musicScene===id,scene); assert.equal(await page.locator('.story-scene:visible').count(),1); }
   await page.setViewportSize({width:390,height:844}); await page.locator('.hero').evaluate(el=>el.scrollTo({top:150,behavior:'instant'})); await page.evaluate(()=>BirthdayStory.go('hug')); await page.locator('#story-next').click(); await page.waitForFunction(()=>document.querySelector('.hero').scrollTop===0); await page.setViewportSize({width:1380,height:960});
-  assert.ok(await page.locator('#main').evaluate(el=>el.clientHeight>250)); checks.push('Packaged EXE traverses all five viewport scenes, restarts at the welcome scene and keeps soundtrack selection synchronized');
+  assert.ok(await page.locator('#main').evaluate(el=>el.clientHeight>250)); checks.push('Packaged EXE traverses all six viewport scenes, restarts at the welcome scene and keeps soundtrack selection synchronized');
   await page.locator('#surprise-hero').click(); await page.locator('#surprise-bottle-dialog[open]').waitFor(); await page.locator('#surprise-bottle-dialog .surprise-continue').click();
   await page.evaluate(()=>BirthdayStory.go('memories',{focus:false})); await page.locator('#surprise-memories').click();
   await page.evaluate(()=>BirthdayStory.go('wish',{focus:false})); await page.locator('#make-wish').click();

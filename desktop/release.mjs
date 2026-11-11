@@ -29,13 +29,13 @@ Chỉ cần EXE để dùng app hoặc chép sang máy khác.
 Nếu bản cũ đang mở, đóng bản cũ trước khi mở EXE mới.
 
 ĐI QUA CÁC CẢNH
-Lời chào → Hộp kỷ niệm → Một điều ước → Lá thư → Một cái ôm.
+Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm.
 Bấm Tiếp / Quay lại, phím ← →, chọn số cảnh hoặc vuốt ngang trên điện thoại.
 Chỉ một cảnh hiển thị; album nhiều ảnh và thư dài cuộn bên trong cảnh đó.
 Tự chuyển dùng thời lượng ở Tạo món quà > Trình chiếu; có tạm dừng/tiếp tục/dừng.
 Mở hộp thoại hoặc ẩn cửa sổ sẽ tạm dừng hành trình tự động.
 Nhạc bám theo cảnh đang mở. Ảnh và hộp quà giữ nhạc riêng nếu đã chọn.
-Trong 5 cảnh còn có chai thư, bưu thiếp, ngôi sao khi thổi nến,
+Trong hành trình còn có 5 bí mật: chai thư, bưu thiếp, ngôi sao khi thổi nến,
 dấu niêm phong và cái ôm. Tìm đủ để mở kho báu cuối với lời chúc riêng.
 
 1. TẠO MÓN QUÀ: nút ở thanh trên.

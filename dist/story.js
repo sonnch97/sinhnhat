@@ -4,6 +4,7 @@
   const chapters = [
     { id: 'hero', selector: '.hero', name: 'Lời chào', hint: 'Một món quà đang chờ cậu mở.' },
     { id: 'memories', selector: '#memories', name: 'Hộp kỷ niệm', hint: 'Chạm một bức ảnh để mở câu chuyện bên trong.' },
+    { id: 'bouquet', selector: '#bouquet', name: 'Bó hoa', hint: 'Nhìn từng hạt sáng tụ lại thành một bó hoa dành cho cậu.' },
     { id: 'wish', selector: '#wish', name: 'Một điều ước', hint: 'Dành một chút thời gian để ước, rồi thổi nến nhé.' },
     { id: 'letter', selector: '#letter', name: 'Lá thư', hint: 'Có những điều muốn dành riêng cho cậu.' },
     { id: 'hug', selector: '.hug-section', name: 'Một cái ôm', hint: 'Câu chuyện khép lại, những điều dịu dàng ở lại.' }

@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="zoro-theme.css?v=31">
   <link rel="stylesheet" href="surprises.css?v=32">
   <link rel="stylesheet" href="share.css?v=1">
+  <link rel="stylesheet" href="bouquet-scene.css?v=1">
   <script src="content.js?v=3" defer></script>
   <script src="demo-photos.js?v=4" defer></script>
   <script src="effects.js?v=3" defer></script>
@@ -36,6 +37,7 @@
   <script src="surprises.js?v=32" defer></script>
   <script src="music-export.js?v=1" defer></script>
   <script src="share.js?v=1" defer></script>
+  <script src="bouquet-scene.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Đến món quà</a>
@@ -89,11 +91,18 @@
         <div class="zoro-note"><img src="assets/cat-zoro.svg" alt="Mèo M hóa trang thành Zoro" width="100" height="100" loading="lazy"><div><span class="zoro-label">MỘT BẤT NGỜ MÀU XANH</span><h3>Có một vệ sĩ đang trông quà cho cậu.</h3><p>Ba thanh kiếm, một nhiệm vụ: bảo vệ nụ cười của Hà M.</p></div><button class="zoro-button" id="meet-zoro">Gặp vệ sĩ <span aria-hidden="true">↗</span></button></div>
       </div>
     </section>
+    <section class="bouquet-scene section-pad" id="bouquet" aria-labelledby="bouquet-title">
+      <div class="bouquet-scene-inner wrap">
+        <div class="bouquet-copy"><span class="section-kicker">02 / MỘT BÓ HOA DÀNH CHO CẬU</span><h2 id="bouquet-title">Từng tia sáng,<br><span class="pink">thành một bó hoa.</span></h2><p>Mình gom những sắc màu dịu dàng nhất, để gửi cậu một ngày thật rực rỡ.</p></div>
+        <div class="bouquet-stage"><canvas id="bouquet-particles" aria-hidden="true"></canvas><img id="bouquet-image" src="assets/bouquet/bouquet.webp" data-fallback-src="assets/bouquet/bouquet.png" alt="Bó hoa hồng và cẩm chướng màu hồng, hoa trắng, hoa vàng cùng những bông hoa xanh nhỏ" width="1351" height="1164" loading="lazy"></div>
+        <div class="bouquet-footer"><p>Mong niềm vui sẽ nở quanh cậu, hôm nay và cả những ngày sau. ♡</p><button id="bouquet-replay" type="button">✧ Cho hoa nở lại</button></div>
+      </div>
+    </section>
     <section class="wish-section section-pad" id="wish" aria-labelledby="wish-title"><div class="wish-dots" aria-hidden="true"></div><div class="wrap wish-layout">
       <div class="cake-stage"><span class="handwritten cake-note">mình có làm một chiếc bánh…</span><div class="cake-illustration" id="cake-art"><img src="assets/cat-cake.svg" alt="Bánh sinh nhật màu hồng với khuôn mặt mèo và ba ngọn nến" width="500" height="400" loading="lazy"><div class="flames" aria-hidden="true"><i></i><i></i><i></i></div><span class="cake-sparkle">✧</span></div><span class="cake-caption">không ngọt bằng Hà M đâu, chắc vậy ♡</span></div>
-      <div class="wish-copy"><span class="section-kicker">02 / MỘT ĐIỀU ƯỚC BÉ XÍU</span><h2 id="wish-title">Nhắm mắt lại,<br><span class="pink">ước một điều nhé.</span></h2><p>Điều ước cứ giữ riêng cho mình.<br>Mình chỉ mong mọi điều tốt lành sẽ tìm đến cậu.</p><button class="button primary" id="make-wish"><svg class="icon"><use href="#i-sparkle"/></svg>Mình ước xong rồi</button><p id="wish-message" class="wish-message" aria-live="polite">Nến đã sẵn sàng. Còn Hà M thì sao?</p></div>
+      <div class="wish-copy"><span class="section-kicker">03 / MỘT ĐIỀU ƯỚC BÉ XÍU</span><h2 id="wish-title">Nhắm mắt lại,<br><span class="pink">ước một điều nhé.</span></h2><p>Điều ước cứ giữ riêng cho mình.<br>Mình chỉ mong mọi điều tốt lành sẽ tìm đến cậu.</p><button class="button primary" id="make-wish"><svg class="icon"><use href="#i-sparkle"/></svg>Mình ước xong rồi</button><p id="wish-message" class="wish-message" aria-live="polite">Nến đã sẵn sàng. Còn Hà M thì sao?</p></div>
     </div></section>
-    <section class="letter-section section-pad" id="letter" aria-labelledby="letter-title"><div class="wrap letter-layout"><div class="letter-intro"><span class="section-kicker">03 / CHỈ MUỐN NÓI VỚI CẬU</span><h2>Một vài dòng,<br>từ <span class="pink">thật lòng.</span></h2><p>Có những điều viết ra<br>vẫn dễ hơn nói thành lời.</p><div class="letter-cat"><img src="assets/cat-letter.svg" alt="Chiếc mèo ôm phong thư hồng" width="300" height="270" loading="lazy"><span class="handwritten">gửi người rất quan trọng ♡</span></div></div><article class="letter-paper"><div class="paper-tape" aria-hidden="true"></div><span class="letter-date">MỘT LÁ THƯ DÀNH RIÊNG CHO HÀ M</span><h3 id="letter-title">Chúc mừng sinh nhật, cô gái nhỏ.</h3><div id="letter-content"></div><p class="signature" id="letter-signature"></p><svg class="letter-heart icon"><use href="#i-heart"/></svg></article></div></section>
+    <section class="letter-section section-pad" id="letter" aria-labelledby="letter-title"><div class="wrap letter-layout"><div class="letter-intro"><span class="section-kicker">04 / CHỈ MUỐN NÓI VỚI CẬU</span><h2>Một vài dòng,<br>từ <span class="pink">thật lòng.</span></h2><p>Có những điều viết ra<br>vẫn dễ hơn nói thành lời.</p><div class="letter-cat"><img src="assets/cat-letter.svg" alt="Chiếc mèo ôm phong thư hồng" width="300" height="270" loading="lazy"><span class="handwritten">gửi người rất quan trọng ♡</span></div></div><article class="letter-paper"><div class="paper-tape" aria-hidden="true"></div><span class="letter-date">MỘT LÁ THƯ DÀNH RIÊNG CHO HÀ M</span><h3 id="letter-title">Chúc mừng sinh nhật, cô gái nhỏ.</h3><div id="letter-content"></div><p class="signature" id="letter-signature"></p><svg class="letter-heart icon"><use href="#i-heart"/></svg></article></div></section>
     <section class="hug-section wrap" aria-labelledby="hug-title"><span class="hug-paws" aria-hidden="true">🐾</span><h2 id="hug-title">Trước khi đi, nhận một cái ôm nhé?</h2><p id="compliment" aria-live="polite">Có một chiếc mèo đang dang tay chờ cậu.</p><button class="button hug-button" id="send-hug"><svg class="icon filled"><use href="#i-paw"/></svg>Nhận một cái ôm</button><span class="hug-count" id="hug-count" aria-live="polite"></span></section>
   </main>
   <footer class="site-footer"><a class="brand" href="#"><svg class="brand-cat"><use href="#i-cat"/></svg><span>gửi Hà M.</span></a><p>Được gói bằng màu hồng, mèo và rất nhiều thương mến.</p><span class="footer-note">một góc nhỏ, luôn dành cho cậu ♡</span></footer>
