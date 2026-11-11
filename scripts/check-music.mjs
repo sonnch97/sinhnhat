@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import '../dist/music-core.js';
+import '../dist/zip-core.js';
+import { mkdir, writeFile } from 'node:fs/promises';
+const m = BirthdayMusicModel;
+const config = m.normalize({ global: { track: 'track-one', volume: 50, loop: true }, tracks: [{ id: 'track-one', title: 'Nhạc chung' }, { id: 'track-two', title: 'Nhạc riêng', src: 'assets/music/two.wav' }], scenes: { photo: { volume: 50, track: 'inherit' }, 'memory:demo-001': { track: 'track-two', volume: 80, loop: false }, wish: { track: 'off' } } });
+assert.deepEqual(m.resolve(config, 'memory:demo-001'), { id: 'track-two', volume: .2, loop: false, start: 0, end: null, scene: 'memory:demo-001' });
+assert.equal(m.resolve(config, 'letter').id, 'track-one'); assert.equal(m.resolve(config, 'wish').volume, 0);
+assert.equal(m.resolve(config, 'memory:demo-002').volume, .25);
+const invalid = m.normalize({ tracks: [{ id: 'track-bad', title: 'Bad', src: '../secret.mp3' }], scenes: { letter: { track: 'missing', volume: 500, loop: 'yes' } } });
+assert.equal(invalid.tracks.length, 0); assert.equal(invalid.scenes.letter.track, 'inherit'); assert.equal(invalid.scenes.letter.volume, 100);
+const zip = await BirthdayZip.create([{ name: 'index.html', blob: new Blob(['hello']) }, { name: 'assets/nhạc.wav', blob: new Blob([new Uint8Array([1, 2, 3])]) }]);
+const bytes = new Uint8Array(await zip.arrayBuffer()); const view = new DataView(bytes.buffer);
+assert.equal(view.getUint32(0, true), 0x04034b50); assert.equal(view.getUint16(6, true), 0x800); assert.equal(view.getUint32(bytes.length - 22, true), 0x06054b50);
+await assert.rejects(() => BirthdayZip.create([{ name: '../bad', blob: new Blob(['x']) }]), /không hợp lệ/);
+await assert.rejects(() => BirthdayZip.create([{ name: 'same', blob: new Blob(['x']) }, { name: 'same', blob: new Blob(['y']) }]), /trùng/);
+await mkdir(new URL('../qa/', import.meta.url), { recursive: true }); await writeFile(new URL('../qa/music-zip-check.zip', import.meta.url), bytes);
+console.log('PASS: music inheritance, individual photos, volume/loop/mute, invalid paths and ZIP directory/Unicode names.');

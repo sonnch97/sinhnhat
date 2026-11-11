@@ -14,10 +14,28 @@
   <link rel="stylesheet" href="styles.css?v=2">
   <link rel="stylesheet" href="effects.css?v=3">
   <link rel="stylesheet" href="album.css?v=3">
+  <link rel="stylesheet" href="music.css?v=1">
+  <link rel="stylesheet" href="studio.css?v=2">
+  <link rel="stylesheet" href="themes.css?v=21">
+  <link rel="stylesheet" href="story.css?v=30">
+  <link rel="stylesheet" href="zoro-theme.css?v=31">
+  <link rel="stylesheet" href="surprises.css?v=32">
+  <link rel="stylesheet" href="share.css?v=1">
   <script src="content.js?v=3" defer></script>
   <script src="demo-photos.js?v=4" defer></script>
   <script src="effects.js?v=3" defer></script>
   <script src="app.js?v=3" defer></script>
+  <script src="music-core.js?v=1" defer></script>
+  <script src="music-config.js?v=1" defer></script>
+  <script src="music.js?v=1" defer></script>
+  <script src="zip-core.js?v=2" defer></script>
+  <script src="studio-core.js?v=31" defer></script>
+  <script src="studio.js?v=31" defer></script>
+  <script src="story.js?v=30" defer></script>
+  <script src="zoro-theme.js?v=31" defer></script>
+  <script src="surprises.js?v=32" defer></script>
+  <script src="music-export.js?v=1" defer></script>
+  <script src="share.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Đến món quà</a>
@@ -34,6 +52,7 @@
   <header class="site-header wrap">
     <a href="#" class="brand" aria-label="Gửi Hà M, về đầu trang"><svg class="brand-cat"><use href="#i-cat"/></svg><span>gửi Hà M<span class="brand-dot">.</span></span></a>
     <nav aria-label="Đi đến các món quà"><a href="#memories">Hộp kỷ niệm</a><a href="#wish">Điều ước</a><a href="#letter">Lời nhắn</a></nav>
+    <button class="share-launch" id="share-open" type="button" aria-haspopup="dialog" hidden>▦ Chia sẻ QR</button>
     <button class="sound-button" id="sound-toggle" aria-label="Bật chút nhạc" aria-pressed="false"><svg class="icon"><use href="#i-music"/></svg><span>Bật chút nhạc</span><span class="sound-dot" aria-hidden="true"></span></button>
   </header>
   <main id="main">
@@ -81,6 +100,7 @@
   <dialog id="gift-dialog" class="gift-dialog"><button class="dialog-close" aria-label="Đóng lời chào" data-close><svg class="icon"><use href="#i-close"/></svg></button><img src="assets/cat-letter.svg" alt="Mèo M mang một lá thư" width="250" height="220"><span class="section-kicker">BƯU PHẨM ĐẶC BIỆT</span><h2>Đúng Hà M rồi, meo!</h2><p>Một chút màu hồng, vài chiếc mèo,<br>và thật nhiều điều dịu dàng đang chờ cậu.</p><button id="start-journey" class="button primary">Mình mở quà nhé <svg class="icon"><use href="#i-arrow"/></svg></button></dialog>
   <dialog id="photo-dialog" class="photo-dialog"><button class="dialog-close" aria-label="Đóng ảnh" data-close><svg class="icon"><use href="#i-close"/></svg></button><div class="photo-dialog-layout"><img id="photo-dialog-image" src="assets/memory-cat.svg" alt="" width="600" height="640"><div class="photo-dialog-copy"><span class="section-kicker" id="photo-dialog-tag"></span><h2 id="photo-dialog-title"></h2><p id="photo-dialog-note"></p><div class="photo-navigation"><button id="prev-photo" class="round-button" aria-label="Ảnh trước">←</button><span id="photo-counter" aria-live="polite"></span><button id="next-photo" class="round-button" aria-label="Ảnh tiếp theo">→</button></div><span class="handwritten">một khoảnh khắc, một điều đáng quý ♡</span></div></div></dialog>
   <dialog id="zoro-dialog" class="zoro-dialog"><button class="dialog-close" aria-label="Đóng góc Zoro" data-close><svg class="icon"><use href="#i-close"/></svg></button><span class="secret-label">TÌM THẤY BẤT NGỜ RỒI!</span><img src="assets/cat-zoro.svg" alt="Mèo M đeo khăn xanh và mang ba thanh kiếm đồ chơi, hóa trang thành Zoro" width="290" height="290"><h2>Mèo M, phiên bản Zoro.</h2><p>Hôm nay nhận nhiệm vụ đặc biệt:<br>trông quà, giữ bánh, và chúc Hà M thật vui.</p><div class="zoro-message">“Quà đã an toàn. Còn Hà M thì nhớ cười thật nhiều nhé.”</div><button class="button zoro-button" data-close>Rõ rồi, kiếm sĩ mèo! 🐾</button></dialog>
+  <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title"><button class="dialog-close" aria-label="Đóng mã QR" data-close><svg class="icon"><use href="#i-close"/></svg></button><span class="section-kicker">MỘT TẤM VÉ VÀO MÓN QUÀ</span><h2 id="share-title">Quét để mở trên điện thoại ♡</h2><p>Đưa camera điện thoại vào mã này, hoặc gửi đường dẫn cho người nhận.</p><img id="share-qr" src="assets/share-qr.png" alt="Mã QR dẫn tới website sinh nhật" width="360" height="360"><a id="share-url" class="share-url" href="" target="_blank" rel="noopener noreferrer"></a><div class="share-actions"><button id="share-copy" class="button primary" type="button">Sao chép link</button><a id="share-download" class="button share-download" href="assets/share-qr.png" download="Ma-QR-Mon-Qua-Sinh-Nhat.png">Tải mã QR</a></div><p class="share-note">Mã QR mở bản quà đã đăng. Chỉnh sửa trên máy cần đăng lại để mọi người cùng thấy.</p><span id="share-status" class="share-status" role="status" aria-live="polite"></span></dialog>
   <div id="toast" class="toast" role="status"></div><canvas id="confetti" aria-hidden="true"></canvas>
 </body>
 </html>

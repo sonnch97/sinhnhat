@@ -1,0 +1,13 @@
+import './manifest.mjs';
+import '../dist/zip-core.js';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+const dist = new URL('../dist/', import.meta.url);
+const manifest = JSON.parse(await readFile(new URL('site-files.json', dist), 'utf8'));
+const entries = [];
+for (const name of manifest.files) entries.push({ name, blob: new Blob([await readFile(new URL(name, dist))]) });
+entries.push({ name: 'HUONG-DAN.txt', blob: new Blob(['GỬI HÀ M — NHẠC THEO TỪNG CẢNH\n\nGiải nén, mở index.html để xem và bật nhạc hộp nhạc có sẵn.\nĐể chọn bài riêng, lưu và xuất gói ZIP kèm nhạc: chạy website bằng HTTP server.\nTrong mã nguồn: npm run dev, mở http://127.0.0.1:4178.\nChọn Nhạc từng cảnh, chọn cảnh, thêm nhạc từ máy và chỉnh âm lượng/phát lặp.\nXuất website kèm nhạc để tạo gói có cả các bài hát đã chọn và ảnh trong album.\nNgười nhận giải nén gói mới, mở index.html rồi bấm Bật chút nhạc.\nBản này chưa có bài hát riêng vì chưa có tệp nhạc nào được cung cấp; hộp nhạc vẫn dùng được.\n']) });
+const blob = await BirthdayZip.create(entries);
+const out = new URL('../Ban-Xuat/ha-m-birthday-nhac-tung-canh.zip', import.meta.url);
+await mkdir(new URL('../Ban-Xuat/', import.meta.url), { recursive: true });
+await writeFile(out, new Uint8Array(await blob.arrayBuffer()));
+console.log(`Packaged ${entries.length} files, ${(blob.size / 1024 / 1024).toFixed(1)} MB: ${out.pathname}`);

@@ -1,8 +1,67 @@
 {
   "name": "ha-m-birthday",
-  "version": "1.2.0",
+  "version": "3.2.1",
   "private": true,
   "description": "Một chiếc hộp sinh nhật dành riêng cho Hà M",
-  "scripts": { "dev": "node serve.mjs", "check": "node --check dist/app.js && node --check dist/effects.js && node --check dist/content.js && node --check dist/demo-photos.js && node --check serve.mjs" },
-  "engines": { "node": ">=20" }
+  "scripts": {
+    "dev": "node scripts/manifest.mjs && node serve.mjs",
+    "check": "node --check dist/app.js && node --check dist/effects.js && node --check dist/content.js && node --check dist/demo-photos.js && node --check dist/music.js && node --check dist/music-core.js && node --check dist/music-config.js && node --check dist/music-export.js && node --check dist/zip-worker.js && node --check serve.mjs && node --check http-server.mjs && node scripts/check-music.mjs && node --check dist/studio.js && node --check dist/studio-core.js && node --check desktop/main.cjs && node --check desktop/preload.cjs && node scripts/check-studio.mjs && node --check dist/story.js && node --check dist/zoro-theme.js && node --check dist/surprises.js && node --check dist/share.js",
+    "qr:generate": "node scripts/generate-share-qr.mjs",
+    "package": "npm run check && node scripts/package.mjs",
+    "test:music": "node scripts/test-music.mjs",
+    "prepare:desktop": "node desktop/prepare.mjs",
+    "desktop": "npm run prepare:desktop && electron .",
+    "build:exe": "npm run check && npm run prepare:desktop && electron-builder --win portable --x64",
+    "test:studio": "node scripts/test-studio.mjs",
+    "test:desktop": "node desktop/smoke.mjs",
+    "test:themes": "node scripts/test-themes.mjs",
+    "test:story": "node scripts/test-story.mjs",
+    "test:zoro": "node scripts/test-zoro.mjs",
+    "test:surprises": "node scripts/test-surprises.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.58.2",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "desktop/main.cjs",
+  "author": "Galaxy",
+  "build": {
+    "appId": "vn.galaxy.birthday",
+    "productName": "Mon Qua Sinh Nhat",
+    "electronDist": "node_modules/electron/dist",
+    "asar": true,
+    "directories": {
+      "output": "Ban-Xuat/Windows",
+      "buildResources": "desktop/resources"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "desktop/resources/icon.png",
+      "desktop/web/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Mon-Qua-Sinh-Nhat-${version}-Windows-${arch}.exe",
+      "executableName": "Mon-Qua-Sinh-Nhat",
+      "icon": "desktop/resources/icon.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
 }

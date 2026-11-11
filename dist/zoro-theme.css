@@ -1,0 +1,64 @@
+/* All artwork lives locally: this voyage works in the EXE and offline gift ZIP. */
+.theme-card[data-theme=zoro] .theme-thumbnail{background:url('assets/themes/zoro/grand-line.png') center/cover}
+.theme-card[data-theme=zoro] .theme-sample-title{color:#284b38;text-shadow:0 1px 8px #fff;background:#fffbedcc;border-radius:8px;padding:5px;font-size:22px}
+.theme-card[data-theme=zoro] .theme-sample-photo{background:url('assets/themes/zoro/zoro-gift.png') center/cover;border:3px solid #fffbed;width:72px;height:80px;right:12px;top:37px;transform:rotate(6deg)}
+.theme-card[data-theme=zoro] .theme-sample-photo::before{content:none}
+.theme-card[data-theme=zoro] .theme-sample-nav{color:#284b38;background:#fffbeddd;width:max-content;border-radius:4px;padding:2px 5px}
+.theme-card[data-theme=zoro] .theme-sample-foot{background:#fffbeded}
+body[data-theme=zoro]{background:#faf6e9 url('assets/themes/zoro/grand-line.png') center/cover no-repeat fixed}
+body.story-mode[data-theme=zoro] #main::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#faf6e936,#faf6e908),url('assets/themes/zoro/grand-line.png') center/cover no-repeat}
+body.story-mode[data-theme=zoro] .site-header{background:#fffdf3f5;border:1px solid #849b6e55;border-radius:0 0 20px 20px;padding-inline:20px}
+body[data-theme=zoro] .story-nav{background:#fffdf3fa;border-color:#849b6e77}
+body[data-theme=zoro] .brand-cat{fill:#e3edda}
+body[data-theme=zoro] .wish-section::before,body[data-theme=zoro] .wish-section::after{display:none}
+body[data-theme=zoro] .story-scene{background:transparent}
+body.story-mode[data-theme=zoro] .wish-section,body[data-theme=zoro] .memories{background:transparent}
+body[data-theme=zoro] .hero::before,body[data-theme=zoro] .art-halo,body[data-theme=zoro] .art-caption,body[data-theme=zoro] .gift-tag,body[data-theme=zoro] .heart-float,body[data-theme=zoro] .art-squiggle,body[data-theme=zoro] .wish-dots,body[data-theme=zoro] .doodle-flower{display:none}
+body[data-theme=zoro] .hero-copy,body[data-theme=zoro] .wish-copy,body[data-theme=zoro] .letter-intro,body[data-theme=zoro] .section-heading{background:#fffdf3f5;border:1px solid #a5ac7a88;border-radius:24px;box-shadow:0 12px 45px #1e56351a;padding:28px}
+body.story-mode[data-theme=zoro] .hero h1{font-size:clamp(39px,4.6vw,66px)}
+body[data-theme=zoro] .hero .eyebrow{line-height:1.6;letter-spacing:1.1px}
+body[data-theme=zoro] .hero-note{font-size:18px;transform:none}
+body[data-theme=zoro] .hero-art{background:none}
+body.story-mode[data-theme=zoro] .hero-cat{width:83%;max-width:430px;left:9%;bottom:0;border:7px solid #fffdf3;border-radius:32px;transform:rotate(3deg);box-shadow:0 12px 32px #1b45362e;filter:none}
+body[data-theme=zoro] .mini-photo{z-index:4;border-color:#d8dabb;box-shadow:0 6px 20px #1b45362e}
+body.story-mode[data-theme=zoro] .photo-front{left:-2%;top:-1%;transform:rotate(-11deg)}
+body.story-mode[data-theme=zoro] .photo-back{right:-1%;top:0;transform:rotate(10deg)}
+body[data-theme=zoro] .art-star{color:#ac792c;z-index:5}
+body[data-theme=zoro] .hero-art:has(.cover-photo) .hero-cat,body[data-theme=zoro] .hero-art:has(.cover-photo) .mini-photo{visibility:hidden}
+body[data-theme=zoro] .cover-photo{z-index:6;border:8px solid #fffdf3;border-radius:26px;box-shadow:0 12px 35px #1b45362e}
+body[data-theme=zoro] .section-kicker{color:#346047}
+body[data-theme=zoro] .album-toolbar,body[data-theme=zoro] .demo-tools{background:#fffdf3f5;border:1px solid #a5ac7a88;border-radius:16px;padding:12px 18px}
+body[data-theme=zoro] .album-count{background:#fffdf3f5;border-radius:12px;width:max-content;max-width:100%;padding:5px 12px}
+body[data-theme=zoro] .filter{background:#edf1df;color:#3c5845}
+body[data-theme=zoro] .filter.active{background:#346047;color:#fffdf3;border-color:#346047}
+body[data-theme=zoro] .memory-card{border-color:#b9b58e;border-radius:8px;box-shadow:0 6px 18px #18463322}
+body[data-theme=zoro] .memory-card::before,body[data-theme=zoro] .paper-tape{background:#b4b57888}
+.zoro-moments{margin-block:24px 30px;padding:24px;background:#fffdf3f5;border:1px solid #a5ac7a88;border-radius:24px;box-shadow:0 8px 30px #18463312}
+.zoro-moments-heading{margin-bottom:20px}.zoro-moments-heading>span{font-size:8px;letter-spacing:2px;color:#346047;font-weight:700}.zoro-moments-heading h3{font-size:29px;line-height:1.2;margin-top:8px}.zoro-moments-heading p{font-size:11px;color:#536653;margin-top:8px}
+.zoro-moment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.zoro-moment-grid figure{margin:0;padding:9px 9px 15px;background:#fffdf3;border:1px solid #cec9a5;border-radius:6px;box-shadow:0 5px 12px #1846330c;min-width:0}
+.zoro-moment-grid figure:nth-child(1){transform:rotate(-1.4deg)}.zoro-moment-grid figure:nth-child(3){transform:rotate(1.4deg)}
+.zoro-moment-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.zoro-moment-grid figcaption{padding:12px 7px 0}.zoro-moment-grid strong{display:block;font-family:var(--gift-heading);font-size:20px;line-height:1.3;color:#346047}.zoro-moment-grid figcaption span{display:block;font-size:10px;line-height:1.7;color:#536653;margin-top:6px}
+body[data-theme=zoro] .zoro-note{background:#fffdf3f5;border:1px solid #a5ac7a88;border-radius:20px}
+body[data-theme=zoro] .zoro-note img{border-radius:50%;width:100px;aspect-ratio:1;object-fit:cover}
+body[data-theme=zoro] .cake-illustration img{border:6px solid #fffdf3;border-radius:30px;box-shadow:0 12px 35px #18463326}
+body[data-theme=zoro] .cake-note,body[data-theme=zoro] .cake-caption{background:#fffdf3f2;border-radius:14px;padding:6px 14px;display:inline-block}
+body[data-theme=zoro] .cake-stage{padding-top:0;text-align:center}
+body[data-theme=zoro] .cake-note{position:static;transform:none;margin-bottom:14px;font-size:21px}
+body[data-theme=zoro] .cake-caption{margin-top:12px}
+body[data-theme=zoro] .flames{left:43.7%;top:56.4%;width:13.8%;align-items:end}
+body[data-theme=zoro] .flames i{width:9%;height:auto;aspect-ratio:1/2;background:#f5b347;box-shadow:0 0 12px #ffcb59;transform:rotate(10deg)}
+body[data-theme=zoro] .flames i:nth-child(2),body[data-theme=zoro] .flames i:nth-child(3){transform:rotate(10deg)}
+body[data-theme=zoro] .cake-illustration.blown .flames i{opacity:0;transform:translateY(-12px) scale(.2)}
+body[data-theme=zoro] .letter-paper{background-color:#fffdf3;border:1px solid #aaa57c;border-radius:8px 28px 8px 8px;box-shadow:7px 7px 0 #d7ddbd}
+body[data-theme=zoro] .letter-cat img{border:5px solid #fffdf3;border-radius:18px;box-shadow:0 4px 20px #1846331a}
+body.story-mode[data-theme=zoro] .hug-section{background:#fffdf3ed;border:1px solid #a5ac7a88;border-radius:28px;width:min(850px,calc(100% - 48px));inset-block:20px;height:calc(100% - 40px);padding:25px}
+body[data-theme=zoro] .story-ending-cat{border:6px solid #fffdf3;border-radius:50%;box-shadow:0 4px 24px #18463322;aspect-ratio:1;object-fit:cover}
+body[data-theme=zoro] .gift-dialog>img,body[data-theme=zoro] .zoro-dialog>img{border-radius:22px;width:min(250px,75%);height:auto;aspect-ratio:1;object-fit:cover}
+body[data-theme=zoro] .zoro-dialog{background:#fffdf3;color:#2f493e;border-color:#a5ac7a88}
+body[data-theme=zoro] .zoro-dialog h2,body[data-theme=zoro] .zoro-dialog p,body[data-theme=zoro] .zoro-message,body[data-theme=zoro] .zoro-label{color:#346047}
+@media(max-width:1050px){body.story-mode[data-theme=zoro] .site-header{padding-inline:12px}.zoro-moment-grid{gap:12px}}
+@media(max-width:650px){body[data-theme=zoro] .hero-copy,body[data-theme=zoro] .wish-copy,body[data-theme=zoro] .letter-intro,body[data-theme=zoro] .section-heading{padding:22px 18px;border-radius:20px}body.story-mode[data-theme=zoro] .hero h1{font-size:42px}body.story-mode[data-theme=zoro] .hero-art{height:345px;min-height:345px;margin-top:12px}body.story-mode[data-theme=zoro] .hero-cat{width:86%;left:7%;bottom:0}body.story-mode[data-theme=zoro] .mini-photo{width:29%}body.story-mode[data-theme=zoro] .mini-photo span{font-size:10px}body.story-mode[data-theme=zoro] .hug-section{inset-block:12px;height:calc(100% - 24px);width:calc(100% - 34px);padding:24px 18px}.zoro-moments{padding:18px;margin-top:18px}.zoro-moment-grid{grid-template-columns:1fr;gap:18px;max-width:350px;margin-inline:auto}.zoro-moment-grid figure{transform:none!important}.zoro-moment-grid strong{font-size:22px}body[data-theme=zoro] .album-toolbar{padding:12px}body[data-theme=zoro] .letter-intro{margin-bottom:26px}body[data-theme=zoro] .letter-cat{margin-bottom:0}body[data-theme=zoro] .wish-copy{margin-top:22px}body[data-theme=zoro] .story-ending-cat{width:155px}}
+@media(max-width:650px){body.story-mode[data-theme=zoro] .hero-art{order:-1;height:280px;min-height:280px;width:280px;margin:8px auto 0}body.story-mode[data-theme=zoro] .hero h1{font-size:36px}body[data-theme=zoro] .hero-note{font-size:16px}body[data-theme=zoro] .hero .eyebrow{margin-bottom:12px}body[data-theme=zoro] .cake-note{font-size:18px}body[data-theme=zoro] .cake-caption{font-size:16px}}
+@media(max-width:650px){body.story-mode[data-theme=zoro] .hero-art{height:200px;min-height:200px;width:225px;margin-top:2px}body.story-mode[data-theme=zoro] .hero h1{font-size:32px}body.story-mode[data-theme=zoro] .hero-copy{padding:17px 15px}body.story-mode[data-theme=zoro] .hero-copy>p{margin-block:9px 12px}body.story-mode[data-theme=zoro] .hero-note{font-size:14px;margin-top:10px}}

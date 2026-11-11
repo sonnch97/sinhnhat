@@ -44,10 +44,11 @@
     return pending;
   }
   function photo(direction) {
+    if (document.body.dataset.transition === 'none') return;
     const image = $('#photo-dialog-image');
     const copy = $('.photo-dialog-copy');
     animate(image, [
-      { opacity: .25, transform: `translateX(${direction * 20}px) scale(.985)` },
+      { opacity: .25, transform: document.body.dataset.transition === 'slide' ? `translateX(${direction * 45}px) scale(.985)` : 'scale(.985)' },
       { opacity: 1, transform: 'translateX(0) scale(1)' }
     ], { duration: 480, easing: ease });
     animate(copy, [{ opacity: .35, translate: '0 7px' }, { opacity: 1, translate: '0 0' }], { duration: 410, easing: ease });

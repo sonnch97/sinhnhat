@@ -7,7 +7,7 @@
   const motion = window.BirthdayMotion;
   const openDialog = dialog => motion ? motion.openDialog(dialog) : dialog.showModal();
   const closeDialog = dialog => motion ? motion.closeDialog(dialog) : Promise.resolve(dialog.close());
-  const demoActive = content.demo100 && window.BIRTHDAY_DEMO100?.length === 100;
+  let demoActive = content.demo100 && window.BIRTHDAY_DEMO100?.length === 100;
   const defaultMemories = demoActive ? window.BIRTHDAY_DEMO100 : content.memories;
   const PAGE_SIZE = 18;
   let displayLimit = PAGE_SIZE;
@@ -169,6 +169,7 @@
     $('#photo-dialog-tag').textContent = item.tag;
     $('#photo-dialog-note').textContent = item.note;
     $('#photo-counter').textContent = `${photoIndex + 1} / ${list.length}`;
+    window.dispatchEvent(new CustomEvent('birthday:photo-change', { detail: { id: item.id, title: item.title } }));
     if (direction && $('#photo-dialog').open) motion?.photo(direction);
     if (item.thumbnail && item.thumbnail !== item.image) {
       image.setAttribute('aria-busy','true');
@@ -213,7 +214,8 @@
   $('#open-gift').addEventListener('click', () => openDialog($('#gift-dialog')));
   $('#start-journey').addEventListener('click', async () => {
     await closeDialog($('#gift-dialog'));
-    $('#memories').scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
+    if (window.BirthdayStory) window.BirthdayStory.go('memories');
+    else $('#memories').scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
     celebrate(75);
   });
   const showZoro = () => openDialog($('#zoro-dialog'));
@@ -243,9 +245,10 @@
       const image = URL.createObjectURL(file);
       uploadedUrls.push(image);
       const original = content.memories[index % content.memories.length];
-      return { ...original, id: `local-${index}`, image, thumbnail:image, note: 'Một khoảnh khắc của Hà M, đang chờ bạn viết câu chuyện phía sau. Ảnh này chỉ được xem trên thiết bị trong phiên hiện tại và chưa được tải lên website.' };
+      return { ...original, id: `local-${crypto.randomUUID()}`, file, image, thumbnail:image, note: 'Một khoảnh khắc của Hà M, đang chờ bạn viết câu chuyện phía sau. Ảnh này chỉ được xem trên thiết bị trong phiên hiện tại và chưa được tải lên website.' };
     });
     setFilter('all');
+    window.dispatchEvent(new CustomEvent('birthday:album-change', { detail: memories.map(({ id, title }) => ({ id, title })) }));
     $('#album-status').textContent = `Đang thử ${files.length} ảnh trên thiết bị này · Chưa tải lên website.`;
     $('#reset-photos').hidden = false;
     $('#album-demo-badge').textContent = 'Ảnh đang thử trên thiết bị của bạn';
@@ -260,6 +263,7 @@
     $('#album-status').textContent = demoActive ? '100 ảnh chụp mẫu, chưa phải ảnh cá nhân của Hà M.' : 'Những hình minh họa đang giữ chỗ cho ảnh của Hà M.';
     $('#album-demo-badge').textContent = demoActive ? '100 ảnh mẫu · chờ những kỷ niệm của cậu' : 'Một chút minh họa, chờ kỷ niệm của cậu';
     $('#reset-photos').hidden = true;
+    window.dispatchEvent(new CustomEvent('birthday:album-change', { detail: memories.map(({ id, title }) => ({ id, title })) }));
   });
   $('#make-wish').addEventListener('click', () => {
     if (candlesLit) {
@@ -270,6 +274,7 @@
       $('#wish-message').classList.add('wished');
       motion?.wish($('#cake-art'), $('#wish-message'));
       celebrate(130);
+      window.dispatchEvent(new Event('birthday:wish-made'));
     } else {
       candlesLit = true;
       $('#cake-art').classList.remove('blown');
@@ -282,7 +287,8 @@
     const button = event.currentTarget;
     $('#compliment').textContent = content.compliments[hugCount % content.compliments.length];
     hugCount++;
-    $('#hug-count').textContent = `${hugCount} cái ôm đã được gửi đến Hà M ♡`;
+    $('#hug-count').textContent = `${hugCount} cái ôm đã được gửi đến ${content.recipient} ♡`;
+    window.dispatchEvent(new Event('birthday:hug-sent'));
     button.classList.remove('is-hugged');
     requestAnimationFrame(() => button.classList.add('is-hugged'));
     if (reduced.matches) return;
@@ -365,74 +371,34 @@
     }
     celebrationFrame = requestAnimationFrame(frame);
   }
-  let audio;
-  let master;
-  let musicOn = false;
-  let musicTimer;
-  let musicStep = 0;
-  let musicStarting = false;
-  // Giai điệu hộp nhạc tự tạo, chỉ tổng hợp âm thanh sau khi người xem bấm bật.
-  const melody = [72, 76, 79, 76, 74, 77, 81, 79, 76, 72, 74, 76, 79, 76, 74, 0, 72, 76, 79, 84, 81, 79, 77, 76, 74, 77, 76, 74, 72, 0, 0, 0];
-  function tone(note, time, volume, duration = 1.25) {
-    if (!note || !audio || audio.state !== 'running') return;
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-    oscillator.type = 'sine';
-    oscillator.frequency.value = 440 * 2 ** ((note - 69) / 12);
-    gain.gain.setValueAtTime(0, time);
-    gain.gain.linearRampToValueAtTime(volume, time + .015);
-    gain.gain.exponentialRampToValueAtTime(.0001, time + duration);
-    oscillator.connect(gain);gain.connect(master);
-    oscillator.start(time);oscillator.stop(time + duration + .1);
-  }
-  function musicTick() {
-    if (!musicOn || document.hidden || !audio || audio.state !== 'running') return;
-    tone(melody[musicStep % melody.length], audio.currentTime, .16);
-    if (musicStep % 4 === 0) tone([48, 53, 55, 48][Math.floor(musicStep / 4) % 4], audio.currentTime, .08, 2);
-    musicStep++;
-  }
-  $('#sound-toggle').addEventListener('click', async () => {
-    if (musicStarting) return;
-    musicStarting = true;
-    try {
-      if (!audio) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) throw new Error('Audio unavailable');
-        audio = new AudioContextClass();
-        master = audio.createGain();master.gain.value = .35;master.connect(audio.destination);
-      }
-      if (musicOn) {
-        musicOn = false;
-        clearInterval(musicTimer);
-        await audio.suspend();
-      } else {
-        await audio.resume();
-        musicOn = true;
-        musicTick();
-        musicTimer = setInterval(musicTick, 430);
-      }
-      $('#sound-toggle').setAttribute('aria-pressed', String(musicOn));
-      $('#sound-toggle').setAttribute('aria-label', musicOn ? 'Tắt nhạc hộp nhạc' : 'Bật chút nhạc');
-      $('#sound-toggle').querySelector('span').textContent = musicOn ? 'Tắt nhạc nhé' : 'Bật chút nhạc';
-    } catch {
-      musicOn = false;
-      clearInterval(musicTimer);
-      $('#sound-toggle').setAttribute('aria-pressed', 'false');
-      toast('Trình duyệt chưa phát được nhạc. Cậu vẫn có thể mở mọi món quà nhé.');
-    } finally { musicStarting = false; }
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (audio && musicOn) {
-      (document.hidden ? audio.suspend() : audio.resume()).catch(() => {});
-    }
-  });
   window.addEventListener('pagehide', () => {
-    clearInterval(musicTimer);
     clearTimeout(toastTimer);
     cancelAnimationFrame(celebrationFrame);
-    if (audio && audio.state !== 'closed') audio.close().catch(() => {});
     revokeUploads();
   });
+  window.BirthdayAlbum = {
+    list() { return memories.map(item => ({ ...item })); },
+    replace(items, { custom = true } = {}) {
+      if ($('#photo-dialog').open) $('#photo-dialog').close();
+      viewerLoadId++; cancelPendingImage();
+      const oldUrls = uploadedUrls;
+      memories = items.map(item => ({ ...item }));
+      uploadedUrls = memories.filter(item => item.file && item.image?.startsWith('blob:')).map(item => item.image);
+      oldUrls.filter(url => !uploadedUrls.includes(url)).forEach(url => URL.revokeObjectURL(url));
+      usingLocalPhotos = custom; demoActive = !custom && !!content.demo100;
+      setFilter('all');
+      $('#reset-photos').hidden = !custom;
+      $('#album-status').textContent = custom ? `${memories.length} kỷ niệm của bạn · Lưu project để chỉnh tiếp.` : 'Album ảnh mẫu';
+      $('#album-demo-badge').textContent = custom ? 'Những kỷ niệm dành riêng cho cậu' : 'Album ảnh mẫu';
+      window.dispatchEvent(new CustomEvent('birthday:album-change', { detail: memories.map(({ id, title }) => ({ id, title })) }));
+    },
+    show(id) { if (filter !== 'all') setFilter('all'); const wasOpen = $('#photo-dialog').open; photoIndex = memories.findIndex(item => item.id === id); if (photoIndex < 0) return; updatePhoto(wasOpen ? 1 : 0); if (!wasOpen) openDialog($('#photo-dialog')); },
+    next() { photoIndex++; updatePhoto(1); },
+    exportSnapshot() {
+      if (!usingLocalPhotos) return null;
+      return memories.map(item => ({ ...item }));
+    }
+  };
   renderMemories();
   $('#album-status').textContent = demoActive ? '100 ảnh chụp mẫu, chưa phải ảnh cá nhân của Hà M.' : 'Những hình minh họa đang giữ chỗ cho ảnh của Hà M.';
   if (!demoActive) $('#album-demo-badge').textContent = 'Một chút minh họa, chờ kỷ niệm của cậu';
