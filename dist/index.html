@@ -7,7 +7,11 @@
   <meta name="description" content="Một chút màu hồng, vài chiếc mèo và thật nhiều điều dịu dàng. Một món quà sinh nhật dành riêng cho Hà M.">
   <meta name="robots" content="noindex, nofollow">
   <title>Gửi Hà M — Một chiếc hộp sinh nhật</title>
+  <script>if (!location.hash && window.top === window.self) document.documentElement.classList.add('opening-pending');</script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" as="image" href="assets/cutscene/shore.webp">
+  <link rel="preload" as="image" href="assets/cutscene/girl.webp">
+  <link rel="preload" as="image" href="assets/cutscene/girl-pick.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +25,8 @@
   <link rel="stylesheet" href="zoro-theme.css?v=31">
   <link rel="stylesheet" href="surprises.css?v=32">
   <link rel="stylesheet" href="share.css?v=1">
-  <link rel="stylesheet" href="bouquet-scene.css?v=1">
+  <link rel="stylesheet" href="bouquet-scene.css?v=2">
+  <link rel="stylesheet" href="opening-scene.css?v=1">
   <script src="content.js?v=3" defer></script>
   <script src="demo-photos.js?v=4" defer></script>
   <script src="effects.js?v=3" defer></script>
@@ -30,16 +35,22 @@
   <script src="music-config.js?v=1" defer></script>
   <script src="music.js?v=1" defer></script>
   <script src="zip-core.js?v=2" defer></script>
-  <script src="studio-core.js?v=31" defer></script>
+  <script src="studio-core.js?v=32" defer></script>
   <script src="studio.js?v=31" defer></script>
-  <script src="story.js?v=30" defer></script>
+  <script src="story.js?v=31" defer></script>
   <script src="zoro-theme.js?v=31" defer></script>
   <script src="surprises.js?v=32" defer></script>
   <script src="music-export.js?v=1" defer></script>
   <script src="share.js?v=1" defer></script>
-  <script src="bouquet-scene.js?v=1" defer></script>
+  <script src="bouquet-scene.js?v=2" defer></script>
+  <script src="opening-scene.js?v=1" defer></script>
 </head>
 <body>
+  <div id="opening-cutscene" class="opening-cutscene" role="dialog" aria-modal="true" aria-label="Câu chuyện mở đầu">
+    <div class="opening-visual" aria-hidden="true"></div>
+    <p id="opening-caption" class="opening-caption" aria-live="polite">Có một lời nhắn đang trôi tới...</p>
+    <button id="opening-skip" type="button">Bỏ qua đoạn mở đầu</button>
+  </div>
   <a class="skip-link" href="#main">Đến món quà</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
@@ -64,6 +75,7 @@
         <h1 id="hero-title">Hà M ơi,<br>sinh nhật<br><span>thật vui nhé!</span><svg class="headline-heart" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 47S3 33 6 17C9 3 25 7 28 16 34 2 50 7 50 20c0 13-22 27-22 27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h1>
         <p>Mình gom những điều bé xíu, dễ thương nhất<br class="desktop-break"> vào đây. Tất cả, chỉ để dành riêng cho cậu.</p>
         <button class="button primary" id="open-gift"><svg class="icon filled"><use href="#i-heart"/></svg>Mở quà của cậu<svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        <button class="opening-replay" id="opening-replay" type="button">↺ Xem lại đoạn mở đầu</button>
         <span class="handwritten hero-note">mở nhẹ thôi, có một chiếc mèo đang ngủ ♡</span>
       </div>
       <div class="hero-art">
@@ -93,9 +105,9 @@
     </section>
     <section class="bouquet-scene section-pad" id="bouquet" aria-labelledby="bouquet-title">
       <div class="bouquet-scene-inner wrap">
-        <div class="bouquet-copy"><span class="section-kicker">02 / MỘT BÓ HOA DÀNH CHO CẬU</span><h2 id="bouquet-title">Từng tia sáng,<br><span class="pink">thành một bó hoa.</span></h2><p>Mình gom những sắc màu dịu dàng nhất, để gửi cậu một ngày thật rực rỡ.</p></div>
+        <div class="bouquet-copy"><span class="section-kicker">02 / MỘT BÓ HOA DÀNH CHO CẬU</span><h2 id="bouquet-title">Trái tim lấp lánh,<br><span class="pink">đập rồi nở thành hoa.</span></h2><p>Những hạt sáng cùng chung một nhịp, rồi hóa thành bó hoa dành riêng cho cậu.</p></div>
         <div class="bouquet-stage"><canvas id="bouquet-particles" aria-hidden="true"></canvas><img id="bouquet-image" src="assets/bouquet/bouquet.webp" data-fallback-src="assets/bouquet/bouquet.png" alt="Bó hoa hồng và cẩm chướng màu hồng, hoa trắng, hoa vàng cùng những bông hoa xanh nhỏ" width="1351" height="1164" loading="lazy"></div>
-        <div class="bouquet-footer"><p>Mong niềm vui sẽ nở quanh cậu, hôm nay và cả những ngày sau. ♡</p><button id="bouquet-replay" type="button">✧ Cho hoa nở lại</button></div>
+        <div class="bouquet-footer"><p>Mong niềm vui sẽ nở quanh cậu, hôm nay và cả những ngày sau. ♡</p><button id="bouquet-replay" type="button">✧ Xem tim đập lại</button></div>
       </div>
     </section>
     <section class="wish-section section-pad" id="wish" aria-labelledby="wish-title"><div class="wish-dots" aria-hidden="true"></div><div class="wrap wish-layout">

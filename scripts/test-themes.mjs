@@ -9,7 +9,7 @@ import './manifest.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url)), output = path.join(root, 'qa/themes-' + Date.now()); await mkdir(output, { recursive: true });
 const server = createStaticServer(path.join(root, 'dist')); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); const url = `http://127.0.0.1:${server.address().port}/`;
 let browser, page; const errors = [], checks = [];
-async function ready(p) { p.on('pageerror', e => errors.push(e.message)); await p.waitForFunction(() => window.BirthdayStudio && document.body.dataset.musicReady === 'true'); }
+async function ready(p) { p.on('pageerror', e => errors.push(e.message)); await p.waitForFunction(() => window.BirthdayStudio && document.body.dataset.musicReady === 'true'); if (await p.locator('#opening-skip').isVisible()) { await p.locator('#opening-skip').click(); await p.locator('#opening-cutscene').waitFor({ state: 'hidden' }); } }
 async function contrast(p, selector, background) { return p.locator(selector).evaluate((element, bg) => { const rgb = color => color.match(/[\d.]+/g).slice(0,3).map(Number); const luminance = color => rgb(color).map(c => { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }).reduce((sum, c, i) => sum + c * [.2126,.7152,.0722][i], 0); const foreground = luminance(getComputedStyle(element).color), backdrop = luminance(bg === 'self' ? getComputedStyle(element).backgroundColor : getComputedStyle(document.body).backgroundColor); return (Math.max(foreground,backdrop)+.05)/(Math.min(foreground,backdrop)+.05); }, background); }
 try {
   browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });

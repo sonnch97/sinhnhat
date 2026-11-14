@@ -12,7 +12,7 @@ const server = createStaticServer(path.join(root,'dist'));
 await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
 const url = `http://127.0.0.1:${server.address().port}/`, errors = [], checks = [];
 let browser, page;
-async function ready(p) { p.on('pageerror', error => errors.push(error.message)); await p.waitForFunction(() => document.body.dataset.storyReady === 'true' && document.body.dataset.musicReady === 'true' && window.BirthdaySurprises); }
+async function ready(p) { p.on('pageerror', error => errors.push(error.message)); await p.waitForFunction(() => document.body.dataset.storyReady === 'true' && document.body.dataset.musicReady === 'true' && window.BirthdaySurprises); if (await p.locator('#opening-skip').isVisible()) { await p.locator('#opening-skip').click(); await p.locator('#opening-cutscene').waitFor({ state: 'hidden' }); } }
 async function go(p,id) { assert.equal(await p.evaluate(id => BirthdayStory.go(id,{focus:false}),id),true); }
 async function fit(p) { assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('#story-navigation').getBoundingClientRect().bottom <= innerHeight + 1)); }
 async function hunt(p, name) {

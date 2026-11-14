@@ -29,7 +29,10 @@ Chỉ cần EXE để dùng app hoặc chép sang máy khác.
 Nếu bản cũ đang mở, đóng bản cũ trước khi mở EXE mới.
 
 ĐI QUA CÁC CẢNH
+Mở đầu: chai chứa cuộn thư trôi dạt vào bờ; cô gái hoạt hình nhặt và mở chai.
+Có thể bỏ qua đoạn mở đầu hoặc xem lại ở cảnh Lời chào.
 Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm.
+Bó hoa bắt đầu bằng trái tim hạt sáng đập theo nhịp rồi nở thành hoa; bấm Xem tim đập lại để xem lại.
 Bấm Tiếp / Quay lại, phím ← →, chọn số cảnh hoặc vuốt ngang trên điện thoại.
 Chỉ một cảnh hiển thị; album nhiều ảnh và thư dài cuộn bên trong cảnh đó.
 Tự chuyển dùng thời lượng ở Tạo món quà > Trình chiếu; có tạm dừng/tiếp tục/dừng.

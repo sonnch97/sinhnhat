@@ -2,13 +2,17 @@
 
 Website tĩnh, không cần tài khoản hay đăng nhập để xem. Thiết kế màu hồng, mèo minh họa tự vẽ, album Polaroid, góc mèo hóa trang Zoro, bánh sinh nhật có thể tắt/thắp nến và giai điệu hộp nhạc tự tổng hợp.
 
-## Bản 3.3 — cảnh bó hoa động
+## Bản 3.4 — đoạn phim mở đầu trên bãi biển
 
-Hành trình hiện có sáu cảnh: **Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm**. Ở cảnh bó hoa, những hạt sáng màu hồng tụ thành bó hoa rồi bó hoa đung đưa nhẹ. Nút **Cho hoa nở lại** chạy lại hiệu ứng. Ảnh bó hoa dựa sát ảnh người dùng cung cấp, có bản WebP nền trong suốt cho website và PNG dự phòng trong `dist/assets/bouquet/`.
+Khi mở website từ đầu, một chai thủy tinh chứa cuộn thư lênh đênh trên biển rồi dạt vào bờ. Cô gái hoạt hình lấy cảm hứng từ ảnh tham chiếu bước tới, nhặt và mở chai; hành trình tiếp tục ở cảnh **Lời chào**. Có nút **Bỏ qua đoạn mở đầu** và **Xem lại đoạn mở đầu**. Liên kết tới một cảnh cụ thể và bản xem trước trong trình chỉnh sửa mở thẳng cảnh đó. Ảnh chân dung tham chiếu không được đóng gói cùng website.
 
-Cảnh hoạt động bằng Canvas và dừng khi chuyển cảnh hoặc ẩn tab. Người bật tùy chọn giảm chuyển động sẽ thấy bó hoa tĩnh ngay. Nhạc và thời lượng trình chiếu của cảnh bó hoa có thể chỉnh riêng như các cảnh khác; website ZIP đóng gói ảnh và hiệu ứng để chạy ngoại tuyến.
+EXE 3.4.0: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.0-Windows-x64.exe`. Mã SHA256 và báo cáo kiểm tra nằm cùng thư mục.
 
-EXE 3.3.0: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.3.0-Windows-x64.exe`. Mã SHA256 và báo cáo kiểm tra nằm cùng thư mục.
+## Trái tim hạt sáng biết đập
+
+Hành trình hiện có sáu cảnh: **Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm**. Ở cảnh bó hoa, các hạt sáng màu hồng tạo thành trái tim, đập theo nhịp rõ ràng rồi chuyển thành bó hoa đung đưa nhẹ. Nút **Xem tim đập lại** chạy lại toàn bộ hiệu ứng. Ảnh bó hoa dựa sát ảnh người dùng cung cấp, có bản WebP nền trong suốt cho website và PNG dự phòng trong `dist/assets/bouquet/`.
+
+Cảnh hoạt động bằng Canvas và dừng khi chuyển cảnh hoặc ẩn tab. Người bật tùy chọn giảm chuyển động sẽ thấy bó hoa tĩnh ngay. Nhạc và thời lượng trình chiếu của cảnh bó hoa có thể chỉnh riêng như các cảnh khác; mặc định là 12 giây để thấy trọn nhịp tim và lúc hoa nở. Website ZIP đóng gói ảnh và hiệu ứng để chạy ngoại tuyến.
 
 ## Bản 3.2 — 5 bí mật và kho báu cuối
 

@@ -13,7 +13,7 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const url = `http://127.0.0.1:${server.address().port}/`, checks = [], errors = [];
 const artFiles = ['grand-line.png', 'zoro-gift.png', 'zoro-siesta.png', 'zoro-birthday.png'];
 let browser, page;
-async function ready(p) { p.on('pageerror', error => errors.push(error.message)); await p.waitForFunction(() => document.body.dataset.storyReady === 'true' && document.body.dataset.musicReady === 'true'); }
+async function ready(p) { p.on('pageerror', error => errors.push(error.message)); await p.waitForFunction(() => document.body.dataset.storyReady === 'true' && document.body.dataset.musicReady === 'true'); if (await p.locator('#opening-skip').isVisible()) { await p.locator('#opening-skip').click(); await p.locator('#opening-cutscene').waitFor({ state: 'hidden' }); } }
 async function choose(p, key) { await p.locator('#theme-settings').click(); await p.locator(`.theme-card[data-theme=${key}]`).click(); await p.locator('#studio-theme-page').click(); }
 async function fit(p) { assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('#main').clientHeight > 250 && document.querySelector('#story-navigation').getBoundingClientRect().bottom <= innerHeight + 1)); }
 async function scenes(p, prefix) {

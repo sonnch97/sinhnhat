@@ -25,7 +25,7 @@ const servers = [];
 async function serve(dir) { const server = createStaticServer(dir); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); servers.push(server); return `http://127.0.0.1:${server.address().port}/`; }
 const url = await serve(path.join(root, 'dist'));
 let browser, page; const checks = [], errors = [];
-async function ready(p) { p.on('pageerror', e => errors.push(e.message)); await p.waitForFunction(() => document.body.dataset.musicReady === 'true'); }
+async function ready(p) { p.on('pageerror', e => errors.push(e.message)); await p.waitForFunction(() => document.body.dataset.musicReady === 'true'); if (await p.locator('#opening-skip').isVisible()) { await p.locator('#opening-skip').click(); await p.locator('#opening-cutscene').waitFor({ state: 'hidden' }); } }
 async function closeEditor(p) { await p.locator('#music-close').click(); await p.waitForFunction(() => !document.getElementById('music-editor').open); }
 async function scene(p, selector, key) { if(await p.evaluate(key=>window.BirthdayStory?.go(key,{focus:false}),key)){await p.waitForFunction(key=>document.body.dataset.musicScene===key,key);return;} await p.locator(selector).evaluate(e => window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY + 4)); await p.waitForFunction(key => document.body.dataset.musicScene === key, key); }
 async function played(p, id) { await p.waitForFunction(id => document.body.dataset.musicTrack === id && !document.getElementById('scene-audio').paused && document.getElementById('scene-audio').currentTime > .1, id); }

@@ -12,7 +12,7 @@ const songs = [440, 660, 880].map((_, i) => path.join(output, `bai-${i + 1}.wav`
 const photoDir = path.join(root, 'dist/assets/demo100'), photos = (await readdir(photoDir)).filter(n => n.endsWith('-full.jpg')).slice(0, 2).map(n => path.join(photoDir, n));
 const server = createStaticServer(path.join(root, 'dist')); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); const url = `http://127.0.0.1:${server.address().port}/`;
 let browser, page; const errors = [], checks = [];
-async function ready(p) { p.on('pageerror', e => errors.push(e.message)); await p.waitForFunction(() => window.BirthdayStudio && document.body.dataset.musicReady === 'true'); }
+async function ready(p) { p.on('pageerror', e => errors.push(e.message)); await p.waitForFunction(() => window.BirthdayStudio && document.body.dataset.musicReady === 'true'); if (await p.locator('#opening-skip').isVisible()) { await p.locator('#opening-skip').click(); await p.locator('#opening-cutscene').waitFor({ state: 'hidden' }); } }
 async function tab(p, name) { await p.locator(`[data-tab="${name}"]`).click(); }
 async function closeMusic(p) { await p.locator('#music-close').click(); await p.waitForFunction(() => !document.getElementById('music-editor').open); }
 async function scroll(p, selector, scene) { if(await p.evaluate(key=>window.BirthdayStory?.go(key,{focus:false}),scene)){await p.waitForFunction(key=>document.body.dataset.musicScene===key,scene);return;} await p.locator(selector).evaluate(el => window.scrollTo(0, scrollY + el.getBoundingClientRect().top + 4)); await p.waitForFunction(scene => document.body.dataset.musicScene === scene, scene); }

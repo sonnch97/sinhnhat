@@ -10,7 +10,12 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const context = canvas.getContext('2d', { alpha: true });
-  const TOTAL_MS = 4700;
+  const HEART_FORMED_MS = 1100;
+  const HEART_HOLD_MS = 4600;
+  const IMAGE_REVEAL_MS = 6650;
+  const MORPH_END_MS = 7750;
+  const TOTAL_MS = 8700;
+  const PINKS = [[255, 122, 193], [255, 164, 214], [255, 208, 235], [245, 87, 175], [255, 142, 206], [255, 187, 225], [238, 100, 176]];
   let samples = [];
   let particles = [];
   let frame = 0;
@@ -40,7 +45,7 @@
   function showStill() {
     cancelAnimationFrame(frame);
     frame = 0;
-    section.classList.remove('bouquet-assembling', 'bouquet-revealing');
+    section.classList.remove('bouquet-assembling', 'bouquet-revealing', 'bouquet-heartbeat');
     section.classList.add('bouquet-complete');
     context?.clearRect(0, 0, width, height);
   }
@@ -89,52 +94,100 @@
     return points;
   }
 
+  function heartPoint(angle, spread = 1) {
+    const x = 16 * Math.pow(Math.sin(angle), 3) / 18;
+    const y = (13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle)) / 18;
+    return { x: .5 + x * .41 * spread, y: .51 - y * .35 * spread };
+  }
+
   function makeParticles() {
-    const count = matchMedia('(max-width: 650px)').matches ? 640 : 1120;
+    const count = matchMedia('(max-width: 650px)').matches ? 920 : 1650;
+    const outlineCount = Math.round(count * .56);
+    const innerCount = Math.round(count * .25);
     particles = Array.from({ length: count }, (_, index) => {
-      const target = samples[Math.floor(Math.random() * samples.length)];
-      const angle = Math.random() * Math.PI * 2;
-      const heartX = 16 * Math.pow(Math.sin(angle), 3) / 18;
-      const heartY = (13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle)) / 18;
-      const spread = rand(.72, 1.27);
+      const outline = index < outlineCount;
+      const inner = index >= outlineCount && index < outlineCount + innerCount;
+      const angle = outline
+        ? Math.PI * 2 * (index + rand(-.35, .35)) / outlineCount
+        : rand(0, Math.PI * 2);
+      const spread = outline ? rand(.955, 1.045) : inner ? rand(.43, .95) : rand(.98, 1.29);
+      const heart = heartPoint(angle, spread);
       return {
-        x: .5 + heartX * .36 * spread + rand(-.045, .045),
-        y: .48 - heartY * .36 * spread + rand(-.045, .045),
-        target,
-        delay: rand(150, 1040),
-        drift: rand(-.13, .13),
+        startX: rand(-.05, 1.05),
+        startY: rand(-.08, 1.08),
+        heartX: heart.x,
+        heartY: heart.y,
+        target: samples[Math.floor(Math.random() * samples.length)],
+        delay: rand(0, 290),
+        drift: rand(-.034, .034),
         phase: rand(0, Math.PI * 2),
-        radius: index % 13 === 0 ? rand(2.3, 3.4) : rand(1.1, 2.3)
+        radius: index % 31 === 0 ? rand(2.3, 3.2) : rand(1.1, 2.05),
+        opacity: outline ? rand(.76, 1) : inner ? rand(.45, .78) : rand(.23, .63),
+        tint: index % 7
       };
     });
   }
 
+  function heartbeat(time) {
+    const phase = ((time - HEART_FORMED_MS) % 980 + 980) % 980 / 980;
+    const pulse = (center, width, strength) => strength * Math.exp(-Math.pow((phase - center) / width, 2));
+    return .99 + pulse(.16, .055, .105) + pulse(.38, .075, .15);
+  }
+
+  function drawHeartOutline(scale, opacity) {
+    if (opacity <= 0) return;
+    context.save();
+    context.beginPath();
+    for (let i = 0; i <= 90; i++) {
+      const point = heartPoint(i * Math.PI * 2 / 90, scale);
+      if (i === 0) context.moveTo(point.x * width, point.y * height);
+      else context.lineTo(point.x * width, point.y * height);
+    }
+    context.closePath();
+    context.strokeStyle = '#ff8bc9';
+    context.lineWidth = 1.8;
+    context.globalAlpha = opacity * .32;
+    context.shadowColor = '#ff7ec5';
+    context.shadowBlur = 17;
+    context.stroke();
+    context.restore();
+  }
+
   function draw(time) {
     context.clearRect(0, 0, width, height);
-    if (time < 2500) {
-      const glow = context.createRadialGradient(width / 2, height * .45, width * .1, width / 2, height * .45, width * .5);
-      glow.addColorStop(0, 'rgba(255,159,207,.06)');
-      glow.addColorStop(1, 'rgba(255,159,207,0)');
-      context.fillStyle = glow;
-      context.fillRect(0, 0, width, height);
-    }
-    const fade = 1 - ease((time - 3150) / 1350);
+    const morph = ease((time - HEART_HOLD_MS) / (MORPH_END_MS - HEART_HOLD_MS));
+    const heartVisibility = ease(time / HEART_FORMED_MS) * (1 - ease((time - HEART_HOLD_MS) / 1150));
+    const beat = heartbeat(time);
+    const fade = 1 - ease((time - 7470) / (TOTAL_MS - 7470));
     if (fade <= 0) return;
-    const appear = clamp(time / 430);
+
+    const glow = context.createRadialGradient(width / 2, height * .47, width * .07, width / 2, height * .47, width * .47);
+    glow.addColorStop(0, `rgba(255,115,193,${.12 * heartVisibility * fade})`);
+    glow.addColorStop(1, 'rgba(255,115,193,0)');
+    context.fillStyle = glow;
+    context.fillRect(0, 0, width, height);
+    drawHeartOutline(beat, heartVisibility * fade);
+
     for (const particle of particles) {
-      const progress = ease((time - particle.delay) / 2600);
-      const swirl = (1 - progress) * Math.sin(time / 400 + particle.phase) * particle.drift;
+      const formed = ease((time - particle.delay) / 790);
+      const beatX = .5 + (particle.heartX - .5) * beat;
+      const beatY = .51 + (particle.heartY - .51) * beat;
+      const heartX = particle.startX * (1 - formed) + beatX * formed;
+      const heartY = particle.startY * (1 - formed) + beatY * formed;
       const targetX = imageLeft + particle.target.x * imageWidth;
       const targetY = imageTop + particle.target.y * imageHeight;
-      const x = (particle.x + swirl) * width * (1 - progress) + targetX * progress;
-      const y = (particle.y + Math.cos(time / 540 + particle.phase) * particle.drift * .45) * height * (1 - progress) + targetY * progress;
-      const color = particle.target;
-      const mix = progress * .92;
-      const r = Math.round(255 * (1 - mix) + color.r * mix);
-      const g = Math.round(117 * (1 - mix) + color.g * mix);
-      const b = Math.round(192 * (1 - mix) + color.b * mix);
-      context.fillStyle = `rgba(${r},${g},${b},${appear * fade * (particle.radius > 2.3 ? .95 : .8)})`;
-      const size = particle.radius * (1 + .18 * Math.sin(time / 240 + particle.phase));
+      const swirl = (1 - morph) * morph * Math.sin(time / 360 + particle.phase) * particle.drift;
+      const x = heartX * width * (1 - morph) + targetX * morph + swirl * width;
+      const y = heartY * height * (1 - morph) + targetY * morph + swirl * height;
+      const pink = PINKS[particle.tint];
+      const mix = morph * .95;
+      const r = Math.round(pink[0] * (1 - mix) + particle.target.r * mix);
+      const g = Math.round(pink[1] * (1 - mix) + particle.target.g * mix);
+      const b = Math.round(pink[2] * (1 - mix) + particle.target.b * mix);
+      const twinkle = .82 + .18 * Math.sin(time / 230 + particle.phase);
+      const alpha = particle.opacity * clamp(time / 450) * fade * twinkle;
+      context.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+      const size = particle.radius * (1 + (beat - 1) * 1.3 * (1 - morph));
       context.fillRect(x - size / 2, y - size / 2, size, size);
     }
   }
@@ -145,7 +198,8 @@
     if (lastTick) elapsed += Math.min(now - lastTick, 50);
     lastTick = now;
     draw(elapsed);
-    if (elapsed >= 2250) section.classList.add('bouquet-revealing');
+    section.classList.toggle('bouquet-heartbeat', elapsed >= HEART_FORMED_MS && elapsed < HEART_HOLD_MS);
+    if (elapsed >= IMAGE_REVEAL_MS) section.classList.add('bouquet-revealing');
     if (elapsed >= TOTAL_MS) {
       showStill();
       return;
@@ -171,7 +225,7 @@
       lastTick = 0;
       started = true;
       makeParticles();
-      section.classList.remove('bouquet-complete', 'bouquet-revealing');
+      section.classList.remove('bouquet-complete', 'bouquet-revealing', 'bouquet-heartbeat');
       section.classList.add('bouquet-assembling');
     }
     if (!frame && elapsed < TOTAL_MS) frame = requestAnimationFrame(tick);
@@ -230,5 +284,10 @@
 
   syncScene(window.BirthdayStory?.current || document.body.dataset.storyScene);
   prepare();
-  window.BirthdayBouquet = { replay: () => { pause(); play({ replay: true }); }, get ready() { return ready; }, get playing() { return !!frame; } };
+  window.BirthdayBouquet = {
+    replay: () => { pause(); play({ replay: true }); },
+    get ready() { return ready; },
+    get playing() { return !!frame; },
+    get elapsed() { return elapsed; }
+  };
 })();
