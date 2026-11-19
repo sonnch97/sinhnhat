@@ -2,6 +2,12 @@
 
 Website tĩnh, không cần tài khoản hay đăng nhập để xem. Thiết kế màu hồng, mèo minh họa tự vẽ, album Polaroid, góc mèo hóa trang Zoro, bánh sinh nhật có thể tắt/thắp nến và giai điệu hộp nhạc tự tổng hợp.
 
+## Bản 3.4.2 — chai thư lúc hoàng hôn
+
+Đoạn mở đầu dùng hình động từ GIF **Message in a Bottle at Sunset** do người dùng cung cấp. Ứng dụng phát một lượt bằng MP4 rồi vào cảnh Lời chào. Có thể bỏ qua hoặc phát lại.
+
+EXE 3.4.2: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.2-Windows-x64.exe`.
+
 ## Bản 3.4.1 — chuyển động mở đầu tự nhiên hơn
 
 Chai thư trôi nhỏ hơn, nhấp nhô theo từng đợt sóng, chậm dần khi cập bờ và có bọt nước chạm cát. Cô gái có hai dáng bước nối tiếp, bóng chân bám mặt cát và chuyển sang tư thế cúi nhặt trong thời gian ngắn để tránh cảm giác sai khớp. Nhấn **Xem lại đoạn mở đầu** ở cảnh Lời chào để xem từ đầu.

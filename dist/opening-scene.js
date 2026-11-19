@@ -9,7 +9,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let state = 'idle';
   let locked = [];
-  const cues = [[0,'Có một lời nhắn đang trôi tới…'],[4.5,'Sóng đưa chiếc chai vào bờ.'],[6.3,'Một cô gái trông thấy nó.'],[9.1,'Trong chai có một cuộn thư nhỏ…'],[11,'Cùng mở ra nhé ♡']];
   function end() {
     if (!root.classList.contains('opening-pending')) return;
     state = 'done';
@@ -42,12 +41,12 @@
     if (!film.src) film.src = film.dataset.src;
     film.currentTime = 0;
     skip.focus({preventScroll:true});
-    caption.textContent = cues[0][1];
+    caption.textContent = 'Có một lời nhắn đang trôi tới…';
     resume.hidden = true;
     if (reduce.matches) {
       state = 'reduced';
       film.preload = 'auto';
-      if (film.readyState >= 1) film.currentTime = Math.max(0,film.duration - 1);
+      if (film.readyState >= 1) film.currentTime = Math.max(0,film.duration - 0.25);
       caption.textContent = 'Một chai thư đã cập bờ.';
       skip.textContent = 'Mở món quà';
     } else {
@@ -56,14 +55,9 @@
     }
     document.dispatchEvent(new Event('birthday:opening-start'));
   }
-  film.addEventListener('loadedmetadata',()=>{ if (state === 'reduced') film.currentTime = Math.max(0,film.duration - 1); });
+  film.addEventListener('loadedmetadata',()=>{ if (state === 'reduced') film.currentTime = Math.max(0,film.duration - 0.25); });
   film.addEventListener('ended',end);
   film.addEventListener('error',end);
-  film.addEventListener('timeupdate',()=>{
-    if (state !== 'playing') return;
-    const cue = cues.filter(([time])=>time<=film.currentTime).pop()[1];
-    if (cue !== caption.textContent) caption.textContent = cue;
-  });
   document.addEventListener('visibilitychange',()=>{
     if (state === 'playing') document.hidden ? film.pause() : startPlayback();
   });
