@@ -1,6 +1,6 @@
 {
   "name": "ha-m-birthday",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "private": true,
   "description": "Một chiếc hộp sinh nhật dành riêng cho Hà M",
   "scripts": {

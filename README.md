@@ -2,11 +2,15 @@
 
 Website tĩnh, không cần tài khoản hay đăng nhập để xem. Thiết kế màu hồng, mèo minh họa tự vẽ, album Polaroid, góc mèo hóa trang Zoro, bánh sinh nhật có thể tắt/thắp nến và giai điệu hộp nhạc tự tổng hợp.
 
+## Bản 3.4.1 — chuyển động mở đầu tự nhiên hơn
+
+Chai thư trôi nhỏ hơn, nhấp nhô theo từng đợt sóng, chậm dần khi cập bờ và có bọt nước chạm cát. Cô gái có hai dáng bước nối tiếp, bóng chân bám mặt cát và chuyển sang tư thế cúi nhặt trong thời gian ngắn để tránh cảm giác sai khớp. Nhấn **Xem lại đoạn mở đầu** ở cảnh Lời chào để xem từ đầu.
+
+EXE 3.4.1: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.1-Windows-x64.exe`. Mã SHA256 và báo cáo kiểm tra nằm cùng thư mục.
+
 ## Bản 3.4 — đoạn phim mở đầu trên bãi biển
 
 Khi mở website từ đầu, một chai thủy tinh chứa cuộn thư lênh đênh trên biển rồi dạt vào bờ. Cô gái hoạt hình lấy cảm hứng từ ảnh tham chiếu bước tới, nhặt và mở chai; hành trình tiếp tục ở cảnh **Lời chào**. Có nút **Bỏ qua đoạn mở đầu** và **Xem lại đoạn mở đầu**. Liên kết tới một cảnh cụ thể và bản xem trước trong trình chỉnh sửa mở thẳng cảnh đó. Ảnh chân dung tham chiếu không được đóng gói cùng website.
-
-EXE 3.4.0: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.0-Windows-x64.exe`. Mã SHA256 và báo cáo kiểm tra nằm cùng thư mục.
 
 ## Trái tim hạt sáng biết đập
 
