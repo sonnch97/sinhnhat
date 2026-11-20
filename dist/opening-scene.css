@@ -8,3 +8,6 @@ html.opening-pending {overflow:hidden;}
 #opening-play {inset:auto auto 20%;} #opening-play[hidden],#opening-replay[hidden] {display:none;}
 #opening-replay {display:block;background:none;border:0;color:var(--accent,#974f6e);text-decoration:underline;text-underline-offset:3px;padding:.6em .2em;cursor:pointer;}
 
+/* The opening hands focus to a reading destination, outside the Tab order. */
+#hero-title[tabindex="-1"]:focus {outline:none;}
+
