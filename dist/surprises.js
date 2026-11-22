@@ -39,7 +39,7 @@
   finalDialog.innerHTML = '<button class="surprise-close" type="button" aria-label="Đóng kho báu">×</button><span class="surprise-kicker">HẢI TRÌNH ĐÃ ĐỦ 5 MẢNH</span><img id="surprise-final-art" src="assets/cat-gift.svg" alt="Món quà bí mật" width="190" height="190"><h2 id="surprise-final-title">Cậu tìm thấy kho báu rồi!</h2><p id="surprise-final-message"></p><div class="surprise-final-quote"><span>✦ MỘT LỜI CHÚC RIÊNG</span><p id="surprise-final-wish"></p></div><div class="surprise-final-actions"><button id="surprise-another-wish" class="surprise-small-button" type="button">Rút thêm lời chúc ✦</button><button class="surprise-continue" type="button">Mang theo niềm vui này ♡</button></div>';
   document.body.append(finalDialog);
   let wishIndex = 0, finalOpened = false, finalTimer;
-  function updateArt() { $('#surprise-final-art').src = document.body.dataset.theme === 'zoro' ? 'assets/themes/zoro/zoro-gift.png' : 'assets/cat-gift.svg'; }
+  function updateArt() { $('#surprise-final-art').src = window.BirthdayStudioModel.isOnePiece(document.body.dataset.theme) ? 'assets/themes/zoro/zoro-gift.png' : 'assets/cat-gift.svg'; }
   function nextWish() {
     const wishes = [...window.BIRTHDAY.wishes, ...window.BIRTHDAY.compliments].filter(Boolean);
     const wish = wishes.length ? wishes[wishIndex++ % wishes.length] : 'Mong mỗi ngày của cậu đều có một điều đáng yêu.';

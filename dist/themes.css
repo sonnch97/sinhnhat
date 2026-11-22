@@ -1,6 +1,6 @@
 /* Theme gallery: miniature layouts are CSS, available offline in the EXE and ZIP. */
 .studio-theme-launch{position:fixed;left:182px;bottom:20px;z-index:30;border:1px solid #dfcad6;border-radius:99px;padding:13px 17px;background:#fffafc;color:#754354;box-shadow:0 5px 24px #59374518;font-size:12px;font-weight:700;cursor:pointer}
-.theme-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.theme-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .theme-options .theme-card{position:relative;padding:8px 8px 14px;text-align:left;border:2px solid #ecdfe6;background:#fff;border-radius:16px;color:#684751;overflow:hidden;display:flex;flex-direction:column;gap:0;min-width:0;transition:border-color .15s,box-shadow .15s}
 .theme-options .theme-card:hover{border-color:#be819d;box-shadow:0 4px 18px #71445313}
 .theme-options .theme-card[aria-pressed=true]{border-color:#ba3c72;box-shadow:0 0 0 2px #f7dfeb}
@@ -46,6 +46,7 @@ body[data-theme] .mini-photo span{color:var(--gift-ink)}
 body[data-theme=rose] .memory-card{border-radius:10px 10px 3px 3px}
 body[data-theme=rose] .hero-art{border-radius:48% 52% 45% 55%;background:radial-gradient(ellipse,#fbe1ec80,transparent 70%)}
 body[data-theme=rose] .letter-paper{border-radius:4px 26px 4px 4px}
+@media(max-width:650px){.theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.theme-options{gap:10px}.theme-thumbnail{height:138px}.theme-sample-title{left:8px;top:43px;font-size:22px}.theme-sample-photo{right:8px;width:43px;height:62px;top:48px}.theme-sample-photo::before{left:3px;font-size:22px}.theme-card strong{font-size:12px}.theme-card-description{font-size:10px}.studio-theme-launch{bottom:12px;left:155px;padding:11px 14px;font-size:11px}.theme-sample-nav{font-size:6px;margin:10px}}
 @media(max-width:600px){body[data-theme] .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;height:auto;min-height:100px;padding-block:16px;gap:12px 8px}body[data-theme] .site-header nav{grid-column:1/-1;grid-row:2;justify-content:center;font-size:10px;gap:24px}body[data-theme] .site-header nav a:last-child{display:block}body[data-theme] .site-header .brand{min-width:0;overflow:hidden;font-size:22px;gap:6px}body[data-theme] .site-header .brand>span{min-width:0;overflow:hidden;text-overflow:ellipsis}body[data-theme] .brand-cat{flex-shrink:0}body[data-theme] .music-header-controls{max-width:138px}}
 @media(prefers-reduced-motion:reduce){.theme-card{transition:none!important}}

@@ -23,7 +23,7 @@
     ['.cake-note', 'một chiếc bánh từ tàu Sunny…'],
     ['.zoro-note h3', 'Có một kiếm sĩ đang trông quà cho cậu.'],
     ['#gift-dialog h2', name => 'Lên tàu thôi, ' + name + '!'],
-    ['#gift-dialog > p', 'Biển xanh, một người bạn đồng hành và thật nhiều điều dễ thương đang chờ cậu.'],
+    ['#gift-dialog > p', (_name, pink) => pink ? 'Biển hồng lúc hoàng hôn và một người bạn đồng hành đang chờ cậu.' : 'Biển xanh, một người bạn đồng hành và thật nhiều điều dễ thương đang chờ cậu.'],
     ['#zoro-dialog h2', 'Zoro, người giữ món quà.'],
     ['#zoro-dialog > p', name => 'Hôm nay nhận nhiệm vụ đặc biệt: trông quà, giữ bánh và chúc ' + name + ' thật vui.'],
     ['#zoro-dialog > button.button', 'Rõ rồi, kiếm sĩ! ♡']
@@ -31,7 +31,7 @@
   const moments = document.createElement('aside'); moments.className = 'zoro-moments'; moments.hidden = true; moments.setAttribute('aria-label', 'Những khoảnh khắc Zoro chibi');
   const heading = document.createElement('div'); heading.className = 'zoro-moments-heading';
   const label = document.createElement('span'); label.textContent = 'NHẬT KÝ TRÊN TÀU SUNNY';
-  const title = document.createElement('h3'); title.textContent = 'Những phút giây màu xanh.';
+  const title = document.createElement('h3');
   const note = document.createElement('p'); note.textContent = 'Ba bức tranh nhỏ cùng cậu đi qua hải trình hôm nay.';
   heading.append(label, title, note); moments.append(heading);
   const grid = document.createElement('div'); grid.className = 'zoro-moment-grid';
@@ -48,7 +48,10 @@
   const compliment = document.getElementById('compliment'), originalCompliment = compliment?.textContent, zoroCompliment = 'Có một người bạn đồng hành đang chờ cậu trên tàu Sunny.';
   let active = false;
   function render() {
-    const enabled = document.body.dataset.theme === 'zoro', name = window.BIRTHDAY.recipient || 'bạn';
+    const theme = document.body.dataset.theme;
+    const enabled = window.BirthdayStudioModel.isOnePiece(theme);
+    const pink = theme === 'zoro-pink';
+    const name = window.BIRTHDAY.recipient || 'bạn';
     if (enabled !== active) {
       for (const { element, file, alt, originalSrc, originalAlt } of images) if (element) {
         element.src = enabled ? base + file : originalSrc;
@@ -58,8 +61,9 @@
       active = enabled;
     }
     moments.hidden = !enabled;
+    title.textContent = pink ? 'Những phút giây màu hồng.' : 'Những phút giây màu xanh.';
     if (compliment && [originalCompliment, zoroCompliment].includes(compliment.textContent)) compliment.textContent = enabled ? zoroCompliment : originalCompliment;
-    for (const { element, value, original } of copy) if (element) element.textContent = enabled ? typeof value === 'function' ? value(name) : value : original.replaceAll('HÀ M', name.toLocaleUpperCase('vi')).replaceAll('Hà M', name);
+    for (const { element, value, original } of copy) if (element) element.textContent = enabled ? typeof value === 'function' ? value(name, pink) : value : original.replaceAll('HÀ M', name.toLocaleUpperCase('vi')).replaceAll('Hà M', name);
   }
   window.addEventListener('birthday:theme-change', render);
   render();

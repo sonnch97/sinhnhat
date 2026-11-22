@@ -31,13 +31,13 @@ try {
   const context = await browser.newContext({ viewport:{ width:1440,height:1000 }, reducedMotion:'reduce', acceptDownloads:true });
   await context.route(/https:\/\/fonts\./, route => route.abort()); page = await context.newPage(); await page.goto(url); await ready(page);
   const original = await page.locator('.hero-cat').getAttribute('src'), album = await page.evaluate(() => BirthdayAlbum.list().map(m => [m.id, m.image]));
-  await choose(page, 'zoro'); assert.equal(await page.locator('.theme-card').count(), 2); await scenes(page, 'desktop');
+  await choose(page, 'zoro'); assert.equal(await page.locator('.theme-card').count(), 3); await scenes(page, 'desktop');
   await page.evaluate(() => BirthdayStory.go('wish', { focus:false })); await page.locator('#make-wish').click(); await page.locator('#cake-art.blown').waitFor();
-  assert.equal(await page.locator('.flames i').count(), 3); checks.push('Nine themes; all five Zoro scenes show local artwork and illustrated sea backgrounds; birthday candles remain interactive');
+  assert.equal(await page.locator('.flames i').count(), 3); checks.push('Three themes; all five Zoro scenes show local artwork and illustrated sea backgrounds; birthday candles remain interactive');
   await page.setViewportSize({width:390,height:844}); await scenes(page,'phone'); await page.setViewportSize({width:1440,height:1000});
   await choose(page,'rose'); assert.equal(await page.locator('.hero-cat').getAttribute('src'), original); assert.equal(await page.locator('.zoro-moments').isVisible(),false); assert.ok((await page.locator('#zoro-dialog h2').textContent()).includes('Mèo M'));
   await choose(page,'zoro'); await page.locator('#studio-open').click(); await page.locator('#edit-recipient').fill('An Nhiên'); await page.locator('#studio-close').click(); assert.equal(await page.locator('#gift-dialog h2').textContent(), 'Lên tàu thôi, An Nhiên!');
-  await choose(page,'garden'); assert.equal(await page.locator('#gift-dialog h2').textContent(), 'Đúng An Nhiên rồi, meo!');
+  await choose(page,'rose'); assert.equal(await page.locator('#gift-dialog h2').textContent(), 'Đúng An Nhiên rồi, meo!');
   assert.deepEqual(await page.evaluate(() => BirthdayAlbum.list().map(m => [m.id,m.image])),album); checks.push('Desktop and 390 px layouts fit; switching themes restores original illustrations, updates recipient copy and leaves the user album intact');
   await page.evaluate(() => BirthdayStory.go('hero', {focus:false})); await choose(page,'zoro'); await page.locator('#theme-settings').click();
   await page.locator('#studio-cover-file').setInputFiles(path.join(root,'dist/assets/themes/zoro/zoro-siesta.png')); await page.locator('.cover-photo').waitFor();

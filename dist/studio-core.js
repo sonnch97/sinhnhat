@@ -2,8 +2,10 @@
   'use strict';
   const THEMES = {
     rose: { label: 'Mặc định', style: 'Lãng mạn', description: 'Thiệp hồng, đường cong mềm và những trái tim bé xíu.', accent: '#b8366e', soft: '#fff0f5', background: '#fffafb', ink: '#684751', muted: '#80616e', surface: '#fffefd', font: 'round', transition: 'soft' },
-    zoro: { label: 'One Piece · Zoro', style: 'Hải trình chibi', description: 'Biển Grand Line, tàu Sunny và những khoảnh khắc Zoro chibi màu nước. Một chuyến đi nhỏ đầy thương mến.', accent: '#346047', soft: '#e3edda', background: '#faf6e9', ink: '#2f493e', muted: '#536653', surface: '#fffdf3', font: 'round', transition: 'soft' }
+    zoro: { label: 'One Piece · Zoro', style: 'Hải trình chibi', description: 'Biển Grand Line, tàu Sunny và những khoảnh khắc Zoro chibi màu nước. Một chuyến đi nhỏ đầy thương mến.', accent: '#346047', soft: '#e3edda', background: '#faf6e9', ink: '#2f493e', muted: '#536653', surface: '#fffdf3', font: 'round', transition: 'soft' },
+    'zoro-pink': { label: 'One Piece · Hồng', style: 'Hải trình hồng', description: 'Zoro và tàu Sunny giữa sắc hồng hoàng hôn, với bản đồ hải trình và khung thư hồng phấn.', accent: '#a82b62', soft: '#f9dfeb', background: '#fff0f6', ink: '#573249', muted: '#765065', surface: '#fff8fc', font: 'round', transition: 'soft' }
   };
+  const isOnePiece = theme => theme === 'zoro' || theme === 'zoro-pink';
   const text = (value, fallback = '', max = 10000) => typeof value === 'string' ? value.slice(0, max) : fallback;
   const path = value => typeof value === 'string' && /^assets\/[a-zA-Z0-9_./-]+$/.test(value) && !value.split('/').some(p => !p || p === '..' || p === '.');
   function appearance(raw = {}) {
@@ -43,5 +45,5 @@
     if (cursor !== end || !entries.has('project.json')) throw Error('Thiếu nội dung project.');
     return entries;
   }
-  root.BirthdayStudioModel = { THEMES, appearance, content, path, readZip };
+  root.BirthdayStudioModel = { THEMES, isOnePiece, appearance, content, path, readZip };
 })(globalThis);
