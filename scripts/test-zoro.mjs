@@ -31,7 +31,7 @@ try {
   const context = await browser.newContext({ viewport:{ width:1440,height:1000 }, reducedMotion:'reduce', acceptDownloads:true });
   await context.route(/https:\/\/fonts\./, route => route.abort()); page = await context.newPage(); await page.goto(url); await ready(page);
   const original = await page.locator('.hero-cat').getAttribute('src'), album = await page.evaluate(() => BirthdayAlbum.list().map(m => [m.id, m.image]));
-  await choose(page, 'zoro'); assert.equal(await page.locator('.theme-card').count(), 9); await scenes(page, 'desktop');
+  await choose(page, 'zoro'); assert.equal(await page.locator('.theme-card').count(), 2); await scenes(page, 'desktop');
   await page.evaluate(() => BirthdayStory.go('wish', { focus:false })); await page.locator('#make-wish').click(); await page.locator('#cake-art.blown').waitFor();
   assert.equal(await page.locator('.flames i').count(), 3); checks.push('Nine themes; all five Zoro scenes show local artwork and illustrated sea backgrounds; birthday candles remain interactive');
   await page.setViewportSize({width:390,height:844}); await scenes(page,'phone'); await page.setViewportSize({width:1440,height:1000});

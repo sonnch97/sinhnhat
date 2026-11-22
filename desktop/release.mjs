@@ -44,7 +44,7 @@ dấu niêm phong và cái ôm. Tìm đủ để mở kho báu cuối với lờ
 1. TẠO MÓN QUÀ: nút ở thanh trên.
    Lời nhắn: tên, ngày sinh nhật, lời mở đầu, lá thư, chữ ký và lời chúc.
    Album: thêm ảnh, kéo thả/↑↓ sắp xếp, Chỉnh để cắt/xoay/chú thích.
-   Giao diện: 9 theme khác phong cách, phông chữ, ảnh bìa, xem trước điện thoại.
+   Giao diện: theme Mặc định và One Piece · Zoro, phông chữ, ảnh bìa, xem trước điện thoại.
    Trình chiếu: thời lượng từng ảnh/cảnh, tự chuyển và tạm dừng/tiếp tục.
 2. NHẠC TỪNG CẢNH: chọn bài cho từng đoạn, hộp quà và từng ảnh.
    Chỉnh âm lượng, phát lặp, điểm bắt đầu/kết thúc và chuyển nhạc mượt 0–5 giây.
@@ -60,15 +60,13 @@ Ctrl+Shift+S: đến phần xuất website.
 
 ĐỔI THEME
 Bấm Đổi theme ở thanh trên, hoặc Tạo món quà > Giao diện.
-Hồng dịu dàng: lãng mạn. Tím mộng mơ: bầu trời cổ tích.
-Xanh bình yên: tối giản. Đào ấm áp: sổ lưu bút.
-Vườn ban mai: thiên nhiên. Thư từ ngày xưa: thiệp cổ điển.
-Đêm điện ảnh: nền tối sang trọng. Tiệc sắc màu: pop vui nhộn.
+Mặc định: thiệp hồng lãng mạn.
 One Piece · Zoro: biển Grand Line, tàu Sunny, ba khoảnh khắc Zoro chibi màu nước.
 Tranh có sẵn trong EXE và ZIP, xem được ngoại tuyến; ảnh bìa riêng vẫn được ưu tiên.
 Chọn thẻ để áp dụng nền, kiểu chữ, khung ảnh và chuyển ảnh theo theme.
 Có thể chỉnh riêng phông chữ/chuyển ảnh sau khi chọn theme.
-Theme được giữ khi lưu project và xuất website; đổi theme không đổi ảnh/nhạc/lời nhắn.
+Theme được giữ khi lưu project và xuất website.
+Project dùng theme đã bỏ sẽ mở bằng theme Mặc định.
 
 Album tối đa 100 ảnh; mỗi ảnh đầu vào tối đa 20 MB, tự thu về 1920 px.
 Ảnh gốc trên máy không bị sửa. GIF khi xử lý chuyển thành ảnh tĩnh.

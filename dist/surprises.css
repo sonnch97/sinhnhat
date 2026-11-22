@@ -33,7 +33,6 @@
 .surprise-final-quote>span{font:700 9px 'Segoe UI',sans-serif;letter-spacing:1.3px;color:var(--gift-accent)}
 .surprise-final-quote p{font:20px/1.5 var(--gift-heading);margin-top:7px}
 .surprise-final-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-body[data-theme=midnight] .surprise-small-button,body[data-theme=midnight] .surprise-continue,body[data-theme=midnight] .surprise-treasure button{color:#172234}
 body[data-theme=zoro] .surprise-postcard,body[data-theme=zoro] .surprise-treasure{background:#fffdf3f4}
 body[data-theme=zoro] .surprise-dialog{background:#fffdf3}
 @keyframes surprise-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}

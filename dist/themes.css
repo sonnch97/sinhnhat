@@ -1,6 +1,6 @@
 /* Theme gallery: miniature layouts are CSS, available offline in the EXE and ZIP. */
 .studio-theme-launch{position:fixed;left:182px;bottom:20px;z-index:30;border:1px solid #dfcad6;border-radius:99px;padding:13px 17px;background:#fffafc;color:#754354;box-shadow:0 5px 24px #59374518;font-size:12px;font-weight:700;cursor:pointer}
-.theme-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.theme-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .theme-options .theme-card{position:relative;padding:8px 8px 14px;text-align:left;border:2px solid #ecdfe6;background:#fff;border-radius:16px;color:#684751;overflow:hidden;display:flex;flex-direction:column;gap:0;min-width:0;transition:border-color .15s,box-shadow .15s}
 .theme-options .theme-card:hover{border-color:#be819d;box-shadow:0 4px 18px #71445313}
 .theme-options .theme-card[aria-pressed=true]{border-color:#ba3c72;box-shadow:0 0 0 2px #f7dfeb}
@@ -14,13 +14,6 @@
 .theme-sample-photo{position:absolute;width:60px;height:73px;right:18px;top:43px;background:linear-gradient(150deg,var(--sample-soft),var(--sample-accent));border:5px solid var(--sample-surface);border-bottom-width:13px;box-shadow:0 4px 14px #30202c20;transform:rotate(9deg)}
 .theme-sample-photo::before{content:'✿';color:var(--sample-surface);position:absolute;left:9px;top:8px;font:30px Georgia,serif}
 .theme-sample-line{position:absolute;left:14px;top:105px;width:55px;height:5px;border-radius:4px;background:var(--sample-accent)}.theme-sample-foot{position:absolute;bottom:0;left:0;right:0;background:var(--sample-soft);text-align:center;padding:6px;font:6px 'Segoe UI',sans-serif;letter-spacing:1px;color:var(--sample-ink)}
-.theme-card[data-theme=lavender] .theme-thumbnail{background:radial-gradient(circle at 78% 25%,#ddd0ff 0,transparent 45%),var(--sample-background)}.theme-card[data-theme=lavender] .theme-sample-photo{border-radius:40px 40px 6px 6px;transform:none}
-.theme-card[data-theme=ocean] .theme-sample-title{font:600 23px/1.1 'Segoe UI',sans-serif;letter-spacing:-1px}.theme-card[data-theme=ocean] .theme-sample-photo{transform:none;border:0;box-shadow:none;border-radius:2px}.theme-card[data-theme=ocean] .theme-sample-foot{background:transparent;border-top:1px solid var(--sample-soft)}
-.theme-card[data-theme=peach] .theme-thumbnail{background-image:linear-gradient(#b68d6220 1px,transparent 1px),linear-gradient(90deg,#b68d6220 1px,transparent 1px);background-size:12px 12px}.theme-card[data-theme=peach] .theme-sample-photo{transform:rotate(-10deg);box-shadow:3px 4px 0 #a87b5325}.theme-card[data-theme=peach] .theme-sample-photo::after{content:'';position:absolute;top:-10px;left:6px;width:32px;height:10px;background:#d5b997bb}
-.theme-card[data-theme=garden] .theme-sample-photo{border-radius:45px 45px 3px 3px;transform:none}.theme-card[data-theme=garden] .theme-thumbnail::after{content:'❧';position:absolute;right:4px;bottom:16px;font:42px Georgia,serif;color:var(--sample-accent)}
-.theme-card[data-theme=vintage] .theme-thumbnail{outline:1px solid #a17a4c88;outline-offset:-7px;border-radius:0}.theme-card[data-theme=vintage] .theme-sample-photo{border:3px double var(--sample-ink);transform:rotate(2deg);filter:sepia(.4)}.theme-card[data-theme=vintage] .theme-sample-foot{letter-spacing:2px}
-.theme-card[data-theme=midnight] .theme-thumbnail{background:radial-gradient(ellipse at 60% 0%,#6b573744,transparent 75%),var(--sample-background)}.theme-card[data-theme=midnight] .theme-sample-photo{border:2px solid var(--sample-accent);transform:none}.theme-card[data-theme=midnight] .theme-sample-title{font-weight:400;color:var(--sample-accent)}
-.theme-card[data-theme=party] .theme-thumbnail{background:radial-gradient(circle at 90% 80%,#f9afd4 25%,transparent 26%),var(--sample-background)}.theme-card[data-theme=party] .theme-sample-title{font:900 25px/1 'Segoe UI',sans-serif;color:var(--sample-accent);letter-spacing:-1.5px}.theme-card[data-theme=party] .theme-sample-photo{border:2px solid #37214e;border-radius:14px;box-shadow:4px 4px 0 #37214e;transform:rotate(7deg)}.theme-card[data-theme=party] .theme-sample-foot{border-top:2px solid #37214e}
 .studio .section-kicker,.music-editor .section-kicker{color:#95677d}.music-editor .button.primary{background:#b8366e;color:white}.studio h2,.studio h3,.studio-crop h2{color:#684751}
 
 /* Shared gift surfaces. Editor dialogs keep a neutral palette for legibility. */
@@ -53,92 +46,6 @@ body[data-theme] .mini-photo span{color:var(--gift-ink)}
 body[data-theme=rose] .memory-card{border-radius:10px 10px 3px 3px}
 body[data-theme=rose] .hero-art{border-radius:48% 52% 45% 55%;background:radial-gradient(ellipse,#fbe1ec80,transparent 70%)}
 body[data-theme=rose] .letter-paper{border-radius:4px 26px 4px 4px}
-/* Dreamy arched portraits and starry lavender paper. */
-body[data-theme=lavender]{background-image:radial-gradient(#bcb0dc60 1px,transparent 1px),radial-gradient(ellipse at 90% 0%,#e3d8fc88,transparent 40%);background-size:34px 34px,auto}
-body[data-theme=lavender] .memory-card{border-radius:90px 90px 12px 12px;transform:none;padding-top:15px}
-body[data-theme=lavender] .memory-card img{border-radius:80px 80px 8px 8px}
-body[data-theme=lavender] .memory-card::before{display:none}
-body[data-theme=lavender] .letter-paper{border-radius:26px;border-style:dashed;transform:none;background-image:none}
-body[data-theme=lavender] .cover-photo{border-radius:48% 48% 18px 18px;transform:none}
-/* Clean editorial album. */
-body[data-theme=ocean]{background-image:none}
-body[data-theme=ocean] .hero::before,body[data-theme=ocean] .glitter-orbit,body[data-theme=ocean] .heart-float,body[data-theme=ocean] .art-squiggle,body[data-theme=ocean] .art-star,body[data-theme=ocean] .doodle-flower{display:none}
-body[data-theme=ocean] .hero-art{background:#e6f2f3;border-radius:4px}
-body[data-theme=ocean] .little-ribbon{transform:none;border-block:1px solid #b7d6dc}
-body[data-theme=ocean] .memory-card{transform:none;padding:0 0 20px;box-shadow:none;border:0;border-bottom:1px solid #b7d6dc;border-radius:0}
-body[data-theme=ocean] .memory-card::before,body[data-theme=ocean] .paper-tape{display:none}
-body[data-theme=ocean] .memory-card-title{font-family:var(--gift-heading);font-size:19px;text-align:left;padding-inline:4px}
-body[data-theme=ocean] .memory-card-meta{justify-content:flex-start;padding-inline:4px}
-body[data-theme=ocean] .letter-paper{transform:none;background-image:none;box-shadow:none;border-radius:0;border-width:1px 0}
-body[data-theme=ocean] .button{border-radius:3px;box-shadow:none}
-body[data-theme=ocean] .cover-photo{transform:none;border:0;border-radius:3px}
-/* Taped scrapbook pages on graph paper. */
-body[data-theme=peach],body[data-theme=peach] .memories{background-color:var(--gift-bg);background-image:linear-gradient(#bf9c7220 1px,transparent 1px),linear-gradient(90deg,#bf9c7220 1px,transparent 1px);background-size:24px 24px}
-body[data-theme=peach] .memory-card{box-shadow:5px 6px 0 #a66d3b20;border-color:#d8bda0;padding-bottom:23px}
-body[data-theme=peach] .memory-card:nth-child(even){--tilt:3deg}
-body[data-theme=peach] .letter-paper{background-image:repeating-linear-gradient(transparent 0,transparent 31px,#bf9c7233 31px,#bf9c7233 32px);border-left:5px solid #d2a882;transform:rotate(-1deg)}
-body[data-theme=peach] .paper-tape{background:#cbaa7e99}
-body[data-theme=peach] .button{border-radius:14px 4px 14px 4px}
-/* Botanical arches, quiet serif headings and cream panels. */
-body[data-theme=garden] .hero-art{border-radius:48% 48% 4px 4px;background:radial-gradient(ellipse at bottom,#d7e5cc,#eff3e6 70%)}
-body[data-theme=garden] .hero h1{font-weight:400;letter-spacing:-2px}
-body[data-theme=garden] .memory-card{transform:none;border-radius:110px 110px 8px 8px;padding:14px 14px 22px;border:1px solid #b5c5a6;box-shadow:0 8px 0 #e6eddf}
-body[data-theme=garden] .memory-card::before,body[data-theme=garden] .paper-tape{display:none}
-body[data-theme=garden] .memory-card img{border-radius:100px 100px 3px 3px}
-body[data-theme=garden] .letter-paper{transform:none;border-radius:3px;background-image:none;border:1px solid #b5c5a6}
-body[data-theme=garden] .letter-paper::after{content:'❧';position:absolute;right:20px;top:8px;font:44px Georgia,serif;color:#91aa77;pointer-events:none}
-body[data-theme=garden] .button{border-radius:28px}
-body[data-theme=garden] .cover-photo{border-radius:48% 48% 4px 4px;transform:none;border-color:#fffff8}
-body[data-theme=garden] .little-ribbon{transform:none}
-/* Aged stationery, fine double rules and film-toned photographs. */
-body[data-theme=vintage]{background-image:repeating-linear-gradient(0deg,#bca57c0c 0,#bca57c0c 1px,transparent 1px,transparent 4px)}
-body[data-theme=vintage] .hero{border-bottom:4px double #c2a77f}
-body[data-theme=vintage] .hero h1{font-weight:400;font-style:italic;letter-spacing:-2px}
-body[data-theme=vintage] .memory-card{border:4px double #c2a77f;box-shadow:3px 4px 0 #dac5a277;transform:none;border-radius:0}
-body[data-theme=vintage] .memory-card::before,body[data-theme=vintage] .paper-tape{display:none}
-body[data-theme=vintage] .memory-card img,body[data-theme=vintage] .cover-photo{filter:sepia(.32) saturate(.8)}
-body[data-theme=vintage] .memory-card-title{font-family:var(--gift-heading);font-style:italic}
-body[data-theme=vintage] .letter-paper{border:5px double #c2a77f;transform:none;background-image:none;outline:1px solid #c2a77f;outline-offset:7px}
-body[data-theme=vintage] .little-ribbon{transform:none;border-block:4px double #c2a77f;background:transparent}
-body[data-theme=vintage] .button{border-radius:0}
-body[data-theme=vintage] .cover-photo{border:5px double #c2a77f;border-radius:0;transform:rotate(2deg)}
-/* Champagne light against a blue-black cinema background. */
-body[data-theme=midnight]{color-scheme:dark;background-image:radial-gradient(ellipse at 80% 0%,#9c743422,transparent 38%)}
-body[data-theme=midnight] .hero h1{font-weight:400;letter-spacing:-2px}
-body[data-theme=midnight] .hero-art{background:linear-gradient(150deg,#27384d,#101926);border:1px solid #e6c88b55;border-radius:8px}
-body[data-theme=midnight] .little-ribbon{transform:none;border-block:1px solid #e6c88b55;background:#172234}
-body[data-theme=midnight] .memory-card{transform:none;border:1px solid #e6c88b55;border-radius:3px;box-shadow:0 12px 30px #0004;padding:12px 12px 22px}
-body[data-theme=midnight] .memory-card::before{display:none}
-body[data-theme=midnight] .memory-card img{aspect-ratio:16/10;border-radius:1px}
-body[data-theme=midnight] .memory-card-title{font-family:var(--gift-heading);font-size:21px}
-body[data-theme=midnight] .letter-paper{background-image:none;border:1px solid #e6c88b66;transform:none;box-shadow:10px 10px 0 #0002}
-body[data-theme=midnight] .paper-tape{background:#b6945866}
-body[data-theme=midnight] main .button.primary,body[data-theme=midnight] .gift-dialog .button.primary,body[data-theme=midnight] .hug-button,body[data-theme=midnight] .filter.active{background:#e6c88b;color:#172234}
-body[data-theme=midnight] .sound-button,body[data-theme=midnight] .sound-button[aria-pressed=true]{color:#e6c88b;border-color:#e6c88b88}
-body[data-theme=midnight] .brand-cat{fill:#1c293b;stroke:#e6c88b}
-body[data-theme=midnight] .gift-tag{background:#1c293b;color:#f3ecdf;border-color:#e6c88b66;box-shadow:3px 4px 0 #0003}
-body[data-theme=midnight] .gift-tag span{color:#e6c88b}
-body[data-theme=midnight] .art-halo{opacity:.45}
-body[data-theme=midnight] .cover-photo{border:3px solid #e6c88b;border-radius:4px;transform:none}
-body[data-theme=midnight] .zoro-note,body[data-theme=midnight] .zoro-dialog{background:#1e302b;border-color:#89b18e66;color:#dce8da}
-body[data-theme=midnight] .zoro-note h3,body[data-theme=midnight] .zoro-dialog h2,body[data-theme=midnight] .zoro-note p,body[data-theme=midnight] .zoro-label,body[data-theme=midnight] .secret-label{color:#c5d9ba}
-body[data-theme=midnight] .zoro-message,body[data-theme=midnight] .zoro-button{background:#304536;color:#dfebd4;border-color:#82a571}
-body[data-theme=midnight] .studio,body[data-theme=midnight] .music-editor,body[data-theme=midnight] .studio-crop{color-scheme:light}
-/* Color-block party invitations. */
-body[data-theme=party]{background-image:radial-gradient(#c08ae54d 1.5px,transparent 1.5px);background-size:23px 23px}
-body[data-theme=party] .hero-art{background:#ffe88c;border:3px solid #37214e;border-radius:40px;box-shadow:10px 10px 0 #f2add1}
-body[data-theme=party] .hero h1{font-weight:800;letter-spacing:-3px}
-body[data-theme=party] .memory-card{border:3px solid #37214e;border-radius:22px;box-shadow:7px 7px 0 #dbc5f3;transform:none;padding:12px 12px 22px}
-body[data-theme=party] .memory-card:nth-child(3n+2){box-shadow:7px 7px 0 #ffdc67}
-body[data-theme=party] .memory-card:nth-child(3n){box-shadow:7px 7px 0 #f7b6d2}
-body[data-theme=party] .memory-card img{border-radius:12px;border:2px solid #37214e}
-body[data-theme=party] .memory-card::before,body[data-theme=party] .paper-tape{display:none}
-body[data-theme=party] .memory-card-title{font-family:var(--gift-heading);font-size:22px;font-weight:700}
-body[data-theme=party] .letter-paper{border:3px solid #37214e;border-radius:24px;background-image:none;box-shadow:9px 9px 0 #ffe88c;transform:rotate(-1deg)}
-body[data-theme=party] .button{border:2px solid #37214e;border-radius:99px;box-shadow:4px 4px 0 #37214e!important}
-body[data-theme=party] .little-ribbon{border-block:3px solid #37214e;background:#f7b6d2;transform:rotate(-1deg)}
-body[data-theme=party] .cover-photo{border:4px solid #37214e;border-radius:30px;transform:rotate(-3deg);box-shadow:7px 7px 0 #7538ba}
-@media(max-width:900px){.theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:550px){.theme-options{gap:10px}.theme-thumbnail{height:138px}.theme-sample-title{left:8px;top:43px;font-size:22px}.theme-sample-photo{right:8px;width:43px;height:62px;top:48px}.theme-sample-photo::before{left:3px;font-size:22px}.theme-card strong{font-size:12px}.theme-card-description{font-size:10px}.studio-theme-launch{bottom:12px;left:155px;padding:11px 14px;font-size:11px}.theme-sample-nav{font-size:6px;margin:10px}.theme-card[data-theme=party] .theme-sample-title{font-size:22px}.theme-card[data-theme=ocean] .theme-sample-title{font-size:21px}body[data-theme=party] .hero-art{box-shadow:5px 5px 0 #f2add1}body[data-theme=vintage] .letter-paper{outline-offset:3px}body[data-theme=midnight] .memory-card-title{font-size:18px}}
-@media(max-width:600px){body[data-theme] .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;height:auto;min-height:100px;padding-block:16px;gap:12px 8px}body[data-theme] .site-header nav{grid-column:1/-1;grid-row:2;justify-content:center;font-size:10px;gap:24px}body[data-theme] .site-header nav a:last-child{display:block}body[data-theme] .site-header .brand{min-width:0;overflow:hidden;font-size:22px;gap:6px}body[data-theme] .site-header .brand>span{min-width:0;overflow:hidden;text-overflow:ellipsis}body[data-theme] .brand-cat{flex-shrink:0}body[data-theme] .music-header-controls{max-width:138px}body[data-theme=party] .hero h1{font-size:58px}}
+@media(max-width:550px){.theme-options{gap:10px}.theme-thumbnail{height:138px}.theme-sample-title{left:8px;top:43px;font-size:22px}.theme-sample-photo{right:8px;width:43px;height:62px;top:48px}.theme-sample-photo::before{left:3px;font-size:22px}.theme-card strong{font-size:12px}.theme-card-description{font-size:10px}.studio-theme-launch{bottom:12px;left:155px;padding:11px 14px;font-size:11px}.theme-sample-nav{font-size:6px;margin:10px}}
+@media(max-width:600px){body[data-theme] .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;height:auto;min-height:100px;padding-block:16px;gap:12px 8px}body[data-theme] .site-header nav{grid-column:1/-1;grid-row:2;justify-content:center;font-size:10px;gap:24px}body[data-theme] .site-header nav a:last-child{display:block}body[data-theme] .site-header .brand{min-width:0;overflow:hidden;font-size:22px;gap:6px}body[data-theme] .site-header .brand>span{min-width:0;overflow:hidden;text-overflow:ellipsis}body[data-theme] .brand-cat{flex-shrink:0}body[data-theme] .music-header-controls{max-width:138px}}
 @media(prefers-reduced-motion:reduce){.theme-card{transition:none!important}}

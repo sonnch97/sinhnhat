@@ -6,6 +6,12 @@ const m = BirthdayStudioModel;
 assert.equal(m.path('assets/memories/a.jpg'), true);
 for (const path of ['../a', 'assets/../x', 'https://example.com/a', 'assets/x?y', 'assets//x']) assert.equal(m.path(path), false);
 assert.equal(m.appearance({ theme: '__proto__', slideSeconds: 999, sceneSeconds: { hero: -2 } }).theme, 'rose');
+for (const theme of ['lavender', 'ocean', 'peach', 'garden', 'vintage', 'midnight', 'party']) {
+  const appearance = m.content({ appearance: { theme, font: 'modern', cover: 'assets/cover.webp' } }).appearance;
+  assert.equal(appearance.theme, 'rose');
+  assert.equal(appearance.font, 'modern');
+  assert.equal(appearance.cover, 'assets/cover.webp');
+}
 assert.equal(m.appearance({ slideSeconds: 999 }).slideSeconds, 60);
 assert.throws(() => m.content({ memories: [{ id: 'a', image: 'https://example.com/x.jpg' }] }), /không hợp lệ/);
 const meta = JSON.stringify({ version: 2 }), photo = new Blob(['photo']);

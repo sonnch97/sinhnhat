@@ -1,14 +1,7 @@
 ((root) => {
   'use strict';
   const THEMES = {
-    rose: { label: 'Hồng dịu dàng', style: 'Lãng mạn', description: 'Thiệp hồng, đường cong mềm và những trái tim bé xíu.', accent: '#b8366e', soft: '#fff0f5', background: '#fffafb', ink: '#684751', muted: '#80616e', surface: '#fffefd', font: 'round', transition: 'soft' },
-    lavender: { label: 'Tím mộng mơ', style: 'Bầu trời cổ tích', description: 'Nền tím sương, ánh sao và khung ảnh bo thành mái vòm.', accent: '#7350a5', soft: '#eee8f9', background: '#faf8ff', ink: '#504263', muted: '#746485', surface: '#ffffff', font: 'round', transition: 'soft' },
-    ocean: { label: 'Xanh bình yên', style: 'Tối giản hiện đại', description: 'Khoảng trắng thoáng, nét mảnh và album thẳng hàng gọn gàng.', accent: '#216e80', soft: '#e6f2f3', background: '#f8fcfc', ink: '#294e59', muted: '#58737c', surface: '#ffffff', font: 'modern', transition: 'none' },
-    peach: { label: 'Đào ấm áp', style: 'Sổ lưu bút', description: 'Giấy kẻ ô, băng dính, ảnh Polaroid và nét chữ viết tay.', accent: '#a65430', soft: '#fce9dc', background: '#fff8ef', ink: '#705045', muted: '#8a6b58', surface: '#fffdf7', font: 'round', transition: 'slide' },
-    garden: { label: 'Vườn ban mai', style: 'Thiên nhiên', description: 'Xanh lá dịu, khung cửa vòm và những trang thư màu kem.', accent: '#45694b', soft: '#e6eddf', background: '#fafbf3', ink: '#3e5140', muted: '#687763', surface: '#fffff8', font: 'classic', transition: 'soft' },
-    vintage: { label: 'Thư từ ngày xưa', style: 'Thiệp cổ điển', description: 'Giấy ngà, mực nâu, viền kép và cảm giác ảnh phim cũ.', accent: '#875d30', soft: '#eee2cc', background: '#f8f1e2', ink: '#594832', muted: '#7a684e', surface: '#fff9e9', font: 'classic', transition: 'soft' },
-    midnight: { label: 'Đêm điện ảnh', style: 'Tối & sang trọng', description: 'Nền xanh đêm, điểm vàng champagne và album như một cuộn phim.', accent: '#e6c88b', soft: '#1c293b', background: '#101926', ink: '#f3ecdf', muted: '#b8c3d2', surface: '#192536', font: 'classic', transition: 'soft' },
-    party: { label: 'Tiệc sắc màu', style: 'Pop vui nhộn', description: 'Hồng, vàng và tím; khối màu nổi, góc tròn và viền đậm.', accent: '#7538ba', soft: '#fff0a8', background: '#fffdf5', ink: '#37214e', muted: '#735d7b', surface: '#ffffff', font: 'round', transition: 'slide' },
+    rose: { label: 'Mặc định', style: 'Lãng mạn', description: 'Thiệp hồng, đường cong mềm và những trái tim bé xíu.', accent: '#b8366e', soft: '#fff0f5', background: '#fffafb', ink: '#684751', muted: '#80616e', surface: '#fffefd', font: 'round', transition: 'soft' },
     zoro: { label: 'One Piece · Zoro', style: 'Hải trình chibi', description: 'Biển Grand Line, tàu Sunny và những khoảnh khắc Zoro chibi màu nước. Một chuyến đi nhỏ đầy thương mến.', accent: '#346047', soft: '#e3edda', background: '#faf6e9', ink: '#2f493e', muted: '#536653', surface: '#fffdf3', font: 'round', transition: 'soft' }
   };
   const text = (value, fallback = '', max = 10000) => typeof value === 'string' ? value.slice(0, max) : fallback;

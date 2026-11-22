@@ -47,34 +47,27 @@ Thanh điều hướng luôn hiện. Ảnh nhiều và thư dài được cuộn
 
 **Tự chuyển** bắt đầu từ cảnh đang mở, dùng thời lượng riêng trong **Tạo món quà → Trình chiếu**. Có tạm dừng, tiếp tục và dừng. Mở hộp thoại hoặc ẩn cửa sổ sẽ tạm dừng tự chuyển; bấm tiếp tục khi muốn đi tiếp. Chuyển cảnh thủ công sẽ dừng hành trình tự động. Chuyển cảnh có hiệu ứng theo thiết lập đã chọn và tôn trọng tùy chọn giảm chuyển động.
 
-Nhạc đổi theo cảnh hiện tại; nhạc của từng ảnh/hộp quà vẫn được ưu tiên khi mở. Chín theme, trình chỉnh, project `.ham`, album và xuất ZIP đều dùng với giao diện đi cảnh. Xem trước điện thoại mở đúng cảnh đang chỉnh. Mở project bắt đầu lại ở cảnh lời chào; website ZIP cũng chạy theo cảnh khi mở ngoại tuyến.
+Nhạc đổi theo cảnh hiện tại; nhạc của từng ảnh/hộp quà vẫn được ưu tiên khi mở. Hai theme, trình chỉnh, project `.ham`, album và xuất ZIP đều dùng với giao diện đi cảnh. Xem trước điện thoại mở đúng cảnh đang chỉnh. Mở project bắt đầu lại ở cảnh lời chào; website ZIP cũng chạy theo cảnh khi mở ngoại tuyến.
 
 
-## Bản 2.1 — theme theo nhiều phong cách
+## Chọn theme
 
-Bấm **Đổi theme** ở thanh trên, hoặc vào **Tạo món quà → Giao diện**. Có 9 theme với hình xem trước:
+Bấm **Đổi theme** ở thanh trên, hoặc vào **Tạo món quà → Giao diện**. Chọn một trong hai theme có hình xem trước.
 
 | Theme | Phong cách |
 | --- | --- |
-| Hồng dịu dàng | Thiệp lãng mạn, màu hồng, đường cong mềm |
-| Tím mộng mơ | Bầu trời cổ tích, ánh sao, khung ảnh vòm |
-| Xanh bình yên | Tối giản, khoảng trắng, album thẳng hàng |
-| Đào ấm áp | Sổ lưu bút, giấy kẻ ô, băng dính Polaroid |
-| Vườn ban mai | Thiên nhiên, xanh lá, khung cửa vòm và giấy kem |
-| Thư từ ngày xưa | Thiệp cổ điển, giấy ngà, viền kép và ảnh phim |
-| Đêm điện ảnh | Nền xanh đêm, chữ sáng, điểm vàng champagne |
-| Tiệc sắc màu | Pop vui nhộn, khối màu nổi, viền đậm |
+| Mặc định | Thiệp lãng mạn, màu hồng, đường cong mềm |
 | One Piece · Zoro | Hải trình chibi màu nước, biển Grand Line, tàu Sunny và Zoro |
 
-Chọn theme áp dụng nền, trang trí, khung ảnh, kiểu chữ và chuyển ảnh. Bạn vẫn có thể chỉnh riêng phông chữ/chuyển ảnh sau đó. **Xem theme trên toàn trang** đóng trình chỉnh để xem ngay; **Xem trước trên điện thoại** hiển thị đúng theme đang chọn. Theme được giữ trong project `.ham` và gói website ZIP, không thay đổi lời nhắn, ảnh hay nhạc. Project cũ vẫn mở được.
+Chọn theme áp dụng nền, trang trí, khung ảnh, kiểu chữ và chuyển ảnh. Bạn vẫn có thể chỉnh riêng phông chữ/chuyển ảnh sau đó. **Xem theme trên toàn trang** đóng trình chỉnh để xem ngay; **Xem trước trên điện thoại** hiển thị đúng theme đang chọn. Theme được giữ trong project `.ham` và gói website ZIP, không thay đổi lời nhắn, ảnh hay nhạc. Project cũ dùng theme đã bỏ sẽ mở bằng theme Mặc định.
 
 ## Tạo món quà bằng giao diện
 
-Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.2.1-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
+Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.4-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
 
 1. **Lời nhắn:** đổi tên người nhận, ngày sinh nhật, lời chúc đầu trang, lời mở đầu, tiêu đề thư, các đoạn thư, chữ ký, lời chúc thổi nến và lời nhắn khi nhận cái ôm. Trang cập nhật ngay khi nhập.
 2. **Album:** thêm tối đa 100 ảnh; kéo thả hoặc dùng ↑ ↓ để đổi thứ tự. **Chỉnh** cho phép chọn tỉ lệ cắt, kéo vị trí, thu phóng, xoay 90°, đổi tên, nhóm và chú thích. Ảnh thêm được giảm về tối đa 1920 px; có nút giảm dung lượng toàn album về tối đa 1600 px. Ảnh gốc trên máy không bị sửa; GIF khi xử lý trở thành ảnh tĩnh.
-3. **Giao diện:** chín theme theo các phong cách trên, ba kiểu chữ, ảnh bìa riêng, ba kiểu chuyển ảnh. **Xem trước trên điện thoại** mở khung 390 px với đúng nội dung, theme và album đang chỉnh.
+3. **Giao diện:** hai theme Mặc định và One Piece · Zoro, ba kiểu chữ, ảnh bìa riêng, ba kiểu chuyển ảnh. **Xem trước trên điện thoại** mở khung 390 px với đúng nội dung, theme và album đang chỉnh.
 4. **Trình chiếu:** tự chuyển từng ảnh với thời lượng 2–60 giây hoặc tự đi qua năm đoạn website với thời lượng riêng 2–120 giây. Có tạm dừng, tiếp tục, tiếp và kết thúc; tự tạm dừng khi ẩn cửa sổ. Người nhận cũng có nút **Trình chiếu** ở album.
 5. **Lưu & gửi:** lưu toàn bộ món quà thành project `.ham`, mở lại để chỉnh tiếp hoặc chuyển máy. Project chứa nội dung, ảnh, ảnh bìa, thiết lập và **toàn bộ** thư viện nhạc, kể cả bài chưa dùng. Xuất ZIP chỉ kèm các bài được gắn vào cảnh.
 
