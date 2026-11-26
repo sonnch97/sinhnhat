@@ -21,23 +21,22 @@
   <link rel="stylesheet" href="zoro-theme.css?v=32">
   <link rel="stylesheet" href="surprises.css?v=34">
   <link rel="stylesheet" href="share.css?v=1">
-  <link rel="stylesheet" href="bouquet-scene.css?v=2">
+  <link rel="stylesheet" href="bouquet-scene.css?v=3">
   <script src="content.js?v=3" defer></script>
   <script src="demo-photos.js?v=4" defer></script>
   <script src="effects.js?v=3" defer></script>
   <script src="app.js?v=3" defer></script>
-  <script src="music-core.js?v=1" defer></script>
+  <script src="music-core.js?v=2" defer></script>
   <script src="music-config.js?v=1" defer></script>
   <script src="music.js?v=1" defer></script>
   <script src="zip-core.js?v=2" defer></script>
   <script src="studio-core.js?v=34" defer></script>
   <script src="studio.js?v=31" defer></script>
-  <script src="story.js?v=31" defer></script>
+  <script src="story.js?v=32" defer></script>
   <script src="zoro-theme.js?v=32" defer></script>
   <script src="surprises.js?v=33" defer></script>
   <script src="music-export.js?v=1" defer></script>
   <script src="share.js?v=1" defer></script>
-  <script src="bouquet-scene.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Đến món quà</a>
@@ -93,9 +92,14 @@
     </section>
     <section class="bouquet-scene section-pad" id="bouquet" aria-labelledby="bouquet-title">
       <div class="bouquet-scene-inner wrap">
-        <div class="bouquet-copy"><span class="section-kicker">02 / MỘT BÓ HOA DÀNH CHO CẬU</span><h2 id="bouquet-title">Trái tim lấp lánh,<br><span class="pink">đập rồi nở thành hoa.</span></h2><p>Những hạt sáng cùng chung một nhịp, rồi hóa thành bó hoa dành riêng cho cậu.</p></div>
-        <div class="bouquet-stage"><canvas id="bouquet-particles" aria-hidden="true"></canvas><img id="bouquet-image" src="assets/bouquet/bouquet.webp" data-fallback-src="assets/bouquet/bouquet.png" alt="Bó hoa hồng và cẩm chướng màu hồng, hoa trắng, hoa vàng cùng những bông hoa xanh nhỏ" width="1351" height="1164" loading="lazy"></div>
-        <div class="bouquet-footer"><p>Mong niềm vui sẽ nở quanh cậu, hôm nay và cả những ngày sau. ♡</p><button id="bouquet-replay" type="button">✧ Xem tim đập lại</button></div>
+        <picture>
+          <source srcset="assets/bouquet/bouquet.webp" type="image/webp">
+          <img id="bouquet-image" src="assets/bouquet/bouquet.png" alt="Bó hoa hồng và cẩm chướng màu hồng, hoa trắng, hoa vàng cùng những bông hoa xanh nhỏ" width="1351" height="1164" loading="lazy">
+        </picture>
+        <div class="bouquet-wishes">
+          <h2 id="bouquet-title">Mong niềm vui sẽ nở quanh cậu, hôm nay và cả những ngày sau.</h2>
+          <p>Chúc cậu tuổi mới bình an và luôn có thật nhiều lý do để mỉm cười.</p>
+        </div>
       </div>
     </section>
     <section class="wish-section section-pad" id="wish" aria-labelledby="wish-title"><div class="wish-dots" aria-hidden="true"></div><div class="wrap wish-layout">

@@ -4,7 +4,7 @@
   const chapters = [
     { id: 'hero', selector: '.hero', name: 'Lời chào', hint: 'Một món quà đang chờ cậu mở.' },
     { id: 'memories', selector: '#memories', name: 'Hộp kỷ niệm', hint: 'Chạm một bức ảnh để mở câu chuyện bên trong.' },
-    { id: 'bouquet', selector: '#bouquet', name: 'Bó hoa', hint: 'Trái tim hạt sáng đập theo nhịp rồi nở thành bó hoa dành cho cậu.' },
+    { id: 'bouquet', selector: '#bouquet', name: 'Bó hoa' },
     { id: 'wish', selector: '#wish', name: 'Một điều ước', hint: 'Dành một chút thời gian để ước, rồi thổi nến nhé.' },
     { id: 'letter', selector: '#letter', name: 'Lá thư', hint: 'Có những điều muốn dành riêng cho cậu.' },
     { id: 'hug', selector: '.hug-section', name: 'Một cái ôm', hint: 'Câu chuyện khép lại, những điều dịu dàng ở lại.' }
@@ -23,7 +23,10 @@
   const endArt = document.createElement('img'); endArt.className = 'story-ending-cat'; endArt.src = 'assets/cat-letter.svg'; endArt.alt = ''; endArt.width = 240; endArt.height = 220; $('.hug-section').prepend(endArt);
   function modalOpen() { return !!document.querySelector('dialog[open]'); }
   function announce() {
-    const chapter = chapters[index]; $('#story-counter').textContent = `CẢNH ${index + 1} / ${chapters.length}`; $('#story-name').textContent = chapter.name; $('#story-hint').textContent = chapter.hint;
+    const chapter = chapters[index]; $('#story-counter').textContent = `CẢNH ${index + 1} / ${chapters.length}`; $('#story-name').textContent = chapter.name;
+    const hint = $('#story-hint');
+    hint.textContent = chapter.hint ?? '';
+    hint.hidden = !chapter.hint;
     $('#story-prev').disabled = index === 0; $('#story-next').textContent = index === chapters.length - 1 ? 'Xem lại từ đầu ↺' : 'Tiếp: ' + chapters[index + 1].name + ' →';
     for (const [i, button] of [...$('#story-steps').querySelectorAll('button')].entries()) { if (i === index) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current'); button.classList.toggle('is-visited', i < index); }
     $('#story-live').textContent = `Cảnh ${index + 1} trên ${chapters.length}: ${chapter.name}`;

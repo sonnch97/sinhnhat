@@ -30,7 +30,7 @@ Nếu bản cũ đang mở, đóng bản cũ trước khi mở EXE mới.
 
 ĐI QUA CÁC CẢNH
 Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm.
-Bó hoa bắt đầu bằng trái tim hạt sáng đập theo nhịp rồi nở thành hoa; bấm Xem tim đập lại để xem lại.
+Cảnh Bó hoa hiển thị ảnh bó hoa và lời chúc sinh nhật.
 Bấm Tiếp / Quay lại, phím ← →, chọn số cảnh hoặc vuốt ngang trên điện thoại.
 Chỉ một cảnh hiển thị; album nhiều ảnh và thư dài cuộn bên trong cảnh đó.
 Tự chuyển dùng thời lượng ở Tạo món quà > Trình chiếu; có tạm dừng/tiếp tục/dừng.

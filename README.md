@@ -6,15 +6,13 @@ Website tĩnh, không cần tài khoản hay đăng nhập để xem. Thiết k�
 
 Website và ứng dụng Windows mở trực tiếp vào cảnh **Lời chào**.
 
-## Trái tim hạt sáng biết đập
+## Cảnh Bó hoa
 
-Hành trình hiện có sáu cảnh: **Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm**. Ở cảnh bó hoa, các hạt sáng màu hồng tạo thành trái tim, đập theo nhịp rõ ràng rồi chuyển thành bó hoa đung đưa nhẹ. Nút **Xem tim đập lại** chạy lại toàn bộ hiệu ứng. Ảnh bó hoa dựa sát ảnh người dùng cung cấp, có bản WebP nền trong suốt cho website và PNG dự phòng trong `dist/assets/bouquet/`.
-
-Cảnh hoạt động bằng Canvas và dừng khi chuyển cảnh hoặc ẩn tab. Người bật tùy chọn giảm chuyển động sẽ thấy bó hoa tĩnh ngay. Nhạc và thời lượng trình chiếu của cảnh bó hoa có thể chỉnh riêng như các cảnh khác; mặc định là 12 giây để thấy trọn nhịp tim và lúc hoa nở. Website ZIP đóng gói ảnh và hiệu ứng để chạy ngoại tuyến.
+Cảnh số 3 hiển thị bó hoa và lời chúc sinh nhật. Ảnh WebP và ảnh PNG dự phòng nằm trong `dist/assets/bouquet/` và được đóng gói để xem ngoại tuyến. Có thể chỉnh nhạc và thời lượng trình chiếu riêng của cảnh.
 
 ## Bản 3.2 — 5 bí mật và kho báu cuối
 
-Năm cảnh có một bí mật riêng: **nhặt chai thư** ở lời chào, **lật bưu thiếp** trong album, **thổi nến** để thấy ngôi sao, **mở dấu niêm phong** ở cuối lá thư và **nhận một cái ôm**. Cảnh bó hoa có hiệu ứng riêng và không làm đổi điều kiện tìm đủ 5 mảnh. Tìm đủ 5 mảnh sẽ mở món quà cuối cùng với tên người nhận và những lời chúc lấy từ nội dung bạn đã viết; có thể rút thêm lời chúc hoặc mở lại kho báu. Thanh điều hướng cho biết đã tìm được bao nhiêu bí mật. Tất cả đều dùng được bằng chạm hoặc bàn phím và hoạt động ngoại tuyến trong website ZIP.
+Năm cảnh có một bí mật riêng: **nhặt chai thư** ở lời chào, **lật bưu thiếp** trong album, **thổi nến** để thấy ngôi sao, **mở dấu niêm phong** ở cuối lá thư và **nhận một cái ôm**. Tìm đủ 5 mảnh sẽ mở món quà cuối cùng với tên người nhận và những lời chúc lấy từ nội dung bạn đã viết; có thể rút thêm lời chúc hoặc mở lại kho báu. Thanh điều hướng cho biết đã tìm được bao nhiêu bí mật. Tất cả đều dùng được bằng chạm hoặc bàn phím và hoạt động ngoại tuyến trong website ZIP.
 
 Cảnh đầu của theme Zoro được thu gọn trên điện thoại để tranh, nút **Mở quà** và chai thư cùng hiện sớm hơn. Mở project khác sẽ bắt đầu lại cuộc tìm kiếm; chuyển theme vẫn giữ những mảnh đã tìm trong lần xem hiện tại. Trải nghiệm này không thay đổi album, thư và nhạc của món quà.
 
@@ -52,7 +50,7 @@ Chọn theme áp dụng nền, trang trí, khung ảnh, kiểu chữ và chuyể
 
 ## Tạo món quà bằng giao diện
 
-Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.6-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
+Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.7-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
 
 1. **Lời nhắn:** đổi tên người nhận, ngày sinh nhật, lời chúc đầu trang, lời mở đầu, tiêu đề thư, các đoạn thư, chữ ký, lời chúc thổi nến và lời nhắn khi nhận cái ôm. Trang cập nhật ngay khi nhập.
 2. **Album:** thêm tối đa 100 ảnh; kéo thả hoặc dùng ↑ ↓ để đổi thứ tự. **Chỉnh** cho phép chọn tỉ lệ cắt, kéo vị trí, thu phóng, xoay 90°, đổi tên, nhóm và chú thích. Ảnh thêm được giảm về tối đa 1920 px; có nút giảm dung lượng toàn album về tối đa 1600 px. Ảnh gốc trên máy không bị sửa; GIF khi xử lý trở thành ảnh tĩnh.
