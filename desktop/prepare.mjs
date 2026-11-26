@@ -1,7 +1,11 @@
-import { cp, mkdir, readFile, writeFile, access } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile, access, rm } from 'node:fs/promises';
 import '../scripts/manifest.mjs';
 import './icon.mjs';
 await mkdir(new URL('./web/', import.meta.url), { recursive: true });
+// Clear retired intro files from existing desktop build directories.
+for (const file of ['opening-scene.js', 'opening-scene.css', 'assets/phim-mo-dau.mp4']) {
+  await rm(new URL('./web/' + file, import.meta.url), { force: true });
+}
 await cp(new URL('../dist/', import.meta.url), new URL('./web/', import.meta.url), { recursive: true });
 const html = new URL('./web/index.html', import.meta.url);
 await writeFile(html, (await readFile(html, 'utf8')).replace(/  <link[^>]*https:\/\/fonts\.[^>]*>\r?\n/g, ''));

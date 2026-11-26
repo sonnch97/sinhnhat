@@ -7,7 +7,6 @@
   <meta name="description" content="Một chút màu hồng, vài chiếc mèo và thật nhiều điều dịu dàng. Một món quà sinh nhật dành riêng cho Hà M.">
   <meta name="robots" content="noindex, nofollow">
   <title>Gửi Hà M — Một chiếc hộp sinh nhật</title>
-  <script>if (!location.hash && window.top === window.self) document.documentElement.classList.add('opening-pending');</script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +22,6 @@
   <link rel="stylesheet" href="surprises.css?v=34">
   <link rel="stylesheet" href="share.css?v=1">
   <link rel="stylesheet" href="bouquet-scene.css?v=2">
-  <link rel="stylesheet" href="opening-scene.css?v=5">
   <script src="content.js?v=3" defer></script>
   <script src="demo-photos.js?v=4" defer></script>
   <script src="effects.js?v=3" defer></script>
@@ -40,15 +38,8 @@
   <script src="music-export.js?v=1" defer></script>
   <script src="share.js?v=1" defer></script>
   <script src="bouquet-scene.js?v=2" defer></script>
-  <script src="opening-scene.js?v=4" defer></script>
 </head>
 <body>
-  <div id="opening-cutscene" class="opening-cutscene" role="dialog" aria-modal="true" aria-label="Câu chuyện mở đầu">
-    <video id="opening-film" muted playsinline preload="none" data-src="assets/phim-mo-dau.mp4?v=2" aria-label="Chai thư trôi vào bờ lúc hoàng hôn, cô gái nhặt chai và mở thư"></video>
-    <button id="opening-play" type="button" hidden>Phát đoạn mở đầu</button>
-    <p id="opening-caption" class="opening-caption" aria-live="polite">Có một lời nhắn đang trôi tới...</p>
-    <button id="opening-skip" type="button">Bỏ qua đoạn mở đầu</button>
-  </div>
   <a class="skip-link" href="#main">Đến món quà</a>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
@@ -73,7 +64,6 @@
         <h1 id="hero-title">Hà M ơi,<br>sinh nhật<br><span>thật vui nhé!</span><svg class="headline-heart" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 47S3 33 6 17C9 3 25 7 28 16 34 2 50 7 50 20c0 13-22 27-22 27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h1>
         <p>Mình gom những điều bé xíu, dễ thương nhất<br class="desktop-break"> vào đây. Tất cả, chỉ để dành riêng cho cậu.</p>
         <button class="button primary" id="open-gift"><svg class="icon filled"><use href="#i-heart"/></svg>Mở quà của cậu<svg class="icon arrow"><use href="#i-arrow"/></svg></button>
-        <button class="opening-replay" id="opening-replay" type="button">↺ Xem lại đoạn mở đầu</button>
         <span class="handwritten hero-note">mở nhẹ thôi, có một chiếc mèo đang ngủ ♡</span>
       </div>
       <div class="hero-art">

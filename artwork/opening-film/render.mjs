@@ -3,6 +3,7 @@ import { chromium } from 'playwright-core';
 import { createStaticServer } from '../../http-server.mjs';
 import { once } from 'node:events';
 import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const directory = fileURLToPath(new URL('.', import.meta.url));
 const server = createStaticServer(directory);
@@ -10,7 +11,9 @@ await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
 const origin = 'http://127.0.0.1:'+server.address().port;
 const browser = await chromium.launch({channel:'msedge',headless:true});
 const page = await browser.newPage({viewport:{width:576,height:768},deviceScaleFactor:1.25});
-const output = fileURLToPath(new URL('../../dist/assets/phim-mo-dau.mp4',import.meta.url));
+const outputDirectory = new URL('../../qa/', import.meta.url);
+await mkdir(outputDirectory, { recursive: true });
+const output = fileURLToPath(new URL('phim-mo-dau.mp4', outputDirectory));
 try {
   await page.route('**/assets/cutscene/*',route=>route.continue({url:route.request().url().replace('/assets/cutscene/','/paintings/')}));
   await page.route(origin+'/film',route=>route.fulfill({contentType:'text/html',body:`<html class="opening-pending"><link rel="stylesheet" href="opening-scene.css"><link rel="stylesheet" href="opening-bottle-motion.css"><link rel="stylesheet" href="opening-character-motion.css"><style>*{box-sizing:border-box}body{margin:0;background:#d7a59f}.opening-caption,#opening-skip,.opening-cutscene::after,.opening-wave,.opening-foam,.opening-visual::after{display:none!important}.opening-cutscene{transition:none!important}.water{position:absolute;inset:0;width:100%;height:100%}</style><div id="opening-cutscene" class="opening-cutscene"><div class="opening-visual"></div><p id="opening-caption"></p><button id="opening-skip"></button></div><script src="opening-scene.js"></script></html>`}));

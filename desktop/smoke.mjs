@@ -24,7 +24,9 @@ try {
   const context = browser.contexts()[0];
   for (let i = 0; i < 120; i++) { page = context.pages().find(p => p.url().startsWith('birthday://app')); if (page) break; await delay(250); }
   assert.ok(page, 'Bundled page opens'); page.on('pageerror', e => errors.push(e.message)); await page.waitForFunction(() => window.BirthdayStudio && document.body.dataset.musicReady === 'true');
-  if (await page.locator('#opening-skip').isVisible()) { await page.locator('#opening-skip').click(); await page.locator('#opening-cutscene').waitFor({ state: 'hidden' }); }
+  assert.equal(await page.evaluate(() => BirthdayStory.current), 'hero');
+  assert.equal(await page.locator('#opening-cutscene, #opening-replay').count(), 0);
+  await page.locator('#open-gift').waitFor();
   assert.equal(await page.evaluate(() => typeof require), 'undefined'); assert.equal(await page.evaluate(() => !!window.BirthdayDesktop), true);
   await page.locator('#studio-open').click(); await page.locator('[data-tab=project]').click(); await page.locator('#studio-project-file').setInputFiles(fixture); await page.waitForFunction(() => BirthdayAlbum.list().length === 2 && !BirthdayStudio.state.busy);
   assert.equal(await page.evaluate(() => BIRTHDAY.recipient), 'Linh <3'); assert.equal(await page.locator('#music-library-count').textContent(), '3');
