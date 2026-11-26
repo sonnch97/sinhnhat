@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const ids = ['hero', 'memories', 'wish', 'letter', 'hug'];
-  const labels = { hero: 'Chai thư', memories: 'Bưu thiếp', wish: 'Ngôi sao', letter: 'Dấu niêm phong', hug: 'Cái ôm' };
   const found = new Set();
   const $ = selector => document.querySelector(selector);
   const make = (tag, className, text) => { const node = document.createElement(tag); node.className = className; if (text) node.textContent = text; return node; };
@@ -32,9 +31,11 @@
   $('.letter-paper').append(seal);
   $('#surprise-letter').onclick = () => { discover('letter'); $('#surprise-letter-reveal').hidden = false; $('#surprise-letter').setAttribute('aria-expanded', 'true'); $('#surprise-letter').textContent = '✉ Một lời nhắn nữa dành cho cậu'; };
 
-  const treasure = make('div', 'surprise-treasure'); treasure.id = 'surprise-treasure'; treasure.setAttribute('aria-live', 'polite');
-  treasure.innerHTML = '<span aria-hidden="true">✧</span><span id="surprise-treasure-text"></span><button id="surprise-open-final" type="button" hidden>Mở kho báu cuối ✦</button>';
-  $('#hug-count').after(treasure);
+  const treasureButton = make('button', 'surprise-continue', 'Mở kho báu cuối ✦');
+  treasureButton.id = 'surprise-open-final';
+  treasureButton.type = 'button';
+  treasureButton.hidden = true;
+  $('#hug-count').after(treasureButton);
   const finalDialog = make('dialog', 'surprise-dialog surprise-final-dialog'); finalDialog.id = 'surprise-final-dialog'; finalDialog.setAttribute('aria-labelledby', 'surprise-final-title');
   finalDialog.innerHTML = '<button class="surprise-close" type="button" aria-label="Đóng kho báu">×</button><span class="surprise-kicker">HẢI TRÌNH ĐÃ ĐỦ 5 MẢNH</span><img id="surprise-final-art" src="assets/cat-gift.svg" alt="Món quà bí mật" width="190" height="190"><h2 id="surprise-final-title">Cậu tìm thấy kho báu rồi!</h2><p id="surprise-final-message"></p><div class="surprise-final-quote"><span>✦ MỘT LỜI CHÚC RIÊNG</span><p id="surprise-final-wish"></p></div><div class="surprise-final-actions"><button id="surprise-another-wish" class="surprise-small-button" type="button">Rút thêm lời chúc ✦</button><button class="surprise-continue" type="button">Mang theo niềm vui này ♡</button></div>';
   document.body.append(finalDialog);
@@ -51,17 +52,14 @@
     $('#surprise-final-message').textContent = `Sau mọi cảnh, kho báu là nụ cười của ${name}. Mong chặng đường phía trước có thật nhiều ngày bình yên, những người để thương và điều đẹp đẽ để nhớ.`;
     nextWish(); finalOpened = true; open(finalDialog);
   }
-  $('#surprise-open-final').onclick = finale;
+  treasureButton.onclick = finale;
   $('#surprise-another-wish').onclick = nextWish;
   window.addEventListener('birthday:theme-change', updateArt);
 
   function refresh() {
     progress.textContent = `✧ ${found.size} / ${ids.length} bí mật`;
     for (const id of ids) $(`#surprise-${id}`)?.setAttribute('data-found', String(found.has(id)));
-    const missing = ids.filter(id => !found.has(id));
-    $('#surprise-treasure-text').textContent = missing.length ? `Còn ${missing.length} mảnh bản đồ ở ${missing.map(id => labels[id]).join(', ')}.` : 'Đủ năm mảnh rồi! Kho báu đang chờ cậu.';
-    $('#surprise-open-final').hidden = missing.length > 0;
-    treasure.classList.toggle('is-ready', missing.length === 0);
+    treasureButton.hidden = found.size !== ids.length;
   }
   function discover(id) { if (found.has(id)) return false; found.add(id); refresh(); return true; }
   window.addEventListener('birthday:hug-sent', () => {

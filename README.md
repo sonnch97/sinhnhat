@@ -50,7 +50,7 @@ Chọn theme áp dụng nền, trang trí, khung ảnh, kiểu chữ và chuyể
 
 ## Tạo món quà bằng giao diện
 
-Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.7-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
+Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.8-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
 
 1. **Lời nhắn:** đổi tên người nhận, ngày sinh nhật, lời chúc đầu trang, lời mở đầu, tiêu đề thư, các đoạn thư, chữ ký, lời chúc thổi nến và lời nhắn khi nhận cái ôm. Trang cập nhật ngay khi nhập.
 2. **Album:** thêm tối đa 100 ảnh; kéo thả hoặc dùng ↑ ↓ để đổi thứ tự. **Chỉnh** cho phép chọn tỉ lệ cắt, kéo vị trí, thu phóng, xoay 90°, đổi tên, nhóm và chú thích. Ảnh thêm được giảm về tối đa 1920 px; có nút giảm dung lượng toàn album về tối đa 1600 px. Ảnh gốc trên máy không bị sửa; GIF khi xử lý trở thành ảnh tĩnh.

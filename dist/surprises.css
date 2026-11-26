@@ -18,9 +18,7 @@
 .surprise-seal>button{border:0;background:var(--gift-soft);color:var(--gift-ink);border-radius:99px;padding:9px 16px;min-height:44px;font:700 12px var(--gift-heading);cursor:pointer}.surprise-seal>button span{color:var(--gift-accent);font-size:19px;margin-right:5px}
 .surprise-fold{margin-top:15px;padding:19px 22px;background:color-mix(in srgb,var(--gift-soft) 55%,var(--theme-surface));border-radius:8px 20px 8px 8px;border-left:3px solid var(--gift-accent);animation:surprise-rise .45s both}
 .surprise-fold p{font:19px/1.6 var(--gift-heading);color:var(--gift-ink);margin-top:10px}
-.surprise-treasure{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:650px;margin:20px auto 0;padding:14px 20px;border:1px solid color-mix(in srgb,var(--gift-accent) 30%,transparent);border-radius:15px;background:var(--theme-surface,#fffdfa);color:var(--gift-ink);text-align:center;font:12px/1.6 var(--gift-body)}
-.surprise-treasure>span:first-child{color:var(--gift-accent);font-size:24px;line-height:1}.surprise-treasure.is-ready{box-shadow:0 0 0 5px var(--gift-soft)}
-.surprise-treasure button{border:0;border-radius:12px;background:var(--gift-accent);color:white;min-height:44px;padding:11px 18px;font:700 11px 'Segoe UI',sans-serif;cursor:pointer}
+#surprise-open-final{margin-top:12px}
 .surprise-dialog{width:min(500px,calc(100vw - 30px));max-height:min(90dvh,750px);overflow-y:auto;border:1px solid color-mix(in srgb,var(--gift-accent) 40%,transparent);border-radius:26px;background:var(--theme-surface,#fffdfa);color:var(--gift-ink);box-shadow:0 25px 90px #211f2740;padding:35px;text-align:center}
 .surprise-dialog::backdrop{background:#141b1ccc;backdrop-filter:blur(4px)}
 .surprise-dialog h2{font:700 clamp(27px,5vw,39px)/1.15 var(--gift-heading);color:var(--gift-ink);margin:12px 0}
@@ -33,9 +31,9 @@
 .surprise-final-quote>span{font:700 9px 'Segoe UI',sans-serif;letter-spacing:1.3px;color:var(--gift-accent)}
 .surprise-final-quote p{font:20px/1.5 var(--gift-heading);margin-top:7px}
 .surprise-final-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-body:is([data-theme=zoro],[data-theme=zoro-pink]) .surprise-postcard,body:is([data-theme=zoro],[data-theme=zoro-pink]) .surprise-treasure{background:var(--voyage-panel,#fffdf3f4)}
+body:is([data-theme=zoro],[data-theme=zoro-pink]) .surprise-postcard{background:var(--voyage-panel,#fffdf3f4)}
 body:is([data-theme=zoro],[data-theme=zoro-pink]) .surprise-dialog{background:var(--voyage-paper,#fffdf3)}
 @keyframes surprise-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes surprise-wink{50%{transform:scale(1.08);opacity:.7}}
-@media(max-width:650px){.surprise-progress{font-size:8px;margin-top:3px}.surprise-bottle{right:0;bottom:10%;padding:8px 11px;font-size:10px}.surprise-postcard{margin-block:16px;padding:15px;gap:10px}.surprise-postcard h3{font-size:19px}.surprise-postcard .surprise-reveal{font-size:17px}.surprise-stamp{width:42px;height:42px;font-size:21px}.surprise-small-button{width:100%}.surprise-star{margin:17px auto 0;text-align:left}.surprise-fold p{font-size:17px}.surprise-treasure{font-size:10px;margin-top:14px;padding:10px 15px}.surprise-dialog{padding:27px 20px}.surprise-final-dialog>img{width:125px;height:125px}.surprise-final-quote p{font-size:18px}.surprise-final-actions>*{width:100%}}
+@media(max-width:650px){.surprise-progress{font-size:8px;margin-top:3px}.surprise-bottle{right:0;bottom:10%;padding:8px 11px;font-size:10px}.surprise-postcard{margin-block:16px;padding:15px;gap:10px}.surprise-postcard h3{font-size:19px}.surprise-postcard .surprise-reveal{font-size:17px}.surprise-stamp{width:42px;height:42px;font-size:21px}.surprise-small-button{width:100%}.surprise-star{margin:17px auto 0;text-align:left}.surprise-fold p{font-size:17px}.surprise-dialog{padding:27px 20px}.surprise-final-dialog>img{width:125px;height:125px}.surprise-final-quote p{font-size:18px}.surprise-final-actions>*{width:100%}}
 @media(prefers-reduced-motion:reduce){.surprise-big-icon,.surprise-star.is-open,.surprise-reveal,.surprise-fold{animation:none}}

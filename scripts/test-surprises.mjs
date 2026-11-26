@@ -17,6 +17,10 @@ async function go(p,id) { assert.equal(await p.evaluate(id => BirthdayStory.go(i
 async function fit(p) { assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('#story-navigation').getBoundingClientRect().bottom <= innerHeight + 1)); }
 async function hunt(p, name) {
   await go(p,'hero'); await p.locator('#surprise-hero').click(); await p.locator('#surprise-bottle-dialog[open]').waitFor(); await p.locator('#surprise-bottle-dialog .surprise-continue').click();
+  await go(p,'hug');
+  assert.equal(await p.locator('#surprise-progress').textContent(), '✧ 1 / 5 bí mật');
+  assert.equal(await p.locator('.hug-section').getByText(/Còn \d+ mảnh bản đồ/).count(), 0);
+  assert.equal(await p.locator('#surprise-open-final').isVisible(), false);
   await go(p,'memories'); await p.locator('#surprise-memories').click(); assert.equal(await p.locator('#surprise-postcard-reveal').isVisible(),true);
   await go(p,'wish'); await p.locator('#make-wish').click(); assert.equal(await p.locator('#surprise-wish').isVisible(),true);
   await go(p,'letter'); await p.locator('#surprise-letter').click(); assert.equal(await p.locator('#surprise-letter-reveal').isVisible(),true);
