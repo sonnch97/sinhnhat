@@ -50,11 +50,11 @@ Chọn theme áp dụng nền, trang trí, khung ảnh, kiểu chữ và chuyể
 
 ## Tạo món quà bằng giao diện
 
-Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.8-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
+Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.9-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
 
 1. **Lời nhắn:** đổi tên người nhận, ngày sinh nhật, lời chúc đầu trang, lời mở đầu, tiêu đề thư, các đoạn thư, chữ ký, lời chúc thổi nến và lời nhắn khi nhận cái ôm. Trang cập nhật ngay khi nhập.
 2. **Album:** thêm tối đa 100 ảnh; kéo thả hoặc dùng ↑ ↓ để đổi thứ tự. **Chỉnh** cho phép chọn tỉ lệ cắt, kéo vị trí, thu phóng, xoay 90°, đổi tên, nhóm và chú thích. Ảnh thêm được giảm về tối đa 1920 px; có nút giảm dung lượng toàn album về tối đa 1600 px. Ảnh gốc trên máy không bị sửa; GIF khi xử lý trở thành ảnh tĩnh.
-3. **Giao diện:** ba theme Mặc định, One Piece · Zoro và One Piece · Hồng, ba kiểu chữ, ảnh bìa riêng, ba kiểu chuyển ảnh. **Xem trước trên điện thoại** mở khung 390 px với đúng nội dung, theme và album đang chỉnh.
+3. **Giao diện:** ba theme Mặc định, One Piece · Zoro và One Piece · Hồng, bảy lựa chọn phông chữ có mẫu xem trước, ảnh bìa riêng, ba kiểu chuyển ảnh. **Xem trước trên điện thoại** mở khung 390 px với đúng nội dung, theme và album đang chỉnh.
 4. **Trình chiếu:** tự chuyển từng ảnh với thời lượng 2–60 giây hoặc tự đi qua năm đoạn website với thời lượng riêng 2–120 giây. Có tạm dừng, tiếp tục, tiếp và kết thúc; tự tạm dừng khi ẩn cửa sổ. Người nhận cũng có nút **Trình chiếu** ở album.
 5. **Lưu & gửi:** lưu toàn bộ món quà thành project `.ham`, mở lại để chỉnh tiếp hoặc chuyển máy. Project chứa nội dung, ảnh, ảnh bìa, thiết lập và **toàn bộ** thư viện nhạc, kể cả bài chưa dùng. Xuất ZIP chỉ kèm các bài được gắn vào cảnh.
 
@@ -135,7 +135,7 @@ Website công khai tại `https://ha-m-hop-qua-sinh-nhat.sonnch97.chatgpt.site/`
 
 QR trỏ tới bản website đang phát hành. Ảnh, lời nhắn hoặc nhạc sửa trong trình duyệt hay EXE vẫn nằm trên máy cho đến khi xuất gói và đăng bản mới; gửi QR không tự tải các chỉnh sửa đó lên. Khi đổi tên miền, sửa `dist/share.json`, chạy `npm run qr:generate`, `node scripts/manifest.mjs`, rồi phát hành lại website.
 
-Không có biểu mẫu đăng nhập, phân tích hành vi, kết nối ứng dụng hay API lưu ảnh. Phông chữ tải từ Google Fonts với phông dự phòng nếu không có mạng.
+Không có biểu mẫu đăng nhập, phân tích hành vi, kết nối ứng dụng hay API lưu ảnh. Các phông web có sẵn trong `dist/assets/fonts/` để dùng ngoại tuyến. Giấy phép đi kèm từng phông.
 
 ## Kiểm tra
 

@@ -5,3 +5,20 @@ body[data-transition=none] .memory-card,body[data-transition=none] .photo-dialog
 @media(max-width:800px){.studio-album{grid-template-columns:repeat(3,minmax(0,1fr))}.theme-options{grid-template-columns:repeat(2,1fr)}.studio-launch{bottom:12px;left:12px;padding:11px 15px;font-size:11px}}@media(max-width:550px){.studio{width:calc(100vw - 16px);max-height:96dvh;border-radius:20px}.studio-head{padding:20px 18px 15px}.studio h2{font-size:25px}.studio-tabs{padding:0 16px 16px;gap:6px}.studio-tabs button{padding:9px 11px;font-size:11px}.studio-body{padding:20px 16px}.studio-grid{grid-template-columns:1fr;gap:0}.studio-album{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.studio-photo img{height:110px}.studio-status{padding:13px 16px}.studio-preview-shell{padding:8px}.studio-preview-shell iframe{width:100%;height:650px;border-width:5px;box-sizing:border-box}.slideshow-controls{bottom:65px;gap:5px;padding:7px}.slideshow-controls span{max-width:100px;overflow:hidden;text-overflow:ellipsis}}
 body{font-family:var(--gift-body,'Be Vietnam Pro','Segoe UI',sans-serif)}#hero-title{overflow-wrap:anywhere}.studio-crop label{display:block;margin-bottom:12px;font-size:12px}.studio-crop select,.studio-crop input:not([type=range]),.studio-crop textarea{display:block;box-sizing:border-box;width:100%;margin-top:7px;border:1px solid #e9cbd9;border-radius:10px;background:white;padding:10px;color:#684751;font:inherit;font-size:13px}.studio-crop textarea{resize:vertical;min-height:80px}.filter.active,.hug-button{background-color:var(--gift-accent);color:white}.brand,.memory-card-title,.section-kicker{color:var(--gift-ink)}
 @media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important}.cover-photo{transform:none}}
+
+.studio-font-preview {
+  padding: 12px 16px;
+  border: 1px solid #ecd6e0;
+  border-radius: 12px;
+  background: #fff8fb;
+  color: #684751;
+  overflow-wrap: anywhere;
+}
+.studio-font-preview strong {
+  display: block;
+  font: 600 clamp(22px, 4vw, 30px)/1.35 var(--gift-heading);
+}
+.studio-font-preview p {
+  margin-top: 4px;
+  font: 400 14px/1.5 var(--gift-body);
+}

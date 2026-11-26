@@ -1,5 +1,16 @@
 ((root) => {
   'use strict';
+  const sans = "'Be Vietnam Pro','Segoe UI',sans-serif";
+  const serif = "Georgia,'Times New Roman',serif";
+  const FONTS = {
+    round: { label: 'Baloo 2 · Dễ thương', heading: "'Baloo 2','Segoe UI',sans-serif", body: sans },
+    classic: { label: 'Georgia · Cổ điển', heading: serif, body: serif },
+    modern: { label: 'Be Vietnam Pro · Hiện đại', heading: sans, body: sans },
+    nunito: { label: 'Nunito · Mềm mại', heading: "'Nunito','Segoe UI',sans-serif", body: "'Nunito','Segoe UI',sans-serif" },
+    quicksand: { label: 'Quicksand · Tròn gọn', heading: "'Quicksand','Segoe UI',sans-serif", body: "'Quicksand','Segoe UI',sans-serif" },
+    playfair: { label: 'Playfair Display · Thanh lịch', heading: "'Playfair Display',"+serif, body: sans },
+    dancing: { label: 'Dancing Script · Viết tay', heading: "'Dancing Script',"+serif, body: sans }
+  };
   const THEMES = {
     rose: { label: 'Mặc định', style: 'Lãng mạn', description: 'Thiệp hồng, đường cong mềm và những trái tim bé xíu.', accent: '#b8366e', soft: '#fff0f5', background: '#fffafb', ink: '#684751', muted: '#80616e', surface: '#fffefd', font: 'round', transition: 'soft' },
     zoro: { label: 'One Piece · Zoro', style: 'Hải trình chibi', description: 'Biển Grand Line, tàu Sunny và những khoảnh khắc Zoro chibi màu nước. Một chuyến đi nhỏ đầy thương mến.', accent: '#346047', soft: '#e3edda', background: '#faf6e9', ink: '#2f493e', muted: '#536653', surface: '#fffdf3', font: 'round', transition: 'soft' },
@@ -10,7 +21,7 @@
   const path = value => typeof value === 'string' && /^assets\/[a-zA-Z0-9_./-]+$/.test(value) && !value.split('/').some(p => !p || p === '..' || p === '.');
   function appearance(raw = {}) {
     const key = Object.hasOwn(THEMES, raw.theme) ? raw.theme : 'rose', preset = THEMES[key];
-    return { theme: key, font: ['round', 'classic', 'modern'].includes(raw.font) ? raw.font : preset.font, transition: ['soft', 'slide', 'none'].includes(raw.transition) ? raw.transition : preset.transition, cover: path(raw.cover) ? raw.cover : '', slideSeconds: Math.max(2, Math.min(60, Number(raw.slideSeconds) || 6)), sceneSeconds: Object.fromEntries(['hero', 'memories', 'bouquet', 'wish', 'letter', 'hug'].map(id => [id, Math.max(2, Math.min(120, Number(raw.sceneSeconds?.[id]) || (id === 'bouquet' ? 12 : 8)))])) };
+    return { theme: key, font: Object.hasOwn(FONTS, raw.font) ? raw.font : preset.font, transition: ['soft', 'slide', 'none'].includes(raw.transition) ? raw.transition : preset.transition, cover: path(raw.cover) ? raw.cover : '', slideSeconds: Math.max(2, Math.min(60, Number(raw.slideSeconds) || 6)), sceneSeconds: Object.fromEntries(['hero', 'memories', 'bouquet', 'wish', 'letter', 'hug'].map(id => [id, Math.max(2, Math.min(120, Number(raw.sceneSeconds?.[id]) || (id === 'bouquet' ? 12 : 8)))])) };
   }
   function content(raw = {}) {
     const lines = (value, fallback) => Array.isArray(value) && value.length ? value.slice(0, 100).map(v => text(v, '', 10000)) : fallback;
@@ -45,5 +56,5 @@
     if (cursor !== end || !entries.has('project.json')) throw Error('Thiếu nội dung project.');
     return entries;
   }
-  root.BirthdayStudioModel = { THEMES, isOnePiece, appearance, content, path, readZip };
+  root.BirthdayStudioModel = { THEMES, FONTS, isOnePiece, appearance, content, path, readZip };
 })(globalThis);
