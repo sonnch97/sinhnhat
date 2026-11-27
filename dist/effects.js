@@ -71,7 +71,7 @@
     });
   }
   function forget(elements) { elements.forEach(element => revealObserver?.unobserve(element)); }
-  observe(document.querySelectorAll('.section-heading, .album-toolbar, .zoro-note, .wish-copy, .cake-stage, .letter-intro, .letter-paper, .hug-section'));
+  observe(document.querySelectorAll('.section-heading, .album-toolbar, .wish-copy, .cake-stage, .letter-intro, .letter-paper, .hug-section'));
   const hero = $('.hero');
   const art = $('.hero-art');
   const orbit = document.createElement('span');

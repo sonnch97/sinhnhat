@@ -9,7 +9,6 @@
     ['.cake-illustration img', 'zoro-birthday.png', 'Zoro chibi bên chiếc bánh kem có ba ngọn nến'],
     ['.letter-cat img', 'zoro-birthday.png', 'Zoro giữ lá thư có dấu trái tim xanh'],
     ['.story-ending-cat', 'zoro-gift.png', 'Một món quà từ Zoro dành cho cậu'],
-    ['.zoro-note img', 'zoro-siesta.png', 'Kiếm sĩ Zoro đang nghỉ ngơi'],
     ['#gift-dialog > img', 'zoro-gift.png', 'Zoro mang quà đến cho cậu'],
     ['#zoro-dialog > img', 'zoro-gift.png', 'Zoro chibi với ba thanh kiếm và món quà']
   ].map(([selector, file, alt]) => {
@@ -21,7 +20,6 @@
     ['.photo-front span', 'một giấc ngủ bình yên'],
     ['.photo-back span', 'một ngày thật đáng nhớ'],
     ['.cake-note', 'một chiếc bánh từ tàu Sunny…'],
-    ['.zoro-note h3', 'Có một kiếm sĩ đang trông quà cho cậu.'],
     ['#gift-dialog h2', name => 'Lên tàu thôi, ' + name + '!'],
     ['#gift-dialog > p', (_name, pink) => pink ? 'Biển hồng lúc hoàng hôn và một người bạn đồng hành đang chờ cậu.' : 'Biển xanh, một người bạn đồng hành và thật nhiều điều dễ thương đang chờ cậu.'],
     ['#zoro-dialog h2', 'Zoro, người giữ món quà.'],

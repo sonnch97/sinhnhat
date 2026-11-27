@@ -219,7 +219,6 @@
     celebrate(75);
   });
   const showZoro = () => openDialog($('#zoro-dialog'));
-  $('#meet-zoro').addEventListener('click', showZoro);
   $('#secret-star').addEventListener('click', showZoro);
   content.letter.forEach(text => {
     const paragraph = document.createElement('p');
