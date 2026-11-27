@@ -24,7 +24,7 @@
 }
 
 .bouquet-wishes h2 {
-  font-size: clamp(21px, 3.2vw, 32px);
+  font-size: clamp(1.75rem, 3.6vw, 2.375rem);
   line-height: 1.28;
   text-wrap: balance;
 }
@@ -32,7 +32,7 @@
 .bouquet-wishes p {
   margin-top: 8px;
   color: #ffe3ed;
-  font-size: clamp(13px, 2vw, 16px);
+  font-size: clamp(1rem, 2vw, 1.125rem);
   line-height: 1.55;
   text-wrap: balance;
 }

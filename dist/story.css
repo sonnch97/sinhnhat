@@ -13,7 +13,7 @@ body.story-mode,body.story-mode #main,body.story-mode .site-header{transition:no
 body.story-mode .story-scene{position:absolute;inset:0;height:100%;width:100%;max-width:none;margin:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--gift-accent) 35%,transparent) transparent;padding-block:32px;scroll-behavior:smooth}
 body.story-mode .story-scene[hidden]{display:none!important}
 body.story-mode .hero.story-scene{width:min(1160px,calc(100% - 80px));margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding-block:22px}
-body.story-mode .hero h1{font-size:clamp(42px,5.5vw,76px);line-height:1.08;letter-spacing:clamp(-3.4px,-.047em,-2.25px)}
+body.story-mode .hero h1{font-size:clamp(3rem,6vw,5.25rem);line-height:1.14;letter-spacing:clamp(-3.4px,-.047em,-2.25px)}
 body.story-mode .hero .eyebrow{font-size:8px;margin-bottom:16px}
 body.story-mode .hero-copy>p{margin-block:18px 21px}
 body.story-mode .hero-art{height:clamp(320px,52dvh,480px);transform:none;margin-left:0}
@@ -23,7 +23,7 @@ body.story-mode .photo-back{right:2%;top:6%}body.story-mode .photo-front{left:1%
 body.story-mode .mini-photo span{font-size:15px}
 body.story-mode .art-caption{right:0;top:50%;font-size:23px}
 body.story-mode .cover-photo{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
-body.story-mode .section-heading h2{font-size:clamp(32px,3.8vw,46px)}
+body.story-mode .section-heading h2{font-size:clamp(2.375rem,4.3vw,3.375rem)}
 body.story-mode .memories.story-scene{padding-block:32px 50px}
 body.story-mode .album-toolbar{margin-block:24px}
 body.story-mode .album-demo-badge{margin-top:0}
@@ -34,16 +34,16 @@ body.story-mode .wish-dots{background-image:radial-gradient(color-mix(in srgb,va
 body.story-mode .letter-layout{align-items:start;gap:50px}
 body.story-mode .letter-intro{position:sticky;top:0}
 body.story-mode .letter-paper{margin-block:15px}
-body.story-mode .letter-intro h2,body.story-mode .wish-copy h2{font-size:clamp(32px,3.6vw,45px)}
+body.story-mode .letter-intro h2,body.story-mode .wish-copy h2{font-size:clamp(2.25rem,4vw,3.25rem)}
 body.story-mode .letter-cat{max-width:210px}
 body.story-mode .hug-section.story-scene{display:flex;flex-direction:column;align-items:center;justify-content:safe center;width:min(1000px,calc(100% - 48px));margin-inline:auto;padding-block:25px}
 .story-ending-cat{width:clamp(140px,23dvh,230px);height:auto;object-fit:contain;margin-bottom:8px}
 body.story-mode .hug-paws{display:none}
-body.story-mode .hug-section h2{font-size:clamp(28px,3.4vw,43px);max-width:750px}
+body.story-mode .hug-section h2{font-size:clamp(2.125rem,3.8vw,3.125rem);max-width:750px}
 .story-nav{flex:none;position:relative;z-index:15;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:17px max(32px,calc((100vw - 1200px)/2));background:var(--theme-surface,#fffafc);border-top:1px solid color-mix(in srgb,var(--gift-accent) 22%,transparent);box-shadow:0 -8px 35px #00000004;color:var(--gift-ink)}
-.story-chapter{min-width:0;flex:1;max-width:340px}.story-chapter>span{font-size:8px;letter-spacing:2px;font-weight:700;color:var(--gift-accent);display:block;line-height:1.4;margin-bottom:4px}.story-chapter strong{font:600 18px/1.2 var(--gift-heading)}.story-chapter p{font-size:10px;line-height:1.6;color:var(--theme-muted);margin-top:4px}
+.story-chapter{min-width:0;flex:1;max-width:340px}.story-chapter>span{font-size:.625rem;letter-spacing:1px;font-weight:700;color:var(--gift-accent);display:block;line-height:1.4;margin-bottom:4px}.story-chapter strong{font:700 1.375rem/1.15 var(--gift-heading)}.story-chapter p{font-size:.75rem;line-height:1.6;color:var(--theme-muted);margin-top:4px}
 .story-steps{list-style:none;display:flex;gap:7px;padding:0;margin:0;align-items:center}.story-steps button{width:30px;height:30px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--gift-accent) 22%,transparent);background:transparent;color:var(--theme-muted);border-radius:50%;font-size:9px;padding:0;cursor:pointer}.story-steps button.is-visited{background:var(--gift-soft);color:var(--gift-ink)}.story-steps button[aria-current=step]{background:var(--gift-accent);color:#fff;border-color:var(--gift-accent);box-shadow:0 0 0 4px var(--gift-soft)}
-.story-actions{display:flex;gap:9px;align-items:center;justify-content:flex-end}.story-actions button{font:600 11px/1.3 'Segoe UI',sans-serif;border:1px solid color-mix(in srgb,var(--gift-accent) 27%,transparent);border-radius:12px;min-height:42px;padding:11px 16px;cursor:pointer;white-space:nowrap}.story-auto,.story-prev{background:transparent;color:var(--gift-ink)}.story-actions .story-next{background:var(--gift-accent);border-color:var(--gift-accent);color:white;min-width:185px}.story-actions button:disabled{opacity:.35;cursor:default}.story-auto[aria-pressed=true]{background:var(--gift-soft)}.story-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.story-actions{display:flex;gap:9px;align-items:center;justify-content:flex-end}.story-actions button{font:600 .8125rem/1.3 'Segoe UI',sans-serif;border:1px solid color-mix(in srgb,var(--gift-accent) 27%,transparent);border-radius:12px;min-height:42px;padding:11px 16px;cursor:pointer;white-space:nowrap}.story-auto,.story-prev{background:transparent;color:var(--gift-ink)}.story-actions .story-next{background:var(--gift-accent);border-color:var(--gift-accent);color:white;min-width:185px}.story-actions button:disabled{opacity:.35;cursor:default}.story-auto[aria-pressed=true]{background:var(--gift-soft)}.story-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 body.story-mode .slideshow-controls{bottom:115px}
 body.story-mode>#slideshow-controls{display:none}
 .story-stop{background:transparent;color:var(--theme-muted)}
@@ -51,7 +51,77 @@ body.story-mode .photo-dialog .slideshow-controls{bottom:20px}
 body.story-mode .toast{bottom:110px}
 body.story-mode .story-scene:focus{outline:none}
 @media(max-width:1050px){.story-steps{display:none}.story-nav{gap:14px;padding-inline:24px}.story-chapter p{display:none}.story-chapter{max-width:220px}.story-actions button{padding:11px 12px}body.story-mode .story-tools .studio-launch,body.story-mode .story-tools .studio-theme-launch{padding:9px 10px}body.story-mode .site-header{width:calc(100% - 40px);gap:12px}.story-tools{gap:6px}body.story-mode .hero.story-scene{width:calc(100% - 56px);gap:20px}}
-@media(max-width:650px){body.story-mode .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-block:9px;gap:7px 8px;min-height:0;width:calc(100% - 30px)}body.story-mode .site-header .brand{max-width:none;font-size:22px}body.story-mode .music-header-controls{max-width:138px}.story-tools{grid-column:1/-1;grid-row:2;justify-content:center}body.story-mode .story-tools .studio-launch,body.story-mode .story-tools .studio-theme-launch{font-size:10px;padding:6px 12px;min-height:30px}body.story-mode .music-now-playing{display:none}body.story-mode .hero.story-scene{width:calc(100% - 36px);display:flex;flex-direction:column;justify-content:flex-start;gap:15px;padding-block:22px 35px}body.story-mode .hero-copy{text-align:center;flex:none;width:100%}body.story-mode .hero h1{font-size:clamp(40px,11vw,60px)}body.story-mode .hero-art{width:310px;max-width:100%;height:340px;min-height:340px;flex:none;align-self:center;margin:0}body.story-mode .hero-cat{width:76%;left:1%}body.story-mode .mini-photo{width:34%;max-width:125px}body.story-mode .mini-photo span{font-size:12px}body.story-mode .art-caption{font-size:20px;right:0;top:46%}body.story-mode .hero .eyebrow{justify-content:center;font-size:7px;letter-spacing:1px}body.story-mode .hero-copy>p{font-size:11px;margin-block:16px 19px}body.story-mode .hero-note{font-size:16px;margin-top:15px}body.story-mode .headline-heart{width:25px;height:25px;right:0;top:-12px}body.story-mode .letter-section.story-scene,body.story-mode .wish-section.story-scene{display:block;padding-block:25px 40px}body.story-mode .letter-intro{position:static}body.story-mode .letter-intro>p{margin-bottom:28px}body.story-mode .letter-layout{display:block}body.story-mode .wish-layout{display:flex}body.story-mode .cake-stage{max-width:320px}body.story-mode .hug-section.story-scene{width:calc(100% - 34px);padding-block:25px}.story-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}.story-chapter{max-width:none}.story-chapter strong{font-size:16px}.story-chapter>span{font-size:7px;letter-spacing:1.5px}.story-actions{display:contents}.story-actions .story-auto{grid-column:2;grid-row:1;min-height:32px;padding:7px 10px;font-size:10px}.story-actions .story-prev{grid-column:1;grid-row:2;justify-self:start;font-size:10px;min-height:38px;padding:9px 11px}.story-actions .story-next{grid-column:2;grid-row:2;min-width:0;font-size:10px;padding:10px 13px;min-height:38px}.story-ending-cat{width:170px}body.story-mode .hug-section h2{font-size:29px;max-width:330px}body.story-mode .toast{bottom:136px}body.story-mode .slideshow-controls{bottom:136px}body.story-mode .photo-dialog .slideshow-controls{bottom:15px}}
-@media(max-height:700px) and (min-width:651px){body.story-mode .hero h1{font-size:48px}body.story-mode .hero-art{height:300px;min-height:300px}body.story-mode .hero-note{font-size:16px}body.story-mode .hero .eyebrow{margin-bottom:10px}body.story-mode .hero-copy>p{margin-block:12px}.story-nav{padding-block:12px}body.story-mode .story-ending-cat{width:125px}body.story-mode .cake-illustration{max-width:320px}}
+@media(max-width:650px){body.story-mode .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-block:9px;gap:7px 8px;min-height:0;width:calc(100% - 30px)}body.story-mode .site-header .brand{max-width:none;font-size:22px}body.story-mode .music-header-controls{max-width:138px}.story-tools{grid-column:1/-1;grid-row:2;justify-content:center}body.story-mode .story-tools .studio-launch,body.story-mode .story-tools .studio-theme-launch{font-size:10px;padding:6px 12px;min-height:30px}body.story-mode .music-now-playing{display:none}body.story-mode .hero.story-scene{width:calc(100% - 36px);display:flex;flex-direction:column;justify-content:flex-start;gap:15px;padding-block:22px 35px}body.story-mode .hero-copy{text-align:center;flex:none;width:100%}body.story-mode .hero h1{font-size:clamp(3rem,12vw,4rem)}body.story-mode .hero-art{width:310px;max-width:100%;height:340px;min-height:340px;flex:none;align-self:center;margin:0}body.story-mode .hero-cat{width:76%;left:1%}body.story-mode .mini-photo{width:34%;max-width:125px}body.story-mode .mini-photo span{font-size:12px}body.story-mode .art-caption{font-size:20px;right:0;top:46%}body.story-mode .hero .eyebrow{justify-content:center;font-size:7px;letter-spacing:1px}body.story-mode .hero-copy>p{margin-block:16px 19px}body.story-mode .hero-note{font-size:16px;margin-top:15px}body.story-mode .headline-heart{width:25px;height:25px;right:0;top:-12px}body.story-mode .letter-section.story-scene,body.story-mode .wish-section.story-scene{display:block;padding-block:25px 40px}body.story-mode .letter-intro{position:static}body.story-mode .letter-intro>p{margin-bottom:28px}body.story-mode .letter-layout{display:block}body.story-mode .wish-layout{display:flex}body.story-mode .cake-stage{max-width:320px}body.story-mode .hug-section.story-scene{width:calc(100% - 34px);padding-block:25px}.story-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}.story-chapter{max-width:none}.story-chapter strong{font-size:1.25rem}.story-actions{display:contents}.story-actions .story-auto{grid-column:2;grid-row:1;min-height:32px;padding:7px 10px;font-size:.75rem}.story-actions .story-prev{grid-column:1;grid-row:2;justify-self:start;font-size:.75rem;min-height:40px;padding:9px 11px}.story-actions .story-next{grid-column:2;grid-row:2;min-width:0;font-size:.75rem;padding:10px 13px;min-height:40px}.story-ending-cat{width:170px}body.story-mode .hug-section h2{max-width:330px}body.story-mode .toast{bottom:136px}body.story-mode .slideshow-controls{bottom:136px}body.story-mode .photo-dialog .slideshow-controls{bottom:15px}}
+@media(max-height:700px) and (min-width:651px){body.story-mode .hero h1{font-size:clamp(3rem,6vw,3.5rem)}body.story-mode .hero-art{height:300px;min-height:300px}body.story-mode .hero-note{font-size:16px}body.story-mode .hero .eyebrow{margin-bottom:10px}body.story-mode .hero-copy>p{margin-block:12px}.story-nav{padding-block:12px}body.story-mode .story-ending-cat{width:125px}body.story-mode .cake-illustration{max-width:320px}}
 @media(prefers-reduced-motion:reduce){body.story-mode .story-scene{scroll-behavior:auto}}
-@media(max-width:650px){.story-actions .story-stop{grid-column:1;grid-row:1;justify-self:end;font-size:9px;padding:6px;min-height:28px;border:0;align-self:end}.story-nav.is-auto .story-chapter{padding-right:74px}.story-nav.is-auto .story-chapter strong{font-size:14px}}
+@media(max-width:650px){.story-actions .story-stop{grid-column:1;grid-row:1;justify-self:end;font-size:9px;padding:6px;min-height:28px;border:0;align-self:end}.story-nav.is-auto .story-chapter{padding-right:74px}.story-nav.is-auto .story-chapter strong{font-size:1.125rem}}
+
+/* Give the gift's main text a consistent reading size in every scene. */
+.story-mode {
+  --story-copy-size: clamp(1rem, .96rem + .16vw, 1.0625rem);
+}
+
+.story-scene :is(h1, h2, h3) {
+  font-weight: 700;
+}
+
+body.story-mode .hero-copy > p,
+.story-scene :is(.section-heading > p, .letter-intro > p),
+body.story-mode .hug-section > p,
+.story-scene .wish-copy > p:not(.wish-message),
+.story-scene .letter-paper #letter-content p,
+.story-mode .photo-dialog-copy > p {
+  font-size: var(--story-copy-size);
+  line-height: 1.7;
+}
+
+.story-scene .letter-paper h3 {
+  font-size: clamp(2rem, 3.4vw, 2.5rem);
+}
+
+.story-scene .wish-message:not(.wished) {
+  font-size: .875rem;
+  color: var(--theme-muted);
+}
+
+.story-scene :is(.section-kicker, .letter-date, .album-count, .album-demo-badge),
+.story-mode .photo-dialog-copy .section-kicker,
+body.story-mode .hero .eyebrow {
+  font-size: .75rem;
+  letter-spacing: .06em;
+}
+
+.story-scene .letter-date {
+  color: var(--theme-muted);
+}
+
+.story-scene .memory-card-title {
+  font-size: clamp(1.375rem, 2vw, 1.6875rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.story-scene .memory-card-meta {
+  font-size: .6875rem;
+  letter-spacing: .04em;
+}
+
+.story-scene :is(.filter, .button),
+.story-mode .photo-navigation {
+  font-size: .8125rem;
+}
+
+.story-scene .filter .filter-count {
+  font-size: .75rem;
+}
+
+.story-mode .photo-dialog-copy h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .story-scene .filters {
+    flex-wrap: wrap;
+  }
+}
