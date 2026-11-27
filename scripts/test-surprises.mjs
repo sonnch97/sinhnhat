@@ -18,14 +18,16 @@ async function fit(p) { assert.ok(await p.evaluate(() => document.documentElemen
 async function hunt(p, name) {
   await go(p,'hero'); await p.locator('#surprise-hero').click(); await p.locator('#surprise-bottle-dialog[open]').waitFor(); await p.locator('#surprise-bottle-dialog .surprise-continue').click();
   await go(p,'hug');
-  assert.equal(await p.locator('#surprise-progress').textContent(), '✧ 1 / 5 bí mật');
+  assert.deepEqual(await p.evaluate(() => BirthdaySurprises.found), ['hero']);
   assert.equal(await p.locator('.hug-section').getByText(/Còn \d+ mảnh bản đồ/).count(), 0);
   assert.equal(await p.locator('#surprise-open-final').isVisible(), false);
   await go(p,'memories'); await p.locator('#surprise-memories').click(); assert.equal(await p.locator('#surprise-postcard-reveal').isVisible(),true);
   await go(p,'wish'); await p.locator('#make-wish').click(); assert.equal(await p.locator('#surprise-wish').isVisible(),true);
   await go(p,'letter'); await p.locator('#surprise-letter').click(); assert.equal(await p.locator('#surprise-letter-reveal').isVisible(),true);
   await go(p,'hug'); await p.locator('#send-hug').click(); await p.locator('#surprise-final-dialog[open]').waitFor();
-  assert.equal(await p.locator('#surprise-progress').textContent(),'✧ 5 / 5 bí mật'); assert.ok((await p.locator('#surprise-final-message').textContent()).includes(name));
+  assert.deepEqual(await p.evaluate(() => BirthdaySurprises.found), ['hero', 'memories', 'wish', 'letter', 'hug']);
+  assert.doesNotMatch(await p.locator('body').textContent(), /Mảnh bản đồ\s+\d|✧\s*\d+\s*\/\s*\d+\s*bí mật|Hải trình đã đủ 5 mảnh/i);
+  assert.ok((await p.locator('#surprise-final-message').textContent()).includes(name));
   const first = await p.locator('#surprise-final-wish').textContent(); assert.ok(first.includes(name)); assert.ok(!first.includes('Hà M') || name === 'Hà M'); await p.locator('#surprise-another-wish').click(); assert.notEqual(await p.locator('#surprise-final-wish').textContent(),first);
   await p.screenshot({path:path.join(output, 'final-' + name.replace(/\W/g,'_') + '.png')}); await p.locator('#surprise-final-dialog .surprise-continue').click();
   assert.equal(await p.locator('#surprise-open-final').isVisible(),true); await p.locator('#surprise-open-final').click(); await p.locator('#surprise-final-dialog[open]').waitFor(); await p.locator('#surprise-final-dialog .surprise-close').click();
@@ -33,7 +35,7 @@ async function hunt(p, name) {
 try {
   browser = await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
   const context = await browser.newContext({viewport:{width:1440,height:960},reducedMotion:'reduce',acceptDownloads:true}); await context.route(/https:\/\/fonts\./,r=>r.abort());
-  page = await context.newPage(); await page.goto(url); await ready(page); assert.equal(await page.locator('#surprise-progress').textContent(),'✧ 0 / 5 bí mật');
+  page = await context.newPage(); await page.goto(url); await ready(page); assert.deepEqual(await page.evaluate(() => BirthdaySurprises.found), []);
   await page.locator('#theme-settings').click(); await page.locator('.theme-card[data-theme=zoro]').click(); await page.locator('#studio-theme-page').click();
   await page.locator('#studio-open').click(); await page.locator('#edit-recipient').fill('An Nhiên'); await page.locator('#studio-close').click();
   await hunt(page,'An Nhiên'); checks.push('Five discoveries unlock in sequence, the final gift uses the edited recipient name, wishes rotate and the finale can be reopened');
@@ -42,7 +44,7 @@ try {
   await page.setViewportSize({width:320,height:568}); for (const id of ['hero','memories','wish','letter','hug']) {await go(page,id);await fit(page);} checks.push('Zoro and treasure controls fit a 390 px phone; each scene stays usable at 320 × 568 px without horizontal overflow');
   await page.setViewportSize({width:1440,height:960}); await page.locator('#studio-open').click(); await page.locator('[data-tab=project]').click();
   const projectDownload = page.waitForEvent('download'); await page.locator('#studio-save').click(); const project = path.join(output,'surprises.ham'); await (await projectDownload).saveAs(project); await page.waitForFunction(() => !BirthdayStudio.state.busy); await page.locator('#studio-project-file').setInputFiles(project); await page.waitForFunction(() => !BirthdayStudio.state.busy && BirthdayStory.current === 'hero' && BirthdaySurprises.found.length === 0); await page.locator('#studio-close').click();
-  assert.equal(await page.locator('#surprise-progress').textContent(),'✧ 0 / 5 bí mật'); checks.push('Opening a project restarts the hunt without changing the saved content or theme');
+  assert.deepEqual(await page.evaluate(() => BirthdaySurprises.found), []); checks.push('Opening a project restarts the hunt without changing the saved content or theme');
   await page.evaluate(() => BirthdayAlbum.replace(BirthdayAlbum.list().slice(0,2)));
   await page.locator('#music-settings').click(); const zipDownload = page.waitForEvent('download'); await page.locator('#music-export').click(); const zip = path.join(output,'gift.zip'); await (await zipDownload).saveAs(zip);
   const recipientDir=path.join(output,'recipient'); await mkdir(recipientDir); execFileSync('tar',['-xf',zip,'-C',recipientDir],{windowsHide:true});

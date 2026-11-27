@@ -44,7 +44,7 @@ try {
   await page.evaluate(()=>BirthdayStory.go('wish',{focus:false})); await page.locator('#make-wish').click();
   await page.evaluate(()=>BirthdayStory.go('letter',{focus:false})); await page.locator('#surprise-letter').click();
   await page.evaluate(()=>BirthdayStory.go('hug',{focus:false})); await page.locator('#send-hug').click(); await page.locator('#surprise-final-dialog[open]').waitFor();
-  assert.equal(await page.locator('#surprise-progress').textContent(),'✧ 5 / 5 bí mật'); assert.ok((await page.locator('#surprise-final-message').textContent()).includes('Linh <3')); assert.ok(!(await page.locator('#surprise-final-wish').textContent()).includes('Hà M'));
+  assert.deepEqual(await page.evaluate(() => BirthdaySurprises.found), ['hero', 'memories', 'wish', 'letter', 'hug']); assert.ok((await page.locator('#surprise-final-message').textContent()).includes('Linh <3')); assert.ok(!(await page.locator('#surprise-final-wish').textContent()).includes('Hà M'));
   await page.screenshot({path:path.join(output,'surprise-final.png')}); await page.locator('#surprise-final-dialog .surprise-continue').click(); await page.evaluate(()=>BirthdayStory.go('hero',{focus:false}));
   checks.push('Five secret discoveries and the personalized final gift work inside the packaged EXE');
   await page.locator('#sound-toggle').click(); await page.waitForFunction(() => !document.getElementById('scene-audio').paused && document.getElementById('scene-audio').currentTime > .1);
