@@ -14,7 +14,7 @@
   bottle.onclick = () => { discover('hero'); open(bottleDialog); };
 
   const postcard = make('aside', 'surprise-postcard'); postcard.id = 'surprise-postcard';
-  postcard.innerHTML = '<span class="surprise-stamp" aria-hidden="true">✦</span><div><span class="surprise-kicker">MỘT BƯU THIẾP BỊ BỎ QUÊN</span><h3>Có gì phía sau tấm thiệp?</h3><p>Chỉ người tò mò mới đọc được dòng chữ bé xíu.</p></div><button id="surprise-memories" class="surprise-small-button" type="button">Lật bưu thiếp ↗</button><p id="surprise-postcard-reveal" class="surprise-reveal" hidden>Những kỷ niệm đẹp không cần hoàn hảo. Chỉ cần có cậu ở trong đó.</p>';
+  postcard.innerHTML = '<span class="surprise-stamp" aria-hidden="true">✦</span><div><span class="surprise-kicker">MỘT BƯU THIẾP BỊ BỎ QUÊN</span><h3>Có gì phía sau tấm thiệp?</h3><p>Chỉ người tò mò mới đọc được dòng chữ bé xíu.</p></div><button id="surprise-memories" class="surprise-small-button" type="button">Lật bưu thiếp ↗</button><p id="surprise-postcard-reveal" class="surprise-reveal" hidden>Hãy cười thật nhiều nhé! ♡</p>';
   $('.zoro-moments').after(postcard);
   $('#surprise-memories').onclick = () => { discover('memories'); postcard.classList.add('is-open'); $('#surprise-postcard-reveal').hidden = false; $('#surprise-memories').textContent = 'Đã tìm thấy ♡'; };
 
