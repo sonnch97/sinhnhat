@@ -198,7 +198,7 @@
     if (!lookFrame && !reduced.matches) lookFrame = requestAnimationFrame(moveArt);
   });
   document.addEventListener('pointerup', event => {
-    if (reduced.matches || !event.target.closest('.button, .zoro-button, .secret-star')) return;
+    if (reduced.matches || !event.target.closest('.button, .secret-star')) return;
     for (let i=0; i<8; i++) particle(event.clientX, event.clientY, i);
   }, { passive: true });
   function wish(cake, message) {

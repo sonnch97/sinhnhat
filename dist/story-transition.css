@@ -1,0 +1,196 @@
+/* Chuyển cảnh trong khung quà */
+.story-transition,
+.story-transition-wash,
+.story-transition-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.story-transition {
+  --wash-center: #f7c6d98f;
+  --wash-edge: #f2c0d22d;
+  --wash-light: #ffeadb74;
+  --sparkle-main: #e9a980;
+  --sparkle-alt: #d984a2;
+  z-index: 12;
+  overflow: hidden;
+}
+
+.story-transition[hidden] { display: none; }
+
+.story-transition-wash {
+  background:
+    radial-gradient(ellipse at 50% 48%, var(--wash-center), var(--wash-edge) 51%, transparent 82%),
+    linear-gradient(calc(90deg + 28deg * var(--story-travel, 1)), transparent 19%, var(--wash-light) 49%, transparent 74%);
+}
+
+.story-transition-sparkles > i {
+  --sparkle-size: 14px;
+  --sparkle-color: var(--sparkle-main);
+  --sparkle-rotation: -18deg;
+  --drift-x: -33px;
+  --drift-y: -30px;
+  position: absolute;
+  inset: 27% auto auto 14%;
+  width: var(--sparkle-size);
+  height: var(--sparkle-size);
+}
+
+.story-transition-sparkles > i:nth-child(even) { --sparkle-color: var(--sparkle-alt); }
+.story-transition-sparkles > i:nth-child(2) {
+  --sparkle-size: 10px; --sparkle-rotation: 20deg; --drift-x: -16px; --drift-y: -44px;
+  top: 15%; left: 31%;
+}
+.story-transition-sparkles > i:nth-child(3) {
+  --sparkle-size: 17px; --sparkle-rotation: -11deg; --drift-x: 19px; --drift-y: -38px;
+  top: 18%; left: 61%;
+}
+.story-transition-sparkles > i:nth-child(4) {
+  --sparkle-size: 13px; --sparkle-rotation: 26deg; --drift-x: 37px; --drift-y: -28px;
+  top: 28%; left: 81%;
+}
+.story-transition-sparkles > i:nth-child(5) {
+  --sparkle-size: 11px; --sparkle-rotation: 12deg; --drift-x: 26px; --drift-y: 3px;
+  top: 48%; left: 90%;
+}
+.story-transition-sparkles > i:nth-child(6) {
+  --sparkle-size: 18px; --sparkle-rotation: -22deg; --drift-x: 38px; --drift-y: 27px;
+  top: 69%; left: 76%;
+}
+.story-transition-sparkles > i:nth-child(7) {
+  --sparkle-size: 12px; --sparkle-rotation: 21deg; --drift-x: -14px; --drift-y: 33px;
+  top: 81%; left: 41%;
+}
+.story-transition-sparkles > i:nth-child(8) {
+  --sparkle-size: 16px; --sparkle-rotation: -17deg; --drift-x: -36px; --drift-y: 18px;
+  top: 67%; left: 12%;
+}
+
+.story-transition-sparkles > i::before {
+  position: absolute;
+  inset: 0;
+  background: var(--sparkle-color);
+  clip-path: polygon(50% 0%, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0% 50%, 38% 36%);
+  content: '';
+}
+
+.story-transition[data-scene=hero] .story-transition-sparkles > i:nth-child(3n + 1)::before {
+  clip-path: polygon(17% 17%, 83% 4%, 76% 37%, 95% 68%, 36% 92%, 42% 59%);
+}
+
+.story-transition[data-scene=memories] {
+  --wash-center: #f4c3a581;
+  --wash-edge: #f2c6a832;
+  --wash-light: #f8e3c492;
+  --sparkle-main: #a8695d;
+  --sparkle-alt: #a77793;
+}
+.story-transition[data-scene=memories] .story-transition-sparkles > i::before {
+  inset: -2px;
+  clip-path: none;
+  border: 2px solid #fff2df;
+  border-bottom-width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(145deg, #f4bd94, var(--sparkle-color));
+  box-shadow: 0 1px 4px #593d414d;
+}
+
+.story-transition[data-scene=bouquet] {
+  --wash-center: #f4bfd098;
+  --wash-edge: #ebafd330;
+  --wash-light: #f8d9d28c;
+  --sparkle-main: #e6a2b3;
+  --sparkle-alt: #c87e9c;
+}
+.story-transition[data-scene=bouquet] .story-transition-sparkles > i { --drift-y: 33px; }
+.story-transition[data-scene=bouquet] .story-transition-sparkles > i::before {
+  inset: -2px 1px;
+  clip-path: none;
+  border-radius: 72% 38% 66% 32%;
+  background: linear-gradient(150deg, #f7d5ce 0%, var(--sparkle-color) 68%);
+}
+
+.story-transition[data-scene=wish] {
+  --wash-center: #f4ab7491;
+  --wash-edge: #ef93604d;
+  --wash-light: #f6cb8c91;
+  --sparkle-main: #ffbb64;
+  --sparkle-alt: #f8cc79;
+}
+.story-transition[data-scene=wish] .story-transition-sparkles > i { --drift-y: -42px; }
+.story-transition[data-scene=wish] .story-transition-sparkles > i::before {
+  inset: 24%;
+  clip-path: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 44% 39%, #ffe9ae, var(--sparkle-color));
+  box-shadow: 0 0 8px #f5a344a1;
+}
+
+.story-transition[data-scene=letter] {
+  --wash-center: #553c6f9b;
+  --wash-edge: #49345435;
+  --wash-light: #b886b05b;
+  --sparkle-main: #8c5279;
+  --sparkle-alt: #a26484;
+}
+.story-transition[data-scene=letter] .story-transition-sparkles > i::before {
+  inset: 0 -3px;
+  clip-path: none;
+  border: 1px solid var(--sparkle-color);
+  border-radius: 2px;
+  background:
+    linear-gradient(35deg, transparent 45%, var(--sparkle-color) 49% 54%, transparent 57%) left top / 50% 73% no-repeat,
+    linear-gradient(-35deg, transparent 45%, var(--sparkle-color) 49% 54%, transparent 57%) right top / 50% 73% no-repeat,
+    #fae7dd;
+}
+
+.story-transition[data-scene=hug] {
+  --wash-center: #6b456a93;
+  --wash-edge: #3c2a523e;
+  --wash-light: #d899ad58;
+  --sparkle-main: #e4b4c5;
+  --sparkle-alt: #f0c3a3;
+}
+.story-transition[data-scene=hug] .story-transition-sparkles > i::before {
+  inset: -3px;
+  clip-path: none;
+  background:
+    radial-gradient(ellipse 32% 24% at 51% 71%, var(--sparkle-color) 93%, transparent 100%),
+    radial-gradient(ellipse 11% 15% at 15% 37%, var(--sparkle-color) 90%, transparent 100%),
+    radial-gradient(ellipse 12% 16% at 36% 21%, var(--sparkle-color) 90%, transparent 100%),
+    radial-gradient(ellipse 12% 16% at 64% 21%, var(--sparkle-color) 90%, transparent 100%),
+    radial-gradient(ellipse 11% 15% at 85% 37%, var(--sparkle-color) 90%, transparent 100%);
+}
+
+.story-transition[data-scene=journey] {
+  --wash-center: #f0c19183;
+  --wash-edge: #edc2a23b;
+  --wash-light: #f9e4b981;
+  --sparkle-main: #c78767;
+  --sparkle-alt: #969e68;
+}
+.story-transition[data-scene=journey] .story-transition-sparkles > i::before {
+  inset: 2px 3px;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.story-transition[data-scene=summit] {
+  --wash-center: #8771a197;
+  --wash-edge: #9382ac2e;
+  --wash-light: #f2c79a85;
+  --sparkle-main: #fae0ae;
+  --sparkle-alt: #f3cee2;
+}
+.story-transition[data-scene=summit] .story-transition-sparkles > i::before {
+  inset: -2px;
+  clip-path: polygon(50% 0%, 56% 40%, 100% 50%, 56% 60%, 50% 100%, 44% 60%, 0% 50%, 44% 40%);
+}
+
+@media (max-width: 600px) {
+  .story-transition-sparkles > i { scale: .85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-transition { display: none; }
+}

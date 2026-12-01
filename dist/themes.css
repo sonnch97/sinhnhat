@@ -1,19 +1,5 @@
-/* Theme gallery: miniature layouts are CSS, available offline in the EXE and ZIP. */
+/* Appearance shortcut and the default gift palette. */
 .studio-theme-launch{position:fixed;left:182px;bottom:20px;z-index:30;border:1px solid #dfcad6;border-radius:99px;padding:13px 17px;background:#fffafc;color:#754354;box-shadow:0 5px 24px #59374518;font-size:12px;font-weight:700;cursor:pointer}
-.theme-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.theme-options .theme-card{position:relative;padding:8px 8px 14px;text-align:left;border:2px solid #ecdfe6;background:#fff;border-radius:16px;color:#684751;overflow:hidden;display:flex;flex-direction:column;gap:0;min-width:0;transition:border-color .15s,box-shadow .15s}
-.theme-options .theme-card:hover{border-color:#be819d;box-shadow:0 4px 18px #71445313}
-.theme-options .theme-card[aria-pressed=true]{border-color:#ba3c72;box-shadow:0 0 0 2px #f7dfeb}
-.theme-card[aria-pressed=true]::after{content:'✓';position:absolute;right:15px;top:16px;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;background:#bd3a73;color:#fff;font:700 13px 'Segoe UI',sans-serif}
-.theme-card strong{font:700 13px 'Segoe UI',sans-serif;margin:12px 5px 4px;color:#624451}
-.theme-card-style{font:600 10px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.7px;color:#9c647d;margin:0 5px 8px}
-.theme-card-description{font:11px/1.65 'Segoe UI',sans-serif;color:#88717c;margin:0 5px}
-.theme-thumbnail{height:150px;border-radius:9px;background:var(--sample-background);color:var(--sample-ink);position:relative;display:block;overflow:hidden;flex-shrink:0;border:1px solid color-mix(in srgb,var(--sample-accent) 15%,transparent)}
-.theme-sample-nav{display:block;font:7px 'Segoe UI',sans-serif;letter-spacing:1px;margin:12px;color:var(--sample-accent)}.theme-sample-nav i{float:right;margin-right:28px;font-style:normal}
-.theme-sample-title{position:absolute;left:13px;top:43px;font:700 25px/1.05 Georgia,serif;letter-spacing:-1px;z-index:1}
-.theme-sample-photo{position:absolute;width:60px;height:73px;right:18px;top:43px;background:linear-gradient(150deg,var(--sample-soft),var(--sample-accent));border:5px solid var(--sample-surface);border-bottom-width:13px;box-shadow:0 4px 14px #30202c20;transform:rotate(9deg)}
-.theme-sample-photo::before{content:'✿';color:var(--sample-surface);position:absolute;left:9px;top:8px;font:30px Georgia,serif}
-.theme-sample-line{position:absolute;left:14px;top:105px;width:55px;height:5px;border-radius:4px;background:var(--sample-accent)}.theme-sample-foot{position:absolute;bottom:0;left:0;right:0;background:var(--sample-soft);text-align:center;padding:6px;font:6px 'Segoe UI',sans-serif;letter-spacing:1px;color:var(--sample-ink)}
 .studio .section-kicker,.music-editor .section-kicker{color:#95677d}.music-editor .button.primary{background:#b8366e;color:white}.studio h2,.studio h3,.studio-crop h2{color:#684751}
 
 /* Shared gift surfaces. Editor dialogs keep a neutral palette for legibility. */
@@ -33,11 +19,11 @@ body[data-theme] .memory-card{background:var(--theme-surface);color:var(--gift-i
 body[data-theme] .memory-card-meta,body[data-theme] .album-count,body[data-theme] .album-end,body[data-theme] .demo-tools,body[data-theme] .wish-message,body[data-theme] .letter-date,body[data-theme] .site-footer p,body[data-theme] .scroll-hint,body[data-theme] .music-now-playing,body[data-theme] .photo-credit,body[data-theme] .photo-loading{color:var(--theme-muted)}
 body[data-theme] .letter-paper{background-color:var(--theme-surface);border-color:color-mix(in srgb,var(--gift-accent) 25%,transparent);box-shadow:8px 8px 0 var(--gift-soft)}
 body[data-theme] .letter-paper #letter-content p{color:var(--gift-ink)}
-body[data-theme] .gift-dialog,body[data-theme] .photo-dialog{background:var(--theme-surface);color:var(--gift-ink)}
+body[data-theme] .gift-dialog,body[data-theme] .photo-dialog,body[data-theme] .cat-surprise-dialog{background:var(--theme-surface);color:var(--gift-ink)}
 body[data-theme] .photo-dialog-layout>img{background:var(--gift-soft)}
 body[data-theme] .round-button,body[data-theme] .album-more,body[data-theme] .album-demo-badge{background:var(--gift-soft);color:var(--gift-ink);border-color:color-mix(in srgb,var(--gift-accent) 30%,transparent);box-shadow:none}
 body[data-theme] .filter{color:var(--theme-muted)}body[data-theme] .filter.active{color:var(--theme-surface)}
-body[data-theme] main .button.primary,body[data-theme] .gift-dialog .button.primary{background:var(--gift-accent);box-shadow:0 5px 0 var(--gift-soft)}
+body[data-theme] main .button.primary,body[data-theme] .gift-dialog .button.primary,body[data-theme] .cat-surprise-dialog .button.primary{background:var(--gift-accent);box-shadow:0 5px 0 var(--gift-soft)}
 body[data-theme] .primary:hover{filter:brightness(.96)}
 body[data-theme] .mini-photo{background:var(--theme-surface);border-color:var(--gift-soft)}
 body[data-theme] .mini-photo span{color:var(--gift-ink)}
@@ -46,7 +32,5 @@ body[data-theme] .mini-photo span{color:var(--gift-ink)}
 body[data-theme=rose] .memory-card{border-radius:10px 10px 3px 3px}
 body[data-theme=rose] .hero-art{border-radius:48% 52% 45% 55%;background:radial-gradient(ellipse,#fbe1ec80,transparent 70%)}
 body[data-theme=rose] .letter-paper{border-radius:4px 26px 4px 4px}
-@media(max-width:650px){.theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:550px){.theme-options{gap:10px}.theme-thumbnail{height:138px}.theme-sample-title{left:8px;top:43px;font-size:22px}.theme-sample-photo{right:8px;width:43px;height:62px;top:48px}.theme-sample-photo::before{left:3px;font-size:22px}.theme-card strong{font-size:12px}.theme-card-description{font-size:10px}.studio-theme-launch{bottom:12px;left:155px;padding:11px 14px;font-size:11px}.theme-sample-nav{font-size:6px;margin:10px}}
+@media(max-width:550px){.studio-theme-launch{bottom:12px;left:155px;padding:11px 14px;font-size:11px}}
 @media(max-width:600px){body[data-theme] .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto;height:auto;min-height:100px;padding-block:16px;gap:12px 8px}body[data-theme] .site-header nav{grid-column:1/-1;grid-row:2;justify-content:center;font-size:10px;gap:24px}body[data-theme] .site-header nav a:last-child{display:block}body[data-theme] .site-header .brand{min-width:0;overflow:hidden;font-size:22px;gap:6px}body[data-theme] .site-header .brand>span{min-width:0;overflow:hidden;text-overflow:ellipsis}body[data-theme] .brand-cat{flex-shrink:0}body[data-theme] .music-header-controls{max-width:138px}}
-@media(prefers-reduced-motion:reduce){.theme-card{transition:none!important}}

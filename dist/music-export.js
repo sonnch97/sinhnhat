@@ -39,7 +39,7 @@
         if (signal.aborted) throw abortError(); const track = tracks[i];
         const extension = /\.(mp3|m4a|aac|wav|ogg|flac|webm)$/i.exec(track.fileName)?.[1].toLowerCase();
         if (!extension) throw Error('Một bài hát có định dạng chưa được hỗ trợ.');
-        const blob = track.blob || await fetchBlob(track.src, signal), name = `assets/music/${track.id}.${extension}`;
+        const blob = track.blob || await fetchBlob(track.src, signal), name = window.BirthdayMusicModel.validPath(track.src) ? track.src : `assets/music/${track.id}.${extension}`;
         entries.push({ name, blob }); bundledTracks.push({ id: track.id, title: track.title, fileName: track.fileName, type: blob.type, size: blob.size, src: name });
         setProgress(55 + (i + 1) / Math.max(1, tracks.length) * 15, `Đang thêm bài hát ${i + 1}/${tracks.length}…`);
       }
@@ -47,6 +47,10 @@
       const content = await window.BirthdayStudio.buildContent(entries, signal);
       entries.push({ name: 'content.js', blob: new Blob(['window.BIRTHDAY = ' + JSON.stringify(content).replace(/</g, '\\u003c') + ';\n'], { type: 'text/javascript' }) });
       config.id = 'gift-' + crypto.randomUUID(); config.tracks = bundledTracks;
+      entries.push({ name: 'assets/music/DANH-SACH-NHAC.txt', blob: new Blob([
+        'THAY NHẠC\n\nChép MP3 mới đè lên đúng tệp, giữ nguyên tên và đường dẫn. Dùng đúng định dạng ghi ở tên tệp.\nTải lại trang, bấm bật nhạc. Xuất ZIP lại để gửi bản đã thay.\n\n' +
+        bundledTracks.map(track => track.src + '\n  ' + track.title).join('\n\n')
+      ], { type: 'text/plain;charset=utf-8' }) });
       const serialized = JSON.stringify(config).replace(/</g, '\\u003c');
       entries.push({ name: 'music-config.js', blob: new Blob(['window.BIRTHDAY_MUSIC = ' + serialized + ';\n'], { type: 'text/javascript' }) });
       entries.push({ name: 'HUONG-DAN.txt', blob: new Blob([`GỬI HÀ M — MÓN QUÀ KÈM NHẠC\n\nGiải nén toàn bộ ZIP, giữ nguyên các thư mục và mở index.html.\nBấm Bật chút nhạc để bắt đầu. Nhạc tự đổi theo từng cảnh/ảnh đã chọn.\nCác file nhạc nằm trong assets/music/ và đã đi cùng website.\n\nCó thể đưa toàn bộ thư mục lên một dịch vụ website tĩnh để gửi đường dẫn.\nMuốn chỉnh và xuất ZIP lần nữa, mở website qua máy chủ HTTP.\nCác file ảnh/nhạc đã thêm được đóng gói trong thư mục này; không cần dữ liệu trình duyệt của người gửi.\n`], { type: 'text/plain;charset=utf-8' }) });

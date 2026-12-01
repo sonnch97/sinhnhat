@@ -14,6 +14,10 @@ for (const theme of ['lavender', 'ocean', 'peach', 'garden', 'vintage', 'midnigh
 }
 assert.equal(m.appearance({ slideSeconds: 999 }).slideSeconds, 60);
 assert.throws(() => m.content({ memories: [{ id: 'a', image: 'https://example.com/x.jpg' }] }), /không hợp lệ/);
+const memories = ['a', 'b'].map(id => ({ id, image: 'assets/memories/' + id + '.jpg' }));
+const oldAlbum = m.content({ memories, photoPair: { first: 'a', second: 'b' } });
+assert.deepEqual(oldAlbum.memories.map(photo => photo.id), ['a', 'b']);
+assert.ok(!Object.hasOwn(oldAlbum, 'photoPair'));
 const meta = JSON.stringify({ version: 2 }), photo = new Blob(['photo']);
 const zip = await BirthdayZip.create([{ name: 'project.json', blob: new Blob([meta]) }, { name: 'assets/memories/a.jpg', blob: photo }]);
 const entries = await m.readZip(zip); assert.equal(await entries.get('project.json').text(), meta); assert.equal(await entries.get('assets/memories/a.jpg').text(), 'photo');

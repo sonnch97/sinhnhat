@@ -1,29 +1,61 @@
 # Gửi Hà M — Một chiếc hộp sinh nhật
 
-Website tĩnh, không cần tài khoản hay đăng nhập để xem. Thiết kế màu hồng, mèo minh họa tự vẽ, album Polaroid, góc mèo hóa trang Zoro, bánh sinh nhật có thể tắt/thắp nến và giai điệu hộp nhạc tự tổng hợp.
+Website tĩnh, không cần tài khoản hay đăng nhập để xem. Thiết kế màu hồng với mèo minh họa, album Polaroid, bất ngờ của Mèo M, bánh sinh nhật có thể tắt/thắp nến và giai điệu hộp nhạc tự tổng hợp.
+
+## Kéo project từ Git sang máy khác
+
+Bản nguồn đã chứa album thật, nội dung đang dùng và nhạc: `dist/content.js`, `dist/assets/memories/`, `dist/music-config.js`, `dist/assets/music/`. Ảnh sticker, bó hoa, mèo, tranh đỉnh núi và phông chữ cũng nằm trong `dist/assets/`. Không cần thư mục ảnh gốc trên Desktop hay các thư mục `qa/`, `Ban-Xuat/` để chạy lại.
+
+Sau khi clone, cài Node.js 20 trở lên rồi chạy `npm ci` và `npm run dev`. Mở `http://127.0.0.1:4178/?edit` để chỉnh sửa. `npm run package` tạo website ZIP và project `.ham` kèm đầy đủ ảnh/nhạc trong `Ban-Xuat/Mon-Qua-Sinh-Nhat.zip` và `Ban-Xuat/Mon-Qua-Sinh-Nhat.ham`.
+
+Chỉnh trong trình duyệt chưa tự ghi vào mã nguồn Git. Để lưu những chỉnh sửa đó vào repo, xuất ZIP hoặc lưu project `.ham`, rồi chạy:
+
+```powershell
+npm run import:gift -- "C:\duong-dan\Mon-Qua-Sinh-Nhat.ham"
+# Hoặc dùng ZIP xuất từ giao diện thay cho .ham.
+git add .
+git commit -m "Update birthday gift content"
+git push
+```
+
+Lệnh nhập chỉ cập nhật nội dung, ảnh và nhạc; giữ mã giao diện trong repo. Các đường dẫn tài nguyên là đường dẫn tương đối, nên dữ liệu đi cùng repo khi clone/pull. `qa/`, `Ban-Xuat/`, `node_modules/` và file `.env` vẫn được Git bỏ qua.
 
 ## Bản 3.4.6
 
 Website và ứng dụng Windows mở trực tiếp vào cảnh **Lời chào**.
 
+## Màn mở quà, đếm ngược, Hành trình và lời nhắn ghi âm
+
+Các phần này được cấu hình trong `dist/gift-extras-config.js`. Khi xuất website ZIP, tệp này được chép nguyên vẹn.
+
+- **Màn mở quà:** người xem thấy hộp quà và nút **Chạm để mở** trước khi vào cảnh Lời chào. Lần chạm này bật nhạc luôn, vì trình duyệt chỉ cho phát nhạc sau khi người xem chạm vào trang. Đặt `opening.lockUntilBirthday: true` nếu muốn chỉ mở được quà từ 0h ngày sinh nhật. Thêm `?nointro` vào địa chỉ để bỏ qua màn này khi chỉnh sửa.
+- **Đếm ngược:** đếm đến 0h ngày sinh nhật (`birthday` trong `content.js`, hiện là 2026-12-04), theo giờ trên máy người xem. Đếm ngược hiện ở màn mở quà và ở cảnh Lời chào. Trong ngày sinh nhật sẽ hiện "Hôm nay là sinh nhật cậu!".
+- **Cảnh 7 · Hành trình** xếp các sticker thành biển dọc con đường kỷ niệm. Dùng thanh năm để nhảy đến mốc hoặc chạm vào biển để mở ảnh gốc và lời nhắn.
+- **Lời nhắn ghi âm:** đặt file vào `dist/assets/voice/loi-nhan.mp3`, hoặc đổi `voice.src` nếu dùng tên hay định dạng khác (ví dụ `.m4a`). Ô nghe nằm dưới chữ ký lá thư. Khi phát, nhạc nền tạm tắt và nghe xong thì bật lại. Nếu chưa có file, người nhận không thấy ô này; khi chạy trên máy của bạn sẽ thấy dòng nhắc thêm file. Sau khi thêm file, chạy `npm run dev` hoặc `node scripts/manifest.mjs` để file được đưa vào bản xuất ZIP.
+- **Cảnh 8 · Những nơi cậu đã đi** mở đầu bằng một lời nhắn ngắn, rồi bày chín tranh theo trình tự hoàng hôn, trời sao và bình minh. Có thể cuộn xem cả bộ hoặc chạm vào từng tranh để xem lớn. Mở thẳng bằng `?nointro#summit`.
+
+## Bản người nhận, bầu trời một ngày và các khoảnh khắc
+
+Bố cục được tối ưu cho iPhone 12 Pro (khoảng 390 × 664 px khi Safari hiện thanh địa chỉ) và vẫn dùng tốt trên máy tính.
+
+- **Bản người nhận:** link đã đăng và website ZIP ẩn các công cụ làm quà ("Tạo món quà", "Giao diện", "Nhạc từng cảnh", "Chọn nhạc cho ảnh này", số ảnh mẫu). Khi chạy trên máy (`npm run dev`) hoặc bản EXE thì công cụ vẫn hiện. Thêm `?view` vào địa chỉ để xem đúng bản người nhận ngay trên máy, ví dụ `http://localhost:4178/?view`. Thêm `?edit` để hiện công cụ trên link đã đăng.
+- **Khung gọn:** trên điện thoại, thanh trên chỉ còn tên và nút nhạc; thanh dưới gồm nút quay lại, tên cảnh, các chấm tiến độ và nút Tiếp.
+- **Bầu trời một ngày:** nền đổi dần qua sáng (Lời chào), chiều (Hộp kỷ niệm), hoàng hôn (Bó hoa), ánh nến (Điều ước), đêm sao (Lá thư, Cái ôm) và bình minh (Hành trình). Ban ngày có cánh hoa bay, ban đêm có sao, cùng vân giấy mờ và vài nét vẽ tay ở góc.
+- **Tắt đèn thổi nến:** vào cảnh Điều ước khi nến còn cháy thì phòng tối dần, chỉ còn ánh nến. Thổi nến xong đèn bật lại và có pháo giấy.
+- **Cái ôm:** bấm "Nhận một cái ôm" thì mèo nhoài lên, hai bàn chân lớn vươn vào từ hai mép màn hình và màn hình ấm lên. Android rung nhẹ. Safari trên iPhone không có API rung, nên quà dùng công tắc ẩn của iOS 18 trở lên để tạo rung; bản iOS cũ hơn chỉ không rung.
+- **Xem ảnh toàn màn hình:** nền là chính bức ảnh làm mờ. Chạm vào ảnh để ẩn hoặc hiện chú thích, vuốt ngang để chuyển ảnh, vuốt xuống để đóng.
+
 ## Cảnh Bó hoa
 
-Cảnh số 3 hiển thị bó hoa và lời chúc sinh nhật. Ảnh WebP và ảnh PNG dự phòng nằm trong `dist/assets/bouquet/` và được đóng gói để xem ngoại tuyến. Có thể chỉnh nhạc và thời lượng trình chiếu riêng của cảnh.
+Cảnh số 3 hiển thị bó hoa và lời chúc sinh nhật trên nền hồng hoàng hôn. Ảnh WebP và ảnh PNG dự phòng nằm trong `dist/assets/bouquet/` và được đóng gói để xem ngoại tuyến. Có thể chỉnh nhạc và thời lượng trình chiếu riêng của cảnh.
 
 ## Bản 3.2 — 5 bí mật và kho báu cuối
 
 Năm cảnh có một bí mật riêng: **nhặt chai thư** ở lời chào, **lật bưu thiếp** trong album, **thổi nến** để thấy ngôi sao, **mở dấu niêm phong** ở cuối lá thư và **nhận một cái ôm**. Tìm đủ 5 mảnh sẽ mở món quà cuối cùng với tên người nhận và những lời chúc lấy từ nội dung bạn đã viết; có thể rút thêm lời chúc hoặc mở lại kho báu. Thanh điều hướng cho biết đã tìm được bao nhiêu bí mật. Tất cả đều dùng được bằng chạm hoặc bàn phím và hoạt động ngoại tuyến trong website ZIP.
 
-Cảnh đầu của theme Zoro được thu gọn trên điện thoại để tranh, nút **Mở quà** và chai thư cùng hiện sớm hơn. Mở project khác sẽ bắt đầu lại cuộc tìm kiếm; chuyển theme vẫn giữ những mảnh đã tìm trong lần xem hiện tại. Trải nghiệm này không thay đổi album, thư và nhạc của món quà.
+Mở project khác sẽ bắt đầu lại cuộc tìm kiếm.
 
 EXE bản 3.2: `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.2.1-Windows-x64.exe`.
-
-## Bản 3.1 — One Piece · Zoro
-
-Vào **Đổi theme → One Piece · Zoro** để mở hải trình chibi: nền biển Grand Line, tàu Sunny, bản đồ hải trình và 3 khoảnh khắc Zoro màu nước. Tranh riêng cho lời chào, bánh sinh nhật, lá thư và cảnh kết; phần kỷ niệm có một góc nhật ký Zoro bên cạnh album của bạn. Ảnh bìa riêng được ưu tiên nếu đã chọn.
-
-Cả 4 tranh đều được tạo riêng bằng ImageGen, đóng gói tại `dist/assets/themes/zoro/`; không cần tải ảnh từ mạng khi sử dụng. Nền và tranh đi theo website ZIP, EXE và theme trong project `.ham`. Đổi sang theme khác khôi phục hình minh họa tương ứng, giữ nguyên ảnh, lời nhắn và nhạc đã chỉnh. Prompt tạo tranh lưu trong `artwork/ZORO-PROMPTS.md`.
-
 
 ## Bản 3.0 — hành trình qua từng cảnh
 
@@ -31,36 +63,36 @@ Bản 3.0 mở món quà như một câu chuyện gồm 5 cảnh; bản hiện t
 
 Thanh điều hướng luôn hiện. Ảnh nhiều và thư dài được cuộn trong cảnh hiện tại, không cuộn lẫn sang cảnh tiếp theo. Phím mũi tên trong trình xem ảnh vẫn dùng để chuyển ảnh; khi mở hộp thoại, điều hướng cảnh được khóa.
 
-**Tự chuyển** bắt đầu từ cảnh đang mở, dùng thời lượng riêng trong **Tạo món quà → Trình chiếu**. Có tạm dừng, tiếp tục và dừng. Mở hộp thoại hoặc ẩn cửa sổ sẽ tạm dừng tự chuyển; bấm tiếp tục khi muốn đi tiếp. Chuyển cảnh thủ công sẽ dừng hành trình tự động. Chuyển cảnh có hiệu ứng theo thiết lập đã chọn và tôn trọng tùy chọn giảm chuyển động.
+**Tự chuyển** bắt đầu từ cảnh đang mở, dùng thời lượng riêng trong **Tạo món quà → Trình chiếu**. Có tạm dừng, tiếp tục và dừng. Mở hộp thoại hoặc ẩn cửa sổ sẽ tạm dừng tự chuyển. Chuyển cảnh thủ công sẽ dừng hành trình tự động.
 
-Nhạc đổi theo cảnh hiện tại; nhạc của từng ảnh/hộp quà vẫn được ưu tiên khi mở. Ba theme, trình chỉnh, project `.ham`, album và xuất ZIP đều dùng với giao diện đi cảnh. Xem trước điện thoại mở đúng cảnh đang chỉnh. Mở project bắt đầu lại ở cảnh lời chào; website ZIP cũng chạy theo cảnh khi mở ngoại tuyến.
+Mỗi cảnh có một hiệu ứng riêng, từ cánh hoa ở Bó hoa đến dải sáng ở Đỉnh núi. Trong **Giao diện**, có thể chuyển sang kiểu trượt hoặc tắt hiệu ứng. Khi thiết bị bật giảm chuyển động, cảnh hiện dần bằng một hiệu ứng mờ ngắn.
+
+Nhạc đổi theo cảnh hiện tại; cảnh 2 giữ một bài xuyên suốt khi xem ảnh, hộp quà có nhạc riêng. Xem trước điện thoại mở đúng cảnh đang chỉnh. Mở project bắt đầu lại ở cảnh lời chào; website ZIP cũng chạy theo cảnh khi mở ngoại tuyến.
 
 
-## Chọn theme
+## Giao diện mèo
 
-Bấm **Đổi theme** ở thanh trên, hoặc vào **Tạo món quà → Giao diện**. Chọn một trong ba theme có hình xem trước.
-
-| Theme | Phong cách |
-| --- | --- |
-| Mặc định | Thiệp lãng mạn, màu hồng, đường cong mềm |
-| One Piece · Zoro | Hải trình chibi màu nước, biển Grand Line, tàu Sunny và Zoro |
-| One Piece · Hồng | Cùng hải trình Zoro với nền hoàng hôn, khung thư và nút màu hồng |
-
-Chọn theme áp dụng nền, trang trí, khung ảnh, kiểu chữ và chuyển ảnh. Bạn vẫn có thể chỉnh riêng phông chữ/chuyển ảnh sau đó. **Xem theme trên toàn trang** đóng trình chỉnh để xem ngay; **Xem trước trên điện thoại** hiển thị đúng theme đang chọn. Theme được giữ trong project `.ham` và gói website ZIP, không thay đổi lời nhắn, ảnh hay nhạc. Project cũ dùng theme đã bỏ sẽ mở bằng theme Mặc định.
+Website dùng giao diện mèo màu hồng. Bấm **Giao diện** ở thanh trên, hoặc vào **Tạo món quà → Giao diện**, để đổi phông chữ, ảnh bìa và kiểu chuyển ảnh. Project `.ham` dùng giao diện cũ sẽ tự chuyển sang giao diện mèo khi mở.
 
 ## Tạo món quà bằng giao diện
 
-Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.4.9-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
+Mở `Ban-Xuat/Windows/Mon-Qua-Sinh-Nhat-3.5.1-Windows-x64.exe` trên Windows 10/11 64-bit. Đây là bản portable, không cần cài Node.js, chạy lệnh hay có mạng. Nhấn **Tạo món quà** ở thanh trên.
 
 1. **Lời nhắn:** đổi tên người nhận, ngày sinh nhật, lời chúc đầu trang, lời mở đầu, tiêu đề thư, các đoạn thư, chữ ký, lời chúc thổi nến và lời nhắn khi nhận cái ôm. Trang cập nhật ngay khi nhập.
 2. **Album:** thêm tối đa 100 ảnh; kéo thả hoặc dùng ↑ ↓ để đổi thứ tự. **Chỉnh** cho phép chọn tỉ lệ cắt, kéo vị trí, thu phóng, xoay 90°, đổi tên, nhóm và chú thích. Ảnh thêm được giảm về tối đa 1920 px; có nút giảm dung lượng toàn album về tối đa 1600 px. Ảnh gốc trên máy không bị sửa; GIF khi xử lý trở thành ảnh tĩnh.
-3. **Giao diện:** ba theme Mặc định, One Piece · Zoro và One Piece · Hồng, bảy lựa chọn phông chữ có mẫu xem trước, ảnh bìa riêng, ba kiểu chuyển ảnh. **Xem trước trên điện thoại** mở khung 390 px với đúng nội dung, theme và album đang chỉnh.
+3. **Giao diện:** bảy lựa chọn phông chữ có mẫu xem trước, ảnh bìa riêng, ba kiểu chuyển ảnh. **Xem trước trên điện thoại** mở khung 390 px với nội dung và album đang chỉnh.
 4. **Trình chiếu:** tự chuyển từng ảnh với thời lượng 2–60 giây hoặc tự đi qua năm đoạn website với thời lượng riêng 2–120 giây. Có tạm dừng, tiếp tục, tiếp và kết thúc; tự tạm dừng khi ẩn cửa sổ. Người nhận cũng có nút **Trình chiếu** ở album.
 5. **Lưu & gửi:** lưu toàn bộ món quà thành project `.ham`, mở lại để chỉnh tiếp hoặc chuyển máy. Project chứa nội dung, ảnh, ảnh bìa, thiết lập và **toàn bộ** thư viện nhạc, kể cả bài chưa dùng. Xuất ZIP chỉ kèm các bài được gắn vào cảnh.
 
 **Lưu project trước khi đóng để giữ mọi chỉnh sửa.** Không có tự động lưu toàn bộ project. Nhạc có bản lưu riêng trong trình duyệt; ảnh và lời nhắn đang chỉnh được giữ đầy đủ trong tệp `.ham`. Bản EXE hỏi lưu khi đóng nếu có thay đổi; bản web nhắc trước khi tải lại hoặc rời trang.
 
 Phím tắt: `Ctrl+S` lưu project, `Ctrl+O` mở project; trong EXE có `Ctrl+E` mở trình chỉnh, `Ctrl+Shift+S` đến phần xuất website. Cửa sổ lưu của EXE cho phép chọn thư mục và tên tệp.
+
+### Hộp nhạc Happy Birthday và nhạc trên iPhone
+
+Thư viện nhạc có sẵn bài **Hộp nhạc Happy Birthday** (giai điệu đã thuộc phạm vi công cộng, tự tổng hợp, không lời). Bài này mặc định gắn vào cảnh Điều ước và nằm ở `dist/assets/music/hop-nhac-happy-birthday.mp3`. Đổi sang bài khác trong **Nhạc từng cảnh** như mọi cảnh khác. Nếu trước đó bạn đã chỉnh nhạc trên máy này, bài vẫn được thêm vào thư viện, và chỉ tự gắn vào Điều ước khi cảnh đó chưa từng được chỉnh.
+
+Safari trên iPhone không cho trang web đổi âm lượng thẻ nhạc. Trên các bản iOS mới, nhạc đi qua bộ trộn âm của trình duyệt nên âm lượng từng cảnh và chuyển nhạc mượt hoạt động như trên máy tính, và nhạc vẫn phát khi iPhone gạt chế độ im lặng. Trên iOS cũ hơn, bài đổi ngay khi chuyển cảnh để hai bài không kêu chồng lên nhau. Thêm `?webaudio` vào địa chỉ để thử cách phát này trên máy tính.
 
 ### Chuyển nhạc và chọn đoạn phát
 
@@ -83,7 +115,7 @@ EXE được tạo trong `Ban-Xuat/Windows/`. Gói website mặc định vẫn t
 4. Chọn bài, chỉnh âm lượng và bật/tắt phát lặp. **Nghe thử cảnh này** giúp kiểm tra ngay. Có thể chọn **Không phát nhạc** cho cảnh cần yên lặng.
 5. Bấm **Xuất website kèm nhạc** để tải ZIP, rồi gửi toàn bộ ZIP cho người nhận.
 
-Nhạc tự chuyển theo đoạn đang xem: lời chào, hộp kỷ niệm, điều ước, lá thư, cái ôm cuối trang; các hộp quà, mèo Zoro và trình xem ảnh cũng có thiết lập riêng. Từng ảnh có thể chọn bài khác. Các cảnh chưa chọn dùng nhạc chung; từng ảnh chưa chọn dùng nhạc của phần xem ảnh. Nếu hai cảnh dùng cùng bài, bài hát tiếp tục phát khi chuyển cảnh.
+Nhạc tự chuyển theo đoạn đang xem. Hộp quà, bất ngờ của Mèo M và trình xem ảnh cũng có thiết lập riêng. Từng ảnh có thể chọn bài khác. Các cảnh chưa chọn dùng nhạc chung; từng ảnh chưa chọn dùng nhạc của phần xem ảnh. Nếu hai cảnh dùng cùng bài, bài hát tiếp tục phát khi chuyển cảnh.
 
 Âm lượng cảnh được nhân với âm lượng chung; âm lượng từng ảnh còn được nhân với mức của phần xem ảnh. Ví dụ chung 50%, cảnh 80% thì âm lượng thực là 40%. Khi bật phát một lần, bài dừng khi hết; phát lặp tiếp tục trong cảnh đó. Nhạc chỉ bắt đầu sau khi bấm bật nhạc hoặc nghe thử, và tạm dừng khi ẩn tab.
 
@@ -131,7 +163,7 @@ Tất cả hình minh họa SVG là tài nguyên tự tạo cho bản nháp, kh�
 
 ## Quyền truy cập
 
-Website công khai tại `https://ha-m-hop-qua-sinh-nhat.sonnch97.chatgpt.site/`: ai có URL hoặc mã QR trong `dist/assets/share-qr.png` đều mở được trên điện thoại có Internet, không cần cài app hay đăng nhập ChatGPT. Nút **Chia sẻ QR** ở đầu trang cho xem mã, sao chép link và tải ảnh QR; nút chỉ hiện khi truy cập đúng website đã đăng, tránh gửi nhầm bản `localhost` hoặc EXE. Trang có `noindex, nofollow` và `robots.txt` để yêu cầu công cụ tìm kiếm không lập chỉ mục; điều này không phải mật khẩu hay cơ chế bảo vệ ảnh. Bản này chưa có ảnh cá nhân.
+Website công khai tại `https://ha-m-hop-qua-sinh-nhat.sonnch97.chatgpt.site/`: ai có URL hoặc mã QR trong `dist/assets/share-qr.png` đều mở được trên điện thoại có Internet, không cần cài app hay đăng nhập ChatGPT. Nút **Chia sẻ QR** ở đầu trang cho xem mã, sao chép link và tải ảnh QR; nút chỉ hiện khi truy cập đúng website đã đăng, tránh gửi nhầm bản `localhost` hoặc EXE. Trang có `noindex, nofollow` và `robots.txt` để yêu cầu công cụ tìm kiếm không lập chỉ mục; điều này không phải mật khẩu hay cơ chế bảo vệ ảnh. Bản nguồn hiện chứa album cá nhân. Đẩy lên Git không tự cập nhật website đã đăng.
 
 QR trỏ tới bản website đang phát hành. Ảnh, lời nhắn hoặc nhạc sửa trong trình duyệt hay EXE vẫn nằm trên máy cho đến khi xuất gói và đăng bản mới; gửi QR không tự tải các chỉnh sửa đó lên. Khi đổi tên miền, sửa `dist/share.json`, chạy `npm run qr:generate`, `node scripts/manifest.mjs`, rồi phát hành lại website.
 
@@ -153,3 +185,11 @@ npm run test:desktop
 `check` kiểm tra cú pháp, quy tắc kế thừa nhạc và cấu trúc ZIP. `test:music` cần cài devDependencies (`npm ci`), Microsoft Edge và FFmpeg; thử nhập MP3/WAV thật, chuyển cảnh/ảnh, âm lượng, phát lặp, lưu sau tải lại, xuất và giải nén ZIP, phát trên trình duyệt sạch và phát ngoại tuyến. Kết quả và ảnh kiểm tra nằm trong `qa/`.
 
 Nguồn website nằm trong `dist/`; manifest Sites trong `.openai/hosting.json`.
+
+## Nhạc demo và xóa ảnh
+
+Nhạc demo có tệp MP3 riêng ở `dist/assets/music/demo/`: `canh/` cho 8 cảnh, `bat-ngo/` cho hộp quà và Mèo M. `00-nhac-chung.mp3` là nhạc nền chung. Cảnh 2 dùng `canh/02-hop-ky-niem.mp3` xuyên suốt khi mở, chuyển và đóng ảnh, không phát lại hay đổi bài theo từng ảnh. Xem `DANH-SACH-NHAC.txt` để tra tên tệp theo cảnh. Các tệp cùng dùng giai điệu hộp nhạc Happy Birthday để nghe thử; mặc định phát lặp, âm lượng chung 35%.
+
+Chép MP3 mới đè lên đúng tên tệp, giữ nguyên đường dẫn rồi tải lại trang. Nếu đã chọn bài khác trong trình chỉnh sửa, chọn lại bài Demo của vị trí đó để dùng tệp đã thay. ZIP xuất từ giao diện giữ các tên tệp nhạc này và kèm danh sách hướng dẫn trong `assets/music/DANH-SACH-NHAC.txt`.
+
+Ở chế độ chỉnh sửa (`?edit`), mở ảnh trong cảnh 2 rồi bấm **Xóa ảnh → Xóa khỏi album**, hoặc vào **Tạo món quà → Album → Xóa**. Ảnh gốc trên máy được giữ nguyên. Bấm **Lưu project .ham** để chỉnh tiếp hoặc **Xuất website kèm nhạc** để giữ album đã bớt ảnh; thao tác xóa trong phiên hiện tại chưa tự sửa tệp website trên ổ đĩa. Người nhận không thấy các nút chỉnh sửa.

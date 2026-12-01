@@ -7,7 +7,8 @@
   const motion = window.BirthdayMotion;
   const openDialog = dialog => motion ? motion.openDialog(dialog) : dialog.showModal();
   const closeDialog = dialog => motion ? motion.closeDialog(dialog) : Promise.resolve(dialog.close());
-  let demoActive = content.demo100 && window.BIRTHDAY_DEMO100?.length === 100;
+  const defaultDemoActive = content.demo100 && window.BIRTHDAY_DEMO100?.length === 100;
+  let demoActive = defaultDemoActive;
   const defaultMemories = demoActive ? window.BIRTHDAY_DEMO100 : content.memories;
   const PAGE_SIZE = 18;
   let displayLimit = PAGE_SIZE;
@@ -24,7 +25,35 @@
   let celebrationFrame;
   let viewerLoadId = 0;
   let pendingFullImage = null;
+  const noteStorageKey = 'birthday-photo-notes:' + JSON.stringify([location.pathname, content.recipient, content.birthday]);
   const visibleMemories = () => memories.filter(item => filter === 'all' || item.category === filter);
+  function readSavedNotes() {
+    try {
+      return new Map(JSON.parse(localStorage.getItem(noteStorageKey) || '[]'));
+    } catch {
+      return new Map();
+    }
+  }
+  function restoreBundledNotes() {
+    if (usingLocalPhotos || document.documentElement.classList.contains('recipient-view')) return;
+    const saved = readSavedNotes();
+    for (const item of memories) {
+      const original = defaultMemories.find(photo => photo.id === item.id);
+      const draft = saved.get(item.id);
+      if (!original || !draft || draft.image !== original.image || draft.base !== original.note || typeof draft.note !== 'string') continue;
+      item.note = draft.note.slice(0, 10000);
+    }
+  }
+  // Ảnh mẫu có số thứ tự ở cuối tên ("… #001"); người xem chỉ cần đọc câu chú thích.
+  const displayTitle = title => String(title ?? '').replace(/\s*#\d{1,4}$/, '');
+  function photoTime(tag) {
+    const date = /(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(tag ?? '').trim());
+    if (!date) return null;
+    const time = document.createElement('time');
+    time.dateTime = `${date[3]}-${date[2]}-${date[1]}`;
+    time.textContent = date[0];
+    return time;
+  }
   function toast(message) {
     const node = $('#toast');
     node.textContent = message;
@@ -50,7 +79,7 @@
     $('#album-end').hidden = remaining > 0 || list.length === 0;
     const labels = demoActive && !usingLocalPhotos
       ? {all:'Tất cả nè',smiles:'Chút dịu dàng',days:'Ngày xinh xắn',cats:'Góc bình yên'}
-      : {all:'Tất cả nè',smiles:'Những nụ cười',days:'Ngày xinh xắn',cats:'Hội mê mèo'};
+      : {all:'Tất cả nè',smiles:'Những nụ cười',days:'Những ngày đáng nhớ',cats:'Góc dễ thương'};
     $$('.filter').forEach(button => {
       const category = button.dataset.filter;
       const count = category === 'all' ? memories.length : memories.filter(item => item.category === category).length;
@@ -72,13 +101,13 @@
       card.type = 'button';
       card.className = 'memory-card';
       card.style.setProperty('--tilt', ['-2deg', '1.5deg', '-1.4deg', '1.8deg', '-1deg', '1.6deg'][index % 6]);
-      card.setAttribute('aria-label', 'Mở ảnh: ' + item.title);
+      card.setAttribute('aria-label', 'Mở ảnh: ' + displayTitle(item.title));
       const img = document.createElement('img');
       card.dataset.memoryId = item.id;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.src = item.thumbnail || item.image;
-      img.alt = item.title;
+      img.alt = displayTitle(item.title);
       img.width = item.thumbWidth || 400;
       img.height = item.thumbHeight || 350;
       img.addEventListener('error', () => {
@@ -88,13 +117,12 @@
           toast('Một ảnh chưa tải được. Mèo M đang giữ chỗ giúp cậu.');
         }
       });
-      const title = document.createElement('span');
-      title.className = 'memory-card-title';
-      title.textContent = item.title;
       const meta = document.createElement('span');
       meta.className = 'memory-card-meta';
-      meta.append(document.createTextNode(item.tag), heartIcon());
-      card.append(img, title, meta);
+      const date = photoTime(item.tag);
+      if (date) meta.append(date);
+      else meta.hidden = true;
+      card.append(img, meta);
       card.addEventListener('click', () => {
         photoIndex = index;
         updatePhoto();
@@ -159,14 +187,17 @@
     cancelPendingImage();
     const image = $('#photo-dialog-image');
     image.src = item.thumbnail || item.image;
-    image.alt = item.title;
+    image.alt = displayTitle(item.title);
     image.decoding = 'async';
     image.setAttribute('aria-busy','false');
     photoLoading.hidden = true;
     photoCredit.hidden = !item.credit;
     if (item.credit) { photoCredit.href = item.credit.url;photoCredit.textContent = `Ảnh mẫu: ${item.credit.author} · Unsplash ↗`; }
-    $('#photo-dialog-title').textContent = item.title;
-    $('#photo-dialog-tag').textContent = item.tag;
+    $('#photo-dialog-title').textContent = displayTitle(item.title);
+    $('#photo-dialog-title').hidden = window.BirthdayStory?.current === 'memories';
+    const date = photoTime(item.tag);
+    $('#photo-dialog-tag').replaceChildren(...(date ? [date] : []));
+    $('#photo-dialog-tag').hidden = !date;
     $('#photo-dialog-note').textContent = item.note;
     $('#photo-counter').textContent = `${photoIndex + 1} / ${list.length}`;
     window.dispatchEvent(new CustomEvent('birthday:photo-change', { detail: { id: item.id, title: item.title } }));
@@ -197,6 +228,7 @@
   $('#prev-photo').addEventListener('click', () => { photoIndex--; updatePhoto(-1); });
   $('#next-photo').addEventListener('click', () => { photoIndex++; updatePhoto(1); });
   $('#photo-dialog').addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.target.closest('textarea,input,[contenteditable=true]') || $('#photo-dialog').classList.contains('is-editing-note')) return;
     if (event.key === 'ArrowLeft') { event.preventDefault(); photoIndex--; updatePhoto(-1); }
     if (event.key === 'ArrowRight') { event.preventDefault(); photoIndex++; updatePhoto(1); }
   });
@@ -210,16 +242,19 @@
   });
   $('#gift-dialog').setAttribute('aria-label', 'Một món quà dành riêng cho Hà M');
   $('#photo-dialog').setAttribute('aria-labelledby', 'photo-dialog-title');
-  $('#zoro-dialog').setAttribute('aria-label', 'Mèo M phiên bản Zoro');
-  $('#open-gift').addEventListener('click', () => openDialog($('#gift-dialog')));
+  // Màn "Chạm để mở" đã là bước mở quà, nên nút ở Lời chào đi thẳng vào album.
+  $('#open-gift').addEventListener('click', () => {
+    if (window.BirthdayStory) window.BirthdayStory.go('memories');
+    else $('#memories').scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
+    celebrate(75);
+  });
   $('#start-journey').addEventListener('click', async () => {
     await closeDialog($('#gift-dialog'));
     if (window.BirthdayStory) window.BirthdayStory.go('memories');
     else $('#memories').scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
     celebrate(75);
   });
-  const showZoro = () => openDialog($('#zoro-dialog'));
-  $('#secret-star').addEventListener('click', showZoro);
+  $('#secret-star').addEventListener('click', () => openDialog($('#secret-cat-dialog')));
   content.letter.forEach(text => {
     const paragraph = document.createElement('p');
     paragraph.textContent = text;
@@ -243,24 +278,26 @@
     memories = files.map((file, index) => {
       const image = URL.createObjectURL(file);
       uploadedUrls.push(image);
-      const original = content.memories[index % content.memories.length];
-      return { ...original, id: `local-${crypto.randomUUID()}`, file, image, thumbnail:image, note: 'Một khoảnh khắc của Hà M, đang chờ bạn viết câu chuyện phía sau. Ảnh này chỉ được xem trên thiết bị trong phiên hiện tại và chưa được tải lên website.' };
+      return { title: 'Ảnh thử ' + (index + 1), tag: 'ảnh trên thiết bị', category: 'days', id: `local-${crypto.randomUUID()}`, file, image, thumbnail:image, note: 'Một khoảnh khắc của Hà M, đang chờ bạn viết câu chuyện phía sau. Ảnh này chỉ được xem trên thiết bị trong phiên hiện tại và chưa được tải lên website.' };
     });
     setFilter('all');
     window.dispatchEvent(new CustomEvent('birthday:album-change', { detail: memories.map(({ id, title }) => ({ id, title })) }));
     $('#album-status').textContent = `Đang thử ${files.length} ảnh trên thiết bị này · Chưa tải lên website.`;
     $('#reset-photos').hidden = false;
+    $('#album-status').hidden = false;
+    $('#album-demo-badge').hidden = false;
     $('#album-demo-badge').textContent = 'Ảnh đang thử trên thiết bị của bạn';
     toast('Ảnh đã vào album. Chỉ bạn thấy trong phiên xem này nhé.');
     event.target.value = '';
   });
   $('#reset-photos').addEventListener('click', () => {
     usingLocalPhotos = false;
+    demoActive = defaultDemoActive;
     memories = defaultMemories.map(item => ({ ...item }));
+    restoreBundledNotes();
     revokeUploads();
     setFilter('all');
-    $('#album-status').textContent = demoActive ? '100 ảnh chụp mẫu, chưa phải ảnh cá nhân của Hà M.' : 'Những hình minh họa đang giữ chỗ cho ảnh của Hà M.';
-    $('#album-demo-badge').textContent = demoActive ? '100 ảnh mẫu · chờ những kỷ niệm của cậu' : 'Một chút minh họa, chờ kỷ niệm của cậu';
+    showBundledAlbumInfo();
     $('#reset-photos').hidden = true;
     window.dispatchEvent(new CustomEvent('birthday:album-change', { detail: memories.map(({ id, title }) => ({ id, title })) }));
   });
@@ -377,6 +414,39 @@
   });
   window.BirthdayAlbum = {
     list() { return memories.map(item => ({ ...item })); },
+    remove(id) {
+      const index = memories.findIndex(item => item.id === id);
+      if (index < 0) return false;
+      const viewerOpen = $('#photo-dialog').open;
+      const remaining = memories.filter(item => item.id !== id);
+      content.demo100 = false;
+      this.replace(remaining);
+      if (viewerOpen && remaining.length) this.show(remaining[Math.min(index, remaining.length - 1)].id);
+      toast('Đã xóa ảnh khỏi album. Lưu project hoặc xuất ZIP để giữ thay đổi.');
+      return true;
+    },
+    restoreBundledNotes,
+    updateNote(id, value) {
+      const item = memories.find(photo => photo.id === id);
+      if (!item || typeof value !== 'string') return null;
+      const note = value.trim().slice(0, 10000);
+      const changed = item.note !== note;
+      item.note = note;
+      if ($('#photo-dialog').open && visibleMemories()[photoIndex]?.id === id) $('#photo-dialog-note').textContent = note;
+      let persisted = false;
+      const original = !usingLocalPhotos && defaultMemories.find(photo => photo.id === id);
+      if (original) {
+        try {
+          const saved = readSavedNotes();
+          if (note === original.note) saved.delete(id);
+          else saved.set(id, { image: original.image, base: original.note, note });
+          localStorage.setItem(noteStorageKey, JSON.stringify([...saved]));
+          persisted = true;
+        } catch { /* The active album can still be exported. */ }
+      }
+      if (changed && !persisted) window.dispatchEvent(new Event('birthday:photo-note-change'));
+      return { persisted };
+    },
     replace(items, { custom = true } = {}) {
       if ($('#photo-dialog').open) $('#photo-dialog').close();
       viewerLoadId++; cancelPendingImage();
@@ -387,6 +457,8 @@
       usingLocalPhotos = custom; demoActive = !custom && !!content.demo100;
       setFilter('all');
       $('#reset-photos').hidden = !custom;
+      $('#album-status').hidden = false;
+      $('#album-demo-badge').hidden = false;
       $('#album-status').textContent = custom ? `${memories.length} kỷ niệm của bạn · Lưu project để chỉnh tiếp.` : 'Album ảnh mẫu';
       $('#album-demo-badge').textContent = custom ? 'Những kỷ niệm dành riêng cho cậu' : 'Album ảnh mẫu';
       window.dispatchEvent(new CustomEvent('birthday:album-change', { detail: memories.map(({ id, title }) => ({ id, title })) }));
@@ -398,7 +470,12 @@
       return memories.map(item => ({ ...item }));
     }
   };
+  function showBundledAlbumInfo() {
+    const status = $('#album-status'), badge = $('#album-demo-badge');
+    status.hidden = badge.hidden = !demoActive;
+    status.textContent = demoActive ? '100 ảnh chụp mẫu, chưa phải ảnh cá nhân của Hà M.' : '';
+    badge.textContent = demoActive ? '100 ảnh mẫu · chờ những kỷ niệm của cậu' : '';
+  }
   renderMemories();
-  $('#album-status').textContent = demoActive ? '100 ảnh chụp mẫu, chưa phải ảnh cá nhân của Hà M.' : 'Những hình minh họa đang giữ chỗ cho ảnh của Hà M.';
-  if (!demoActive) $('#album-demo-badge').textContent = 'Một chút minh họa, chờ kỷ niệm của cậu';
+  showBundledAlbumInfo();
 })();

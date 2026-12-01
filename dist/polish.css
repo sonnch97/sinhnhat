@@ -1,0 +1,95 @@
+/* ---------- Bản người nhận: ẩn công cụ làm quà ---------- */
+.recipient-view :is(.story-tools, #music-settings, #photo-music-settings, .music-now-playing, #album-demo-badge, #album-count, .demo-tools, #share-open) {
+  display: none !important;
+}
+
+/* ---------- Khung gọn hơn trên mọi màn hình ---------- */
+body.story-mode .site-header { min-height: 62px; padding-block: 8px; }
+body.story-mode .story-chapter p { display: none; }
+.story-nav { padding-block: 10px; }
+.story-chapter strong { display: block; }
+
+/* Album: chú thích một dòng; câu đầy đủ đọc trong trình xem ảnh. */
+body.story-mode #memories .memory-card-meta { display: flex; justify-content: center; margin: 8px 2px 0; font: 500 .875rem/1.5 var(--body); letter-spacing: 0; }
+
+/* Lời chào trên laptop (ví dụ 1366 × 768): tiêu đề cân dòng, nút không bị thanh dưới che. */
+body.story-mode .hero h1 { text-wrap: balance; }
+@media (min-width: 651px) and (max-height: 860px) {
+  body.story-mode .hero h1 { font-size: clamp(2.9rem, 5vw, 4.25rem); }
+  body.story-mode .hero .eyebrow { margin-bottom: 10px; }
+  body.story-mode .hero-copy > p { margin-block: 12px 16px; }
+  body.story-mode .hero-note { margin-top: 12px; }
+  body.story-mode .birthday-date { margin-block: 8px 4px; }
+}
+
+/* ---------- Điện thoại, ưu tiên iPhone 12 Pro (390 × 664 khi Safari hiện thanh địa chỉ) ---------- */
+@media (max-width: 650px) {
+  /* Thanh trên một hàng: tên + nút nhạc. */
+  .recipient-view body.story-mode .site-header { display: flex; align-items: center; height: 52px; min-height: 0; padding-block: 0; width: calc(100% - 28px); gap: 10px; }
+  .recipient-view body.story-mode .music-header-controls { margin-left: auto; max-width: none; }
+  body.story-mode .site-header .brand { font-size: 21px; gap: 8px; }
+  body.story-mode .site-header .brand-cat { width: 28px; height: 28px; }
+  body.story-mode .toast, body.story-mode .slideshow-controls { bottom: 84px; }
+
+  /* Thanh dưới: ← | tên cảnh và chấm tiến độ | Tiếp → */
+  .story-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 0; align-items: center; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .story-actions { display: contents; }
+  .story-actions .story-prev { grid-column: 1; grid-row: 1 / 3; justify-self: start; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; font-size: 1.05rem; }
+  .story-actions .story-next { grid-column: 3; grid-row: 1 / 3; min-width: 0; min-height: 44px; padding: 0 18px; border-radius: 22px; font-size: .875rem; }
+  .story-actions .story-auto { grid-column: 2; grid-row: 1; justify-self: end; width: 30px; height: 30px; min-height: 30px; padding: 0; border-radius: 50%; font-size: .75rem; }
+  .story-actions .story-stop { display: none; }
+  .story-nav .story-button-text, .story-nav .story-next-name { display: none; }
+  .story-chapter, .story-nav.is-auto .story-chapter { grid-column: 2; grid-row: 1; max-width: none; min-width: 0; padding: 0 34px; text-align: center; }
+  .story-chapter > span { display: none; }
+  .story-chapter strong, .story-nav.is-auto .story-chapter strong { font-size: 1.125rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .story-steps { display: flex; grid-column: 2; grid-row: 2; justify-content: center; gap: 0; }
+  .story-steps button, .story-steps button.is-visited, .story-steps button[aria-current=step] { position: relative; width: 24px; height: 22px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: 0; color: transparent; }
+  .story-steps button::before { content: ''; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; translate: -50% -50%; border-radius: 4px; background: color-mix(in srgb, var(--chrome-ink, #684751) 24%, transparent); transition: width .3s, background-color .3s; }
+  .story-steps button.is-visited::before { background: color-mix(in srgb, var(--gift-accent) 55%, transparent); }
+  .story-steps button[aria-current=step]::before { width: 17px; background: var(--gift-accent); }
+
+  /* Lời chào: hình mèo ôm hộp quà lên trên, cả cảnh vừa một màn hình. */
+  body.story-mode .hero.story-scene { justify-content: safe center; gap: 2px; padding-block: 6px 14px; }
+  body.story-mode .hero-art { order: -1; zoom: .62; }
+  body.story-mode .hero .eyebrow, body.story-mode .hero-note { display: none; }
+  body.story-mode .hero h1 { font-size: clamp(2.3rem, 10.4vw, 2.85rem); line-height: 1.08; letter-spacing: -1.2px; }
+  body.story-mode .headline-heart { width: 22px; height: 22px; top: -6px; }
+  body.story-mode .hero-copy > p { margin-block: 10px 14px; line-height: 1.6; }
+  body.story-mode .hero-copy:has(.birthday-countdown:not([hidden])) .birthday-date { display: none; }
+  body.story-mode .birthday-countdown { margin: 10px 0 0; font-size: 12.5px; }
+
+  /* Hộp kỷ niệm: tiêu đề gọn, bộ lọc một hàng vuốt ngang, ảnh hiện ngay. */
+  body.story-mode .memories.story-scene { padding-block: 14px 28px; }
+  body.story-mode #memories .section-heading { margin-bottom: 0; }
+  body.story-mode #memories .section-heading > p, body.story-mode #memories .doodle-flower { display: none; }
+  body.story-mode #memories .section-heading h2 { font-size: 2.05rem; }
+  body.story-mode .album-toolbar { margin-block: 8px 12px; gap: 6px; }
+  body.story-mode .album-toolbar .filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding: 2px 18px; }
+  body.story-mode .album-toolbar .filters::-webkit-scrollbar { display: none; }
+  body.story-mode .filter { flex: none; }
+  body.story-mode .album-tip { display: none; }
+  body.story-mode .memory-grid { gap: 20px 14px; padding: 6px 2px 8px; }
+  body.story-mode .memory-card { padding: 7px 7px 9px; }
+  body.story-mode .memory-card::before { width: 46px; height: 15px; top: -8px; }
+  body.story-mode .story-scene .memory-card-title { font: 600 .8125rem/1.35 var(--body); margin: 8px 2px 0; text-align: center; color: var(--gift-ink); }
+  body.story-mode .memory-card-meta { display: none; }
+
+  /* Lá thư: phần mở đầu thu gọn để thư lên sớm hơn. */
+  body.story-mode .letter-section.story-scene { padding-block: 14px 30px; }
+  body.story-mode .letter-intro .section-kicker { margin-bottom: 4px; }
+  body.story-mode .letter-intro h2 { font-size: 2.05rem; }
+  body.story-mode .letter-intro > p { display: none; }
+  body.story-mode .letter-paper { margin-top: 24px; padding: 28px 20px 26px; }
+
+  /* Điều ước và Cái ôm: bớt khoảng trống thừa. */
+  body.story-mode .wish-section.story-scene { padding-block: 16px 28px; }
+  body.story-mode .hug-section.story-scene { padding-block: 12px 22px; }
+}
+@media (max-width: 650px) and (min-height: 760px) {
+  body.story-mode .hero-art { zoom: .74; }
+  body.story-mode .hero-note { display: block; margin-top: 12px; }
+}
+@media (max-width: 380px) {
+  body.story-mode .hero-art { zoom: .56; }
+  .story-actions .story-next { padding-inline: 14px; }
+}

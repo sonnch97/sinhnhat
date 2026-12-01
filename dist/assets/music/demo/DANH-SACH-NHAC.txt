@@ -1,0 +1,43 @@
+THAY NHẠC CHO MÓN QUÀ
+
+Mỗi vị trí bên dưới có một tệp MP3 riêng. Tất cả đang dùng cùng giai điệu hộp nhạc Happy Birthday để nghe thử.
+Chép nhạc MP3 mới đè lên đúng tệp, giữ nguyên tên và thư mục. Hãy dùng tệp MP3 thật, không chỉ đổi đuôi từ định dạng khác.
+Tải lại trang rồi bấm Bật chút nhạc. Nếu trình duyệt giữ bản cũ, nhấn Ctrl+F5.
+Các cảnh đều phát lặp. Cảnh 2 dùng canh/02-hop-ky-niem.mp3 xuyên suốt khi mở, chuyển và đóng ảnh; không đổi nhạc theo từng ảnh.
+Âm lượng, phát lặp và chọn nhạc có thể đổi trong Chọn nhạc.
+Nếu bạn đã gán bài khác trong trình chỉnh sửa thì lựa chọn đó được ưu tiên. Chọn lại bài Demo tương ứng để nghe tệp đã thay.
+Muốn gửi cho người khác: xuất ZIP lại sau khi thay nhạc, hoặc gửi nguyên thư mục website đã thay.
+Nhạc mặc định là bản tổng hợp giai điệu Happy Birthday thuộc phạm vi công cộng.
+
+00-nhac-chung.mp3
+  Nhạc chung (global)
+
+canh/01-loi-chao.mp3
+  Cảnh 1 — Lời chào (hero)
+
+canh/02-hop-ky-niem.mp3
+  Cảnh 2 — Hộp kỷ niệm (memories)
+
+canh/03-bo-hoa.mp3
+  Cảnh 3 — Bó hoa (bouquet)
+
+canh/04-dieu-uoc.mp3
+  Cảnh 4 — Điều ước (wish)
+
+canh/05-la-thu.mp3
+  Cảnh 5 — Lá thư (letter)
+
+canh/06-cai-om.mp3
+  Cảnh 6 — Cái ôm (hug)
+
+canh/07-con-duong.mp3
+  Cảnh 7 — Con đường kỷ niệm (journey)
+
+canh/08-dinh-nui.mp3
+  Cảnh 8 — Đỉnh núi (summit)
+
+bat-ngo/hop-qua.mp3
+  Khi mở hộp quà (gift)
+
+bat-ngo/meo-m.mp3
+  Bất ngờ của Mèo M (zoro)

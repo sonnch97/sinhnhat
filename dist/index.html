@@ -9,32 +9,46 @@
   <title>Gửi Hà M — Một chiếc hộp sinh nhật</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="fonts.css?v=1">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <link rel="stylesheet" href="effects.css?v=4">
-  <link rel="stylesheet" href="album.css?v=3">
+  <link rel="stylesheet" href="album.css?v=4">
+  <link rel="stylesheet" href="album-guest.css?v=2">
   <link rel="stylesheet" href="music.css?v=1">
-  <link rel="stylesheet" href="studio.css?v=4">
-  <link rel="stylesheet" href="themes.css?v=23">
+  <link rel="stylesheet" href="studio.css?v=5">
+  <link rel="stylesheet" href="themes.css?v=24">
   <link rel="stylesheet" href="story.css?v=33">
-  <link rel="stylesheet" href="zoro-theme.css?v=34">
-  <link rel="stylesheet" href="surprises.css?v=36">
+  <link rel="stylesheet" href="story-transition.css?v=1">
+  <link rel="stylesheet" href="surprises.css?v=37">
   <link rel="stylesheet" href="share.css?v=2">
-  <link rel="stylesheet" href="bouquet-scene.css?v=4">
-  <script src="content.js?v=3" defer></script>
-  <script src="demo-photos.js?v=4" defer></script>
-  <script src="effects.js?v=4" defer></script>
-  <script src="app.js?v=4" defer></script>
-  <script src="music-core.js?v=2" defer></script>
-  <script src="music-config.js?v=1" defer></script>
-  <script src="music.js?v=1" defer></script>
+  <link rel="stylesheet" href="bouquet-scene.css?v=8">
+  <link rel="stylesheet" href="gift-extras.css?v=6">
+  <link rel="stylesheet" href="summit.css?v=3">
+  <link rel="stylesheet" href="polish.css?v=2">
+  <link rel="stylesheet" href="day-cycle.css?v=4">
+  <link rel="stylesheet" href="photo-viewer.css?v=3">
+  <link rel="stylesheet" href="cake-secret.css?v=2">
+  <script src="content.js?v=12" defer></script>
+  <script src="effects.js?v=5" defer></script>
+  <script src="app.js?v=13" defer></script>
+  <script src="music-core.js?v=5" defer></script>
+  <script src="music-config.js?v=3" defer></script>
+  <script src="music.js?v=5" defer></script>
   <script src="zip-core.js?v=2" defer></script>
-  <script src="studio-core.js?v=36" defer></script>
-  <script src="studio.js?v=32" defer></script>
-  <script src="story.js?v=32" defer></script>
-  <script src="zoro-theme.js?v=33" defer></script>
-  <script src="surprises.js?v=36" defer></script>
-  <script src="music-export.js?v=1" defer></script>
+  <script src="studio-core.js?v=41" defer></script>
+  <script src="studio.js?v=38" defer></script>
+  <script src="story.js?v=38" defer></script>
+  <script src="summit.js?v=5" defer></script>
+  <script src="surprises.js?v=38" defer></script>
+  <script src="album-guest.js?v=1" defer></script>
+  <script src="bouquet-note.js?v=1" defer></script>
+  <script src="cake-secret.js?v=1" defer></script>
+  <script src="music-export.js?v=2" defer></script>
   <script src="share.js?v=1" defer></script>
+  <script src="polish.js?v=1" defer></script>
+  <script src="gift-extras-config.js?v=5" defer></script>
+  <script src="gift-extras.js?v=8" defer></script>
+  <script src="day-cycle.js?v=2" defer></script>
+  <script src="photo-viewer.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Đến món quà</a>
@@ -54,13 +68,29 @@
     <button class="share-launch" id="share-open" type="button" aria-haspopup="dialog" hidden>▦ Chia sẻ QR</button>
     <button class="sound-button" id="sound-toggle" aria-label="Bật chút nhạc" aria-pressed="false"><svg class="icon"><use href="#i-music"/></svg><span>Bật chút nhạc</span><span class="sound-dot" aria-hidden="true"></span></button>
   </header>
+  <div class="gift-opening" id="gift-opening" role="dialog" aria-modal="true" aria-labelledby="gift-opening-title">
+    <div class="gift-opening-sky" aria-hidden="true"><span>✦</span><span>✧</span><span>♡</span><span>✦</span><span>✧</span><span>♡</span><span>✦</span><span>✧</span></div>
+    <div class="gift-opening-card">
+      <span class="gift-opening-kicker" id="gift-opening-kicker">BƯU PHẨM ĐẶC BIỆT</span>
+      <h2 id="gift-opening-title">Có một món quà đang chờ Hà M</h2>
+      <div class="gift-box" aria-hidden="true">
+        <div class="gift-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="gift-lid"><span class="gift-bow"></span></div>
+        <div class="gift-body"></div>
+        <div class="gift-shadow"></div>
+      </div>
+      <div class="gift-countdown" id="gift-opening-countdown" hidden></div>
+      <button class="gift-opening-button" id="gift-opening-open" type="button">Chạm để mở</button>
+      <p class="gift-opening-note" id="gift-opening-note">nhớ bật âm thanh lên nhé ♪</p>
+    </div>
+  </div>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow"><span class="tiny-star">✦</span> MỘT NGÀY ĐẶC BIỆT, MỘT NGƯỜI ĐẶC BIỆT</div>
         <h1 id="hero-title">Hà M ơi,<br>sinh nhật<br><span>thật vui nhé!</span><svg class="headline-heart" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 47S3 33 6 17C9 3 25 7 28 16 34 2 50 7 50 20c0 13-22 27-22 27Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h1>
         <p>Mình gom những điều bé xíu, dễ thương nhất<br class="desktop-break"> vào đây. Tất cả, chỉ để dành riêng cho cậu.</p>
-        <button class="button primary" id="open-gift"><svg class="icon filled"><use href="#i-heart"/></svg>Mở quà của cậu<svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        <button class="button primary" id="open-gift"><svg class="icon filled"><use href="#i-heart"/></svg>Bắt đầu thôi<svg class="icon arrow"><use href="#i-arrow"/></svg></button>
         <span class="handwritten hero-note">mở nhẹ thôi, có một chiếc mèo đang ngủ ♡</span>
       </div>
       <div class="hero-art">
@@ -78,16 +108,20 @@
     <div class="little-ribbon" aria-hidden="true"><div><span>HAPPY BIRTHDAY, HÀ M</span><span>✿</span><span>HÔM NAY CẬU LÀ NHÂN VẬT CHÍNH</span><span>✿</span><span>HAPPY BIRTHDAY, HÀ M</span><span>✿</span><span>MỘT CHIẾC ÔM DÀNH CHO CẬU</span><span>✿</span></div></div>
     <section class="memories section-pad" id="memories" aria-labelledby="memories-title">
       <div class="wrap">
-        <div class="section-heading"><span class="section-kicker">01 / NHỮNG ĐIỀU MUỐN CẤT LẠI</span><h2 id="memories-title">Một hộp đầy <span class="pink">kỷ niệm.</span></h2><p>Có những khoảnh khắc bé xíu, mà mình muốn giữ thật lâu.</p><span class="doodle-flower" aria-hidden="true">✿</span></div>
-        <div class="album-toolbar"><div class="filters" role="group" aria-label="Lọc album ảnh"><button class="filter active" data-filter="all" aria-pressed="true">Tất cả nè <span>♡</span></button><button class="filter" data-filter="smiles" aria-pressed="false">Những nụ cười</button><button class="filter" data-filter="days" aria-pressed="false">Ngày xinh xắn</button><button class="filter" data-filter="cats" aria-pressed="false">Hội mê mèo</button></div><span class="handwritten album-tip">chạm vào ảnh để đọc nhé ↙</span></div>
-        <div class="album-demo-badge" id="album-demo-badge">100 ảnh mẫu · chờ những kỷ niệm của cậu</div>
+        <div class="section-heading"><span class="section-kicker">NHỮNG ĐIỀU MUỐN CẤT LẠI</span><h2 id="memories-title">Một hộp đầy <span class="pink">kỷ niệm.</span></h2><p>Có những khoảnh khắc bé xíu, mà mình muốn giữ thật lâu.</p><span class="doodle-flower" aria-hidden="true">✿</span></div>
+        <div class="album-toolbar"><div class="filters" role="group" aria-label="Lọc album ảnh"><button class="filter active" data-filter="all" aria-pressed="true">Tất cả nè <span>♡</span></button><button class="filter" data-filter="smiles" aria-pressed="false">Những nụ cười</button><button class="filter" data-filter="days" aria-pressed="false">Những ngày đáng nhớ</button><button class="filter" data-filter="cats" aria-pressed="false">Góc dễ thương</button></div><span class="handwritten album-tip">chạm vào ảnh để đọc nhé ↙</span></div>
+        <div class="album-demo-badge" id="album-demo-badge" hidden></div>
         <p class="album-count" id="album-count" role="status" aria-live="polite"></p>
         <div class="memory-grid" id="memory-grid"></div>
         <div class="album-pagination"><button class="button album-more" id="load-more" hidden><span id="load-more-label">Xem thêm 18 ảnh</span><svg class="icon"><use href="#i-arrow"/></svg></button><span class="handwritten album-end" id="album-end" hidden>Mọi khoảnh khắc đều đã ở đây rồi ♡</span></div>
-        <div class="demo-tools"><span id="album-status">Những hình minh họa đang giữ chỗ cho ảnh của Hà M.</span><button id="try-photos" class="text-button">Thử ảnh kỷ niệm <span aria-hidden="true">↗</span></button><button id="reset-photos" class="text-button" hidden>Về ảnh minh họa</button><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden></div>
+        <div class="demo-tools"><span id="album-status" hidden></span><button id="try-photos" class="text-button">Thử ảnh kỷ niệm <span aria-hidden="true">↗</span></button><button id="reset-photos" class="text-button" hidden>Về album ban đầu</button><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden></div>
       </div>
     </section>
     <section class="bouquet-scene section-pad" id="bouquet" aria-labelledby="bouquet-title">
+      <div class="bouquet-ambient" aria-hidden="true">
+        <span class="bouquet-petal"></span><span class="bouquet-petal"></span><span class="bouquet-petal"></span><span class="bouquet-petal"></span>
+        <span class="bouquet-glint"></span><span class="bouquet-glint"></span>
+      </div>
       <div class="bouquet-scene-inner wrap">
         <picture>
           <source srcset="assets/bouquet/bouquet.webp" type="image/webp">
@@ -101,15 +135,56 @@
     </section>
     <section class="wish-section section-pad" id="wish" aria-labelledby="wish-title"><div class="wish-dots" aria-hidden="true"></div><div class="wrap wish-layout">
       <div class="cake-stage"><span class="handwritten cake-note">mình có làm một chiếc bánh…</span><div class="cake-illustration" id="cake-art"><img src="assets/cat-cake.svg" alt="Bánh sinh nhật màu hồng với khuôn mặt mèo và ba ngọn nến" width="500" height="400" loading="lazy"><div class="flames" aria-hidden="true"><i></i><i></i><i></i></div><span class="cake-sparkle">✧</span></div><span class="cake-caption">không ngọt bằng Hà M đâu, chắc vậy ♡</span></div>
-      <div class="wish-copy"><span class="section-kicker">03 / MỘT ĐIỀU ƯỚC BÉ XÍU</span><h2 id="wish-title">Nhắm mắt lại,<br><span class="pink">ước một điều nhé.</span></h2><p>Điều ước cứ giữ riêng cho mình.<br>Mình chỉ mong mọi điều tốt lành sẽ tìm đến cậu.</p><button class="button primary" id="make-wish"><svg class="icon"><use href="#i-sparkle"/></svg>Mình ước xong rồi</button><p id="wish-message" class="wish-message" aria-live="polite">Nến đã sẵn sàng. Còn Hà M thì sao?</p></div>
+      <div class="wish-copy"><span class="section-kicker">MỘT ĐIỀU ƯỚC BÉ XÍU</span><h2 id="wish-title">Nhắm mắt lại,<br><span class="pink">ước một điều nhé.</span></h2><p>Điều ước cứ giữ riêng cho mình.<br>Mình chỉ mong mọi điều tốt lành sẽ tìm đến cậu.</p><button class="button primary" id="make-wish"><svg class="icon"><use href="#i-sparkle"/></svg>Mình ước xong rồi</button><p id="wish-message" class="wish-message" aria-live="polite">Nến đã sẵn sàng. Còn Hà M thì sao?</p></div>
     </div></section>
-    <section class="letter-section section-pad" id="letter" aria-labelledby="letter-title"><div class="wrap letter-layout"><div class="letter-intro"><span class="section-kicker">04 / CHỈ MUỐN NÓI VỚI CẬU</span><h2>Một vài dòng,<br>từ <span class="pink">thật lòng.</span></h2><p>Có những điều viết ra<br>vẫn dễ hơn nói thành lời.</p><div class="letter-cat"><img src="assets/cat-letter.svg" alt="Chiếc mèo ôm phong thư hồng" width="300" height="270" loading="lazy"><span class="handwritten">gửi người rất quan trọng ♡</span></div></div><article class="letter-paper"><div class="paper-tape" aria-hidden="true"></div><span class="letter-date">MỘT LÁ THƯ DÀNH RIÊNG CHO HÀ M</span><h3 id="letter-title">Chúc mừng sinh nhật, cô gái nhỏ.</h3><div id="letter-content"></div><p class="signature" id="letter-signature"></p><svg class="letter-heart icon"><use href="#i-heart"/></svg></article></div></section>
-    <section class="hug-section wrap" aria-labelledby="hug-title"><span class="hug-paws" aria-hidden="true">🐾</span><h2 id="hug-title">Trước khi đi, nhận một cái ôm nhé?</h2><p id="compliment" aria-live="polite">Có một chiếc mèo đang dang tay chờ cậu.</p><button class="button hug-button" id="send-hug"><svg class="icon filled"><use href="#i-paw"/></svg>Nhận một cái ôm</button><span class="hug-count" id="hug-count" aria-live="polite"></span></section>
+    <section class="letter-section section-pad" id="letter" aria-labelledby="letter-title"><div class="wrap letter-layout"><div class="letter-intro"><span class="section-kicker">CHỈ MUỐN NÓI VỚI CẬU</span><h2>Một vài dòng,<br>từ <span class="pink">thật lòng.</span></h2><p>Có những điều viết ra<br>vẫn dễ hơn nói thành lời.</p><div class="letter-cat"><img src="assets/cat-letter.svg" alt="Chiếc mèo ôm phong thư hồng" width="300" height="270" loading="lazy"><span class="handwritten">gửi người rất quan trọng ♡</span></div></div><article class="letter-paper"><div class="paper-tape" aria-hidden="true"></div><span class="letter-date">MỘT LÁ THƯ DÀNH RIÊNG CHO HÀ M</span><h3 id="letter-title">Chúc mừng sinh nhật, cô gái nhỏ.</h3><div id="letter-content"></div><p class="signature" id="letter-signature"></p><svg class="letter-heart icon"><use href="#i-heart"/></svg></article></div></section>
+    <section class="hug-section wrap" aria-labelledby="hug-title"><span class="hug-paws" aria-hidden="true">🐾</span><div class="hug-cat" aria-hidden="true">
+        <div class="hug-cat-art">
+          <img class="hug-cat-photo" src="assets/cat-hug-original.png" alt="" width="447" height="447" decoding="async">
+        </div>
+      </div>
+      <h2 id="hug-title">Trước khi đi, nhận một cái ôm nhé?</h2><p id="compliment" aria-live="polite">Có một chiếc mèo đang dang tay chờ cậu.</p><button class="button hug-button" id="send-hug"><svg class="icon filled"><use href="#i-paw"/></svg>Nhận một cái ôm</button><span class="hug-count" id="hug-count" aria-live="polite"></span></section>
+    <section class="journey-section section-pad" id="journey" aria-labelledby="journey-title">
+      <div class="wrap journey-wrap">
+        <div class="journey-heading">
+          <span class="section-kicker" id="journey-kicker">HÀNH TRÌNH CỦA CHÚNG MÌNH</span>
+          <h2 id="journey-title">Con đường <span class="pink">kỷ niệm.</span></h2>
+          <p id="journey-intro"></p>
+        </div>
+        <nav class="journey-jumps" id="journey-jumps" aria-label="Nhảy đến mốc thời gian" hidden></nav>
+        <div class="journey-map" id="journey-map"></div>
+        <div class="journey-ending" id="journey-ending">
+          <p class="journey-ending-line" id="journey-ending-line"></p>
+          <span class="handwritten" id="journey-ending-note"></span>
+          <button class="button primary" id="journey-replay" type="button">Về đầu con đường ↑</button>
+        </div>
+      </div>
+    </section>
+    <section class="summit-section" id="summit" aria-labelledby="summit-title" hidden>
+      <div class="summit-album">
+        <div class="summit-intro">
+          <h2 id="summit-title">Những nơi cậu đã đi</h2>
+          <p>Tôi không được cùng cậu đến những nơi tuyệt vời này, nhưng khi nhìn ảnh cậu, tôi đã tưởng tượng mình cũng có mặt ở đó. Hãy cập nhật thật nhiều nhé. Cậu đã đi, nghĩa là tôi cũng đi!</p>
+        </div>
+        <div id="summit-gallery"></div>
+      </div>
+    </section>
   </main>
+  <dialog class="summit-viewer" id="summit-viewer" aria-label="Xem tranh đỉnh núi">
+    <div class="summit-viewer-head">
+      <span id="summit-count" aria-live="polite"></span>
+      <button type="button" id="summit-close" aria-label="Đóng tranh" data-close autofocus><span aria-hidden="true">×</span></button>
+    </div>
+    <img id="summit-art" alt="" width="1536" height="1024">
+    <div class="summit-viewer-foot">
+      <button type="button" id="summit-prev" aria-label="Tranh trước"><span aria-hidden="true">←</span></button>
+      <button type="button" id="summit-next" aria-label="Tranh tiếp theo"><span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
   <footer class="site-footer"><a class="brand" href="#"><svg class="brand-cat"><use href="#i-cat"/></svg><span>gửi Hà M.</span></a><p>Được gói bằng màu hồng, mèo và rất nhiều thương mến.</p><span class="footer-note">một góc nhỏ, luôn dành cho cậu ♡</span></footer>
   <dialog id="gift-dialog" class="gift-dialog"><button class="dialog-close" aria-label="Đóng lời chào" data-close><svg class="icon"><use href="#i-close"/></svg></button><img src="assets/cat-letter.svg" alt="Mèo M mang một lá thư" width="250" height="220"><span class="section-kicker">BƯU PHẨM ĐẶC BIỆT</span><h2>Đúng Hà M rồi, meo!</h2><p>Một chút màu hồng, vài chiếc mèo,<br>và thật nhiều điều dịu dàng đang chờ cậu.</p><button id="start-journey" class="button primary">Mình mở quà nhé <svg class="icon"><use href="#i-arrow"/></svg></button></dialog>
   <dialog id="photo-dialog" class="photo-dialog"><button class="dialog-close" aria-label="Đóng ảnh" data-close><svg class="icon"><use href="#i-close"/></svg></button><div class="photo-dialog-layout"><img id="photo-dialog-image" src="assets/memory-cat.svg" alt="" width="600" height="640"><div class="photo-dialog-copy"><span class="section-kicker" id="photo-dialog-tag"></span><h2 id="photo-dialog-title"></h2><p id="photo-dialog-note"></p><div class="photo-navigation"><button id="prev-photo" class="round-button" aria-label="Ảnh trước">←</button><span id="photo-counter" aria-live="polite"></span><button id="next-photo" class="round-button" aria-label="Ảnh tiếp theo">→</button></div><span class="handwritten">một khoảnh khắc, một điều đáng quý ♡</span></div></div></dialog>
-  <dialog id="zoro-dialog" class="zoro-dialog"><button class="dialog-close" aria-label="Đóng góc Zoro" data-close><svg class="icon"><use href="#i-close"/></svg></button><span class="secret-label">TÌM THẤY BẤT NGỜ RỒI!</span><img src="assets/cat-zoro.svg" alt="Mèo M đeo khăn xanh và mang ba thanh kiếm đồ chơi, hóa trang thành Zoro" width="290" height="290"><h2>Mèo M, phiên bản Zoro.</h2><p>Hôm nay nhận nhiệm vụ đặc biệt:<br>trông quà, giữ bánh, và chúc Hà M thật vui.</p><div class="zoro-message">“Quà đã an toàn. Còn Hà M thì nhớ cười thật nhiều nhé.”</div><button class="button zoro-button" data-close>Rõ rồi, kiếm sĩ mèo! 🐾</button></dialog>
+  <dialog id="secret-cat-dialog" class="cat-surprise-dialog" aria-labelledby="secret-cat-title"><button class="dialog-close" aria-label="Đóng bất ngờ của Mèo M" data-close><svg class="icon"><use href="#i-close"/></svg></button><img src="assets/cat-letter.svg" alt="Mèo M ôm phong thư" width="300" height="270"><h2 id="secret-cat-title">Mèo M trốn ở đây!</h2><p class="cat-surprise-message">Hôm nay cậu cứ vui, mèo giữ quà cho.</p><button class="button primary" data-close>Bắt gặp rồi! ♡</button></dialog>
   <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title"><button class="dialog-close" aria-label="Đóng mã QR" data-close><svg class="icon"><use href="#i-close"/></svg></button><span class="section-kicker">MỘT TẤM VÉ VÀO MÓN QUÀ</span><h2 id="share-title">Quét để mở trên điện thoại ♡</h2><p>Đưa camera điện thoại vào mã này, hoặc gửi đường dẫn cho người nhận.</p><img id="share-qr" src="assets/share-qr.png" alt="Mã QR dẫn tới website sinh nhật" width="360" height="360"><a id="share-url" class="share-url" href="" target="_blank" rel="noopener noreferrer"></a><div class="share-actions"><button id="share-copy" class="button primary" type="button">Sao chép link</button><a id="share-download" class="button share-download" href="assets/share-qr.png" download="Ma-QR-Mon-Qua-Sinh-Nhat.png">Tải mã QR</a></div><p class="share-note">Mã QR mở bản quà đã đăng. Chỉnh sửa trên máy cần đăng lại để mọi người cùng thấy.</p><span id="share-status" class="share-status" role="status" aria-live="polite"></span></dialog>
   <div id="toast" class="toast" role="status"></div><canvas id="confetti" aria-hidden="true"></canvas>
 </body>

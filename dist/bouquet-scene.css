@@ -1,11 +1,119 @@
 #bouquet {
+  /* Hồng hoàng hôn: trời đào nhạt ở trên, hồng đậm dần xuống chân trời. */
+  --bouquet-sky-top: #ffe9dc;
+  --bouquet-sky-mid: #ffcfd3;
+  --bouquet-sky-low: #f4a7bc;
+  --bouquet-horizon: #e48aa8;
+  --bouquet-halo: #fff3d4;
+  --bouquet-mist: #ffc0cf;
+  --bouquet-petal: #ec7f9f;
+  --bouquet-spark: #fffaf0;
   padding: clamp(12px, 2.8dvh, 28px) 16px;
-  color: #fff8f7;
+  color: #5a2a3d;
   text-align: center;
-  background: radial-gradient(ellipse at 50% 40%, #35213c, #1a1b2d 60%, #0c1324);
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 52% 46% at 50% 30%, color-mix(in srgb, var(--bouquet-halo) 85%, transparent), transparent 78%),
+    radial-gradient(ellipse 90% 30% at 50% 104%, color-mix(in srgb, #ffd9b8 55%, transparent), transparent 75%),
+    linear-gradient(180deg, var(--bouquet-sky-top) 0%, var(--bouquet-sky-mid) 42%, var(--bouquet-sky-low) 78%, var(--bouquet-horizon) 100%);
+}
+
+#bouquet:not(.story-scene) {
+  position: relative;
+}
+
+.bouquet-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bouquet-ambient::before,
+.bouquet-ambient::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.bouquet-ambient::before {
+  inset: -8%;
+  background:
+    radial-gradient(ellipse 28% 40% at 12% 30%, color-mix(in srgb, var(--bouquet-mist) 70%, transparent), transparent),
+    radial-gradient(ellipse 29% 42% at 88% 55%, color-mix(in srgb, #ffd6c2 65%, transparent), transparent);
+  animation: bouquet-lantern-light 20s ease-in-out infinite alternate;
+}
+
+.motion-paused .bouquet-ambient::before {
+  animation-play-state: paused;
+}
+
+.bouquet-ambient::after {
+  inset: 0;
+  color: color-mix(in srgb, var(--bouquet-spark) 85%, transparent);
+  background:
+    radial-gradient(circle at 8% 21%, currentColor 1px, transparent 3px),
+    radial-gradient(circle at 22% 33%, currentColor 1px, transparent 3px),
+    radial-gradient(circle at 15% 62%, currentColor 1px, transparent 2.5px),
+    radial-gradient(circle at 27% 78%, currentColor 1px, transparent 3px),
+    radial-gradient(circle at 82% 19%, currentColor 1px, transparent 3px),
+    radial-gradient(circle at 93% 40%, currentColor 1px, transparent 3px),
+    radial-gradient(circle at 80% 58%, currentColor 1px, transparent 2.5px),
+    radial-gradient(circle at 88% 75%, currentColor 1px, transparent 3px);
+}
+
+.bouquet-petal,
+.bouquet-glint {
+  position: absolute;
+  --idle-angle: -28deg;
+  --idle-drift: 14px;
+}
+
+.bouquet-petal {
+  width: clamp(7px, 1vw, 14px);
+  aspect-ratio: 1.4;
+  border-radius: 80% 35% 72% 38%;
+  background: linear-gradient(145deg, var(--bouquet-petal), color-mix(in srgb, var(--bouquet-petal) 16%, transparent));
+  opacity: .35;
+  transform: rotate(var(--idle-angle));
+  animation: bouquet-petal-breeze 17s ease-in-out infinite;
+}
+
+.bouquet-petal:nth-child(1) { inset: 25% auto auto 13%; }
+.bouquet-petal:nth-child(2) { inset: 58% auto auto 24%; animation-delay: -8s; --idle-angle: 18deg; --idle-drift: -10px; }
+.bouquet-petal:nth-child(3) { inset: 30% 15% auto auto; animation-delay: -11s; --idle-angle: 58deg; --idle-drift: -12px; }
+.bouquet-petal:nth-child(4) { inset: 64% 11% auto auto; animation-delay: -4s; --idle-angle: 8deg; }
+
+.bouquet-glint {
+  width: clamp(11px, 1.7vw, 20px);
+  aspect-ratio: 1;
+  background: var(--bouquet-spark);
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  opacity: .38;
+  animation: bouquet-glint 8s ease-in-out infinite;
+}
+
+.bouquet-glint:nth-child(5) { inset: 37% auto auto 18%; }
+.bouquet-glint:nth-child(6) { inset: 47% 19% auto auto; animation-delay: -4s; width: clamp(9px, 1.3vw, 16px); }
+
+@keyframes bouquet-lantern-light {
+  from { transform: translate(-1.5%, 0); opacity: .69; }
+  to { transform: translate(1.5%, -1%); opacity: 1; }
+}
+
+@keyframes bouquet-petal-breeze {
+  0%, 100% { transform: translate(0, 0) rotate(var(--idle-angle)); opacity: .28; }
+  50% { transform: translate(var(--idle-drift), 12px) rotate(calc(var(--idle-angle) + 23deg)); opacity: .58; }
+}
+
+@keyframes bouquet-glint {
+  0%, 100% { transform: scale(.68); opacity: .25; }
+  48% { transform: scale(1); opacity: .63; }
 }
 
 .bouquet-scene-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: safe center;
@@ -20,7 +128,97 @@
   height: auto;
   max-width: 100%;
   max-height: min(48dvh, 29rem);
-  filter: drop-shadow(0 12px 22px #070e1d70);
+  filter: drop-shadow(0 14px 22px #a2486a4d);
+}
+
+.bouquet-note-art {
+  position: relative;
+  max-width: 100%;
+}
+
+.bouquet-note-art picture {
+  display: grid;
+  place-items: center;
+}
+
+.bouquet-note-toggle {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 0;
+  translate: -50% 12%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #edc3c8;
+  border-radius: 7px;
+  background: #fff0ee;
+  color: #783549;
+  box-shadow: 0 4px 12px #b0506e40;
+  font: 650 .8rem/1.2 var(--body, system-ui, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bouquet-note-toggle:hover,
+.bouquet-note-toggle[aria-expanded="true"] {
+  background: #ffe2e6;
+}
+
+.bouquet-note-toggle:focus-visible {
+  outline: 2px solid #8f3a5a;
+  outline-offset: 3px;
+}
+
+.bouquet-note-ribbon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.bouquet-note-ribbon::before,
+.bouquet-note-ribbon::after {
+  content: '';
+  width: 8px;
+  height: 6px;
+  border: 1px solid currentColor;
+}
+
+.bouquet-note-ribbon::before {
+  border-radius: 65% 65% 0 65%;
+  transform: rotate(16deg);
+}
+
+.bouquet-note-ribbon::after {
+  border-radius: 65% 65% 65% 0;
+  transform: rotate(-16deg);
+}
+
+.bouquet-note-paper {
+  max-width: min(100%, 22rem);
+  margin: 3px 0 0;
+  padding: 11px 17px;
+  border: 1px solid #f1d7c5;
+  border-radius: 4px;
+  background: #fff7ec;
+  color: #522d3b;
+  box-shadow: 0 5px 13px #b0506e33;
+  font-size: 1rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.bouquet-note-paper:not([hidden]) {
+  animation: bouquet-note-reveal 240ms ease-out both;
+}
+
+@keyframes bouquet-note-reveal {
+  from { opacity: 0; transform: translateY(-8px) rotate(-2deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouquet-note-paper:not([hidden]) { animation: none; }
 }
 
 .bouquet-wishes h2 {
@@ -29,9 +227,13 @@
   text-wrap: balance;
 }
 
+.bouquet-wishes {
+  text-shadow: 0 1px 14px #fff4ec;
+}
+
 .bouquet-wishes p {
   margin-top: 8px;
-  color: #ffe3ed;
+  color: #7a3f55;
   font-size: clamp(1rem, 2vw, 1.125rem);
   line-height: 1.55;
   text-wrap: balance;
@@ -39,6 +241,19 @@
 
 body[data-story-scene=bouquet] :is(#stardust, #confetti, .tap-sparkle, .mini-heart) {
   visibility: hidden;
+}
+
+@media (max-width: 650px) {
+  .bouquet-petal:nth-child(1) { left: 7%; }
+  .bouquet-petal:nth-child(2) { left: 10%; top: 55%; --idle-drift: -6px; }
+  .bouquet-petal:nth-child(3) { right: 8%; }
+  .bouquet-petal:nth-child(4) { right: 6%; top: 56%; --idle-drift: 5px; }
+  .bouquet-glint:nth-child(5) { left: 9%; top: 15%; }
+  .bouquet-glint:nth-child(6) { right: 8%; top: 41%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouquet-ambient::before, .bouquet-ambient > span { animation: none; }
 }
 
 @media (max-height: 680px) {

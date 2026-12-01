@@ -24,3 +24,7 @@
   .photo-credit { font-size: 8px; }
 }
 @media(max-width:360px) { .filter { font-size: 8px; padding-inline: 7px; } }
+
+/* Show the whole photo in the viewer while the album uses compact thumbnails. */
+.photo-dialog-layout > img { object-fit: contain; }
+.memory-card img { object-position: center 42%; }

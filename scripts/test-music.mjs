@@ -38,8 +38,8 @@ try {
   await page.locator('#music-settings').click();
   await page.locator('#music-fade').fill('0');
   await page.locator('#music-files').setInputFiles([songOne, shortSong]);
-  await page.waitForFunction(() => document.getElementById('music-library-count').textContent === '2' && !document.getElementById('music-track').disabled);
-  const tracks = await page.evaluate(async () => (await BirthdayMusic.exportSnapshot()).config.tracks);
+  await page.waitForFunction(() => document.getElementById('music-library-count').textContent === '3' && !document.getElementById('music-track').disabled);
+  const tracks = await page.evaluate(async () => (await BirthdayMusic.exportSnapshot()).config.tracks.filter(t => !t.src));
   const first = tracks.find(t => t.fileName.endsWith('.mp3')).id, second = tracks.find(t => t.fileName.endsWith('.wav')).id;
   assert.equal(await page.locator('#music-track').inputValue(), first);
   await page.locator('#music-preview').click(); await played(page, first);
@@ -68,7 +68,7 @@ try {
   checks.push('MP3/WAV import, opt-in playback, preview, inherited music, per-section switching, volume, loop, one-shot ending and silent scenes');
 
   await page.evaluate(() => window.BirthdayStory ? BirthdayStory.go('hero',{focus:false}) : window.scrollTo(0,0)); await page.waitForFunction(() => document.body.dataset.musicScene === 'hero');
-  await page.locator('#open-gift').click(); await page.waitForFunction(() => document.body.dataset.musicScene === 'gift' && document.body.dataset.musicTrack === 'builtin');
+  await page.evaluate(() => document.getElementById('gift-dialog').showModal()); await page.waitForFunction(() => document.body.dataset.musicScene === 'gift' && document.body.dataset.musicTrack === 'builtin');
   assert.equal(await page.locator('#scene-audio').evaluate(a => a.paused), true);
   await page.locator('#gift-dialog [data-close]').click(); await page.waitForFunction(() => !document.getElementById('gift-dialog').open);
   await scene(page, '#memories', 'memories'); await page.locator('.memory-card').first().click(); await played(page, second);
@@ -77,11 +77,11 @@ try {
   await page.locator('#next-photo').click(); await played(page, first);
   await page.locator('#photo-dialog [data-close]').click();
   await page.reload(); await ready(page);
-  await page.locator('#music-settings').click(); assert.equal(await page.locator('#music-library-count').textContent(), '2');
+  await page.locator('#music-settings').click(); assert.equal(await page.locator('#music-library-count').textContent(), '3');
   await page.locator('#music-scene').selectOption('wish'); assert.equal(await page.locator('#music-track').inputValue(), second); assert.equal(await page.locator('#music-loop').isChecked(), false);
   await page.locator('#music-files').setInputFiles(badSong);
   await page.waitForFunction(() => document.getElementById('music-notice').textContent.includes('Chưa thêm được'));
-  assert.equal(await page.locator('#music-library-count').textContent(), '2');
+  assert.equal(await page.locator('#music-library-count').textContent(), '3');
   await closeEditor(page);
   checks.push('Gift dialog and individual-photo soundtracks override the section, album navigation restores inheritance, and IndexedDB survives reload; invalid audio is rejected');
 

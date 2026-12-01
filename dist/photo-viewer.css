@@ -1,0 +1,81 @@
+/* ---------- Xem ảnh toàn màn hình ---------- */
+#photo-dialog.photo-viewer {
+  width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; padding: 0;
+  border: 0; border-radius: 0; overflow: hidden; background: #171117; color: #f7eef2; box-shadow: none;
+}
+#photo-dialog.photo-viewer::backdrop { background: #171117; }
+.photo-viewer-backdrop {
+  position: absolute; inset: -48px; z-index: 0; background: #2a1f28 center / cover no-repeat;
+  filter: blur(32px) saturate(1.15) brightness(.5); transform: scale(1.08);
+}
+#photo-dialog .photo-dialog-layout { position: relative; z-index: 1; display: block; height: 100%; }
+/* Ảnh chừa chỗ cho chú thích (chiều cao đo bằng JS); chạm ảnh thì chú thích ẩn và ảnh giãn ra cả màn hình. */
+#photo-dialog .photo-dialog-layout > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; box-sizing: border-box;
+  padding: calc(64px + env(safe-area-inset-top, 0px)) 14px calc(var(--copy-h, 240px) + 6px); object-fit: contain; background: transparent; border-radius: 0;
+  filter: drop-shadow(0 18px 38px #00000070); cursor: pointer; transition: padding .4s cubic-bezier(.2, .8, .2, 1);
+}
+#photo-dialog.is-immersive .photo-dialog-layout > img { padding: calc(64px + env(safe-area-inset-top, 0px)) 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
+#photo-dialog .photo-dialog-copy {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 22px 22px calc(18px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, transparent, #00000080 24%, #000000b3); transition: opacity .3s ease, transform .3s ease;
+}
+#photo-dialog.is-immersive .photo-dialog-copy { opacity: 0; transform: translateY(18px); pointer-events: none; }
+#photo-dialog .photo-dialog-copy .section-kicker { color: #f6bcd1; margin-bottom: 4px; }
+#photo-dialog .photo-dialog-copy h2 { color: #fff; font-size: clamp(1.65rem, 6.6vw, 2.5rem); line-height: 1.2; margin: 0 0 6px; }
+#photo-dialog .photo-dialog-copy > p { color: #eadde3; font-size: .9375rem; line-height: 1.65; }
+#photo-dialog .photo-dialog-copy > .handwritten { display: none; }
+#photo-dialog .photo-navigation { margin: 12px 0 0; gap: 16px; }
+#photo-dialog .photo-navigation > span { color: #f0dfe7; font-size: .8125rem; }
+#photo-dialog .round-button { width: 44px; height: 44px; border: 1px solid #ffffff3d; background: #ffffff1f; color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+#photo-dialog .round-button:hover { background: #ffffff38; }
+#photo-dialog .dialog-close { top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; width: 44px; height: 44px; border: 1px solid #ffffff3d; background: #0000004d; color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); z-index: 3; }
+#photo-dialog :is(.photo-credit, .photo-loading) { color: #d9c5ce; }
+#photo-dialog .slideshow-controls { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; left: 12px; transform: none; }
+
+#photo-dialog-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.photo-note-tools { margin-top: 10px; }
+.photo-note-tools [hidden],
+.photo-note-tools[hidden],
+#photo-dialog.is-editing-note .photo-navigation { display: none; }
+.photo-note-button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #ffffff72;
+  border-radius: 10px;
+  background: #2b1929;
+  color: #fff5fa;
+  font: 600 .875rem/1.35 var(--body, sans-serif);
+  cursor: pointer;
+}
+.photo-note-tools :is(button, textarea):focus-visible { outline: 2px solid #ffd3e5; outline-offset: 2px; }
+#photo-note-status { display: block; margin-top: 4px; color: #f4d6e4; font-size: .8rem; }
+#photo-note-status:empty { display: none; }
+#photo-note-form:not([hidden]) { display: grid; gap: 8px; }
+#photo-note-form label { color: #f4d6e4; font-weight: 600; font-size: .875rem; }
+#photo-note-input {
+  width: 100%;
+  min-height: 72px;
+  max-height: 34dvh;
+  padding: 8px 10px;
+  resize: vertical;
+  border: 1px solid #b78ca4;
+  border-radius: 10px;
+  background: #fff8fb;
+  color: #35232e;
+  font: 400 1rem/1.4 var(--body, sans-serif);
+}
+.photo-note-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+#photo-note-save { background: #994466; }
+#photo-delete, #photo-delete-yes { color: #ffe3e9; border-color: #e49aa9; }
+#photo-delete-confirm { margin: 8px 0; color: #fff0f5; }
+#photo-dialog.is-editing-note .photo-dialog-copy { max-height: 66dvh; }
+
+@media (min-width: 900px) {
+  #photo-dialog .photo-dialog-layout > img { padding: 56px min(440px, 38vw) 56px 56px; }
+  #photo-dialog.is-immersive .photo-dialog-layout > img { padding: 40px 72px; }
+  #photo-dialog .photo-dialog-copy { left: auto; top: 0; width: min(420px, 36vw); max-height: none; display: flex; flex-direction: column; justify-content: center; padding: 72px 48px 48px 8px; background: none; }
+  #photo-dialog.is-immersive .photo-dialog-copy { transform: translateX(18px); }
+  #photo-dialog.is-editing-note .photo-dialog-copy { max-height: none; }
+}

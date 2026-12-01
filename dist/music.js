@@ -1,7 +1,13 @@
 (() => {
   'use strict';
   const model = window.BirthdayMusicModel, $ = selector => document.querySelector(selector);
-  const seed = model.normalize(window.BIRTHDAY_MUSIC);
+  function sceneSoundtracks(settings) {
+    for (const key of Object.keys(settings.scenes)) if (key === 'photo' || key.startsWith('memory:')) delete settings.scenes[key];
+    const used = new Set([settings.global.track, ...Object.values(settings.scenes).map(scene => scene.track)]);
+    settings.tracks = settings.tracks.filter(track => !/^track-demo-(memory-|photo$)/.test(track.id) || used.has(track.id));
+    return settings;
+  }
+  const seed = sceneSoundtracks(model.normalize(window.BIRTHDAY_MUSIC));
   let config = model.normalize(seed), library = new Map(), db, saveQueue = Promise.resolve(), initialized = false, importing = false;
   let activeScene = 'hero', currentPhoto = null, selectedScene = 'global', enabled = false, preview = false;
   let currentId = null, currentContext = null, endedScene = null, playTicket = 0, sceneFrame, noticeTimer;
@@ -10,19 +16,42 @@
   let audio = document.createElement('audio'); audio.id = 'scene-audio'; audio.preload = 'none'; audio.hidden = true; document.body.append(audio);
   const spare = document.createElement('audio'); spare.id = 'scene-audio-tail'; spare.preload = 'none'; spare.hidden = true; document.body.append(spare);
   const players = [audio, spare]; let fadeFrame, currentSignature, playingPlan, synthLoop = true;
+  // iPhone/iPad: Safari không cho trang web đổi âm lượng thẻ <audio> (luôn là 1), nên âm lượng từng cảnh và
+  // chuyển nhạc mượt không có tác dụng. Ở đó nhạc đi qua bộ trộn Web Audio để chỉnh được âm lượng.
+  // Chỉ làm vậy khi Safari có navigator.audioSession (các bản iOS mới), vì phải báo đây là nhạc phát cả khi máy để im lặng.
+  // ?webaudio bật cách phát này trên máy tính để kiểm tra.
+  const volumeLocked = (() => { const probe = document.createElement('audio'); probe.volume = .5; return probe.volume !== .5; })();
+  const mediaRouting = location.protocol !== 'file:' && ((volumeLocked && 'audioSession' in navigator) || new URLSearchParams(location.search).has('webaudio'));
+  const outputs = new Map();
+  function ensureContext() {
+    if (!context) { const AudioContextClass = window.AudioContext || window.webkitAudioContext; if (!AudioContextClass) throw Error('Thiết bị chưa hỗ trợ nhạc hộp nhạc.'); context = new AudioContextClass(); master = context.createGain(); master.gain.value = 0; master.connect(context.destination); }
+    return context;
+  }
+  function outputOf(player) {
+    let gain = outputs.get(player);
+    if (!gain) { ensureContext(); gain = context.createGain(); gain.gain.value = 0; context.createMediaElementSource(player).connect(gain); gain.connect(context.destination); outputs.set(player, gain); }
+    return gain;
+  }
+  const levelOf = player => mediaRouting ? outputOf(player).gain.value : player.volume;
+  function setLevel(player, value) { if (mediaRouting) outputOf(player).gain.value = value; else player.volume = value; }
+  // iOS: nhạc của món quà vẫn phát khi iPhone đang gạt chế độ im lặng.
+  function playbackSession() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch { /* Trình duyệt chưa hỗ trợ. */ } }
   const editor = document.createElement('dialog'); editor.id = 'music-editor'; editor.className = 'music-editor'; editor.setAttribute('aria-labelledby', 'music-editor-title');
-  editor.innerHTML = `<button id="music-close" class="dialog-close" aria-label="Đóng phần nhạc">×</button><span class="section-kicker">MỖI CẢNH, MỘT GIAI ĐIỆU</span><h2 id="music-editor-title">Nhạc cho từng khoảnh khắc.</h2><p class="music-intro">Chọn bài riêng cho mỗi đoạn, hộp quà hoặc từng ảnh. Các cảnh chưa chọn sẽ dùng nhạc chung.</p>
+  editor.innerHTML = `<button id="music-close" class="dialog-close" aria-label="Đóng phần nhạc">×</button><span class="section-kicker">MỖI CẢNH, MỘT GIAI ĐIỆU</span><h2 id="music-editor-title">Nhạc cho từng khoảnh khắc.</h2><p class="music-intro">Chọn bài riêng cho mỗi cảnh hoặc hộp quà. Hộp kỷ niệm phát một bài xuyên suốt khi xem và chuyển ảnh.</p>
     <div class="music-layout"><section class="music-scene-panel" aria-label="Thiết lập nhạc từng cảnh"><label for="music-scene">Bạn muốn chỉnh cảnh nào?<select id="music-scene"></select></label><label for="music-track">Bài hát cho cảnh này<select id="music-track"></select></label><label class="music-file-button" for="music-files">＋ Chọn nhạc từ máy<input id="music-files" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.webm" multiple hidden></label><p class="music-hint">Bài đầu tiên được gắn vào cảnh đang chọn. Các bài khác vào thư viện. Mỗi bài tối đa 50 MB.</p><label for="music-volume"><span id="music-volume-label">Âm lượng chung</span> <output id="music-volume-value">35%</output><input id="music-volume" type="range" min="0" max="100" value="35"></label><p id="music-volume-note" class="music-hint"></p><label class="music-loop-label"><input id="music-loop" type="checkbox" checked> Phát lặp ở cảnh này</label><button id="music-preview" class="button primary" type="button">Nghe thử cảnh này</button><p id="music-scene-summary" class="music-hint"></p></section>
     <section class="music-library-panel" aria-label="Thư viện bài hát"><h3>Những bài hát đã chọn <span id="music-library-count">0</span></h3><div id="music-library" class="music-library"></div><p id="music-storage" class="music-hint" role="status">Đang đọc nhạc đã lưu…</p></section></div>
     <p id="music-notice" class="music-notice" role="status" aria-live="polite"></p><section class="music-export-panel"><div><h3>Gửi cả bản nhạc cùng món quà.</h3><p>Gói ZIP chứa website, nhạc đã gắn và ảnh đang chọn trong album. Người nhận giải nén, mở index.html rồi bấm bật nhạc.</p></div><button id="music-export" class="button primary" type="button">Xuất website kèm nhạc ↓</button><progress id="music-export-progress" max="100" value="0" hidden></progress><span id="music-export-status" role="status"></span><button id="music-export-cancel" class="text-button" type="button" hidden>Hủy đóng gói</button></section>`;
   document.body.append(editor);
+  const folderHint = document.createElement('p'); folderHint.className = 'music-hint';
+  folderHint.textContent = 'Nhạc demo nằm trong assets/music/demo/canh/ cho từng cảnh. Hộp kỷ niệm dùng 02-hop-ky-niem.mp3. Chép MP3 mới đè đúng tên tệp rồi tải lại trang. Xem DANH-SACH-NHAC.txt trong thư mục demo/.';
+  $('.music-intro').after(folderHint);
   const trimControls = document.createElement('div'); trimControls.className = 'music-trim'; trimControls.innerHTML = '<label>Bắt đầu từ (giây)<input id="music-start" type="number" min="0" max="86400" step="0.1" value="0"></label><label>Kết thúc ở (giây)<input id="music-end" type="number" min="0" max="86400" step="0.1" placeholder="Hết bài"></label>';
   $('#music-preview').before(trimControls);
   const fadeControls = document.createElement('label'); fadeControls.className = 'music-fade'; fadeControls.innerHTML = 'Chuyển nhạc mượt giữa các cảnh <output id="music-fade-value"></output><input id="music-fade" type="range" min="0" max="5" step="0.1"><span class="music-hint">0 giây: đổi ngay · tối đa 5 giây. Điểm bắt đầu/kết thúc áp dụng cho bài hát từ máy.</span>'; $('.music-library-panel').append(fadeControls);
   const settingsButton = document.createElement('button'); settingsButton.id = 'music-settings'; settingsButton.className = 'music-settings-button'; settingsButton.textContent = 'Nhạc từng cảnh'; settingsButton.setAttribute('aria-haspopup', 'dialog');
   const controls = document.createElement('div'); controls.className = 'music-header-controls'; $('#sound-toggle').before(controls); controls.append($('#sound-toggle'), settingsButton);
   const nowPlaying = document.createElement('p'); nowPlaying.id = 'music-now-playing'; nowPlaying.className = 'music-now-playing'; nowPlaying.setAttribute('aria-live', 'polite'); controls.append(nowPlaying);
-  const photoSettings = document.createElement('button'); photoSettings.id = 'photo-music-settings'; photoSettings.className = 'text-button'; photoSettings.textContent = 'Chọn nhạc cho ảnh này ♫'; $('.photo-dialog-copy').append(photoSettings);
+  const photoSettings = document.createElement('button'); photoSettings.id = 'photo-music-settings'; photoSettings.className = 'text-button'; photoSettings.textContent = 'Nhạc cho cảnh này ♫'; $('.photo-dialog-copy').append(photoSettings);
   let photoOptions = albumPhotos();
   function albumPhotos() { return (window.BIRTHDAY.demo100 && window.BIRTHDAY_DEMO100?.length ? window.BIRTHDAY_DEMO100 : window.BIRTHDAY.memories).map(p => ({ id: p.id, title: p.title })); }
   function sceneName(key) { return key === 'global' ? 'Nhạc chung cho website' : model.SCENES.find(([id]) => id === key)?.[1] || photoOptions.find(p => 'memory:' + p.id === key)?.title || 'Nhạc riêng cho ảnh'; }
@@ -56,9 +85,7 @@
   function renderSceneOptions() {
     const fragment = document.createDocumentFragment(); fragment.append(new Option('Nhạc chung cho website', 'global'));
     const sections = document.createElement('optgroup'); sections.label = 'Các đoạn và hộp quà';
-    for (const [id, title] of model.SCENES) sections.append(new Option(title, id)); fragment.append(sections);
-    const photos = document.createElement('optgroup'); photos.label = 'Nhạc riêng cho từng ảnh';
-    for (const photo of photoOptions) photos.append(new Option(photo.title, 'memory:' + photo.id)); fragment.append(photos);
+    for (const [id, title] of model.SCENES) if (id !== 'photo') sections.append(new Option(title, id)); fragment.append(sections);
     $('#music-scene').replaceChildren(fragment);
     if (![...$('#music-scene').options].some(option => option.value === selectedScene)) selectedScene = 'global';
     $('#music-scene').value = selectedScene;
@@ -72,7 +99,7 @@
     $('#music-track').replaceChildren(...options); $('#music-track').value = selection.track;
     $('#music-volume').value = selection.volume; $('#music-volume-value').textContent = selection.volume + '%';
     $('#music-volume-label').textContent = selectedScene === 'global' ? 'Âm lượng chung' : 'Âm lượng riêng của cảnh';
-    $('#music-volume-note').textContent = selectedScene === 'global' ? 'Áp dụng làm mức âm lượng chung cho mọi cảnh.' : 'Mức này được nhân với âm lượng chung. Nhạc riêng từng ảnh còn theo mức của phần xem ảnh.';
+    $('#music-volume-note').textContent = selectedScene === 'global' ? 'Áp dụng làm mức âm lượng chung cho mọi cảnh.' : 'Mức này được nhân với âm lượng chung.';
     $('#music-loop').checked = model.resolve(config, selectedScene).loop;
     $('#music-preview').textContent = preview ? 'Dừng nghe thử' : 'Nghe thử cảnh này';
     const plan = model.resolve(config, selectedScene);
@@ -98,7 +125,7 @@
     persist(); renderEditor(); apply();
   }
   function trackUrl(track) { if (!track.url) track.url = track.blob ? URL.createObjectURL(track.blob) : new URL(track.src, document.baseURI).href; return track.url; }
-  function stopSynth() { clearInterval(timer); clearTimeout(tailTimer); timer = null; if (context?.state === 'running') context.suspend().catch(() => {}); }
+  function stopSynth() { clearInterval(timer); clearTimeout(tailTimer); timer = null; if (context?.state === 'running' && !mediaRouting) context.suspend().catch(() => {}); }
   function tone(note, duration, gainValue) {
     if (!note || context?.state !== 'running') return;
     const oscillator = context.createOscillator(), gain = context.createGain(), time = context.currentTime;
@@ -112,14 +139,15 @@
     nowPlaying.textContent = label || (preview ? 'Đang nghe thử: ' : '') + sceneName(plan.scene) + ' · ' + (running ? library.get(plan.id)?.title || 'hộp nhạc' : enabled && plan.id === 'off' ? 'không nhạc' : 'nhạc đang tắt');
     document.body.dataset.musicScene = activeScene; document.body.dataset.musicTrack = plan.id; document.body.dataset.musicEnabled = String(enabled);
   }
-  function halt() { cancelAnimationFrame(fadeFrame); for (const player of players) player.pause(); stopSynth(); }
+  function halt() { cancelAnimationFrame(fadeFrame); for (const player of players) player.pause(); stopSynth(); if (mediaRouting && !enabled && !preview && context?.state === 'running') context.suspend().catch(() => {}); }
   function fadeTo(plan, changed) {
     cancelAnimationFrame(fadeFrame);
-    const from = players.map(p => p.paused ? 0 : p.volume), fromSynth = context?.state === 'running' ? master.gain.value : 0;
-    const duration = changed ? config.crossfade * 1000 : 0, start = performance.now();
+    const from = players.map(p => p.paused ? 0 : levelOf(p)), fromSynth = context?.state === 'running' ? master.gain.value : 0;
+    // Không chỉnh được âm lượng thì chuyển bài ngay, tránh hai bài cùng kêu to một lúc.
+    const duration = changed && !(volumeLocked && !mediaRouting) ? config.crossfade * 1000 : 0, start = performance.now();
     const frame = now => {
       const fraction = duration ? Math.min(1, (now - start) / duration) : 1;
-      players.forEach((player, i) => { const target = plan.id !== 'builtin' && player === audio ? plan.volume : 0; player.volume = Math.max(0, Math.min(1, from[i] + (target - from[i]) * fraction)); if (fraction === 1 && target === 0) player.pause(); });
+      players.forEach((player, i) => { const target = plan.id !== 'builtin' && player === audio ? plan.volume : 0; setLevel(player, Math.max(0, Math.min(1, from[i] + (target - from[i]) * fraction))); if (fraction === 1 && target === 0) player.pause(); });
       if (master) master.gain.setValueAtTime(fromSynth + ((plan.id === 'builtin' ? plan.volume : 0) - fromSynth) * fraction, context.currentTime);
       if (fraction < 1) fadeFrame = requestAnimationFrame(frame);
       else if (plan.id !== 'builtin') stopSynth();
@@ -131,10 +159,11 @@
     const ticket = ++playTicket, key = preview ? selectedScene : activeScene, plan = model.resolve(config, key), priorContext = currentContext;
     playingPlan = plan; updatePlayer(plan);
     if ((!enabled && !preview) || document.hidden || plan.id === 'off' || plan.volume === 0) { halt(); return; }
+    playbackSession();
     const signature = plan.id + ':' + plan.start + ':' + plan.end, changed = currentSignature !== signature;
     try {
       if (plan.id === 'builtin') {
-        if (!context) { const AudioContextClass = window.AudioContext || window.webkitAudioContext; if (!AudioContextClass) throw Error('Thiết bị chưa hỗ trợ nhạc hộp nhạc.'); context = new AudioContextClass(); master = context.createGain(); master.gain.value = 0; master.connect(context.destination); }
+        ensureContext();
         if (currentId !== 'builtin' || (endedScene && endedScene !== key)) { step = 0; endedScene = null; }
         currentId = 'builtin'; currentSignature = signature; currentContext = key; synthLoop = plan.loop;
         if (endedScene === key && !plan.loop) { updatePlayer(plan, 'Bài nhạc của cảnh đã phát hết.'); return; }
@@ -151,7 +180,7 @@
         const track = library.get(plan.id); if (!track) throw Error('Bài hát chưa có trên thiết bị này.');
         if (changed) {
           const previous = audio; audio = players.find(p => p !== previous); audio.pause();
-          previous.id = 'scene-audio-tail'; audio.id = 'scene-audio'; audio.src = trackUrl(track); audio.volume = 0; audio.currentTime = plan.start; endedScene = null;
+          previous.id = 'scene-audio-tail'; audio.id = 'scene-audio'; audio.src = trackUrl(track); setLevel(audio, 0); audio.currentTime = plan.start; endedScene = null;
           const loading = audio;
           loading.onloadedmetadata = () => { if (loading !== audio) return; if (plan.start >= loading.duration) { halt(); notify('Điểm bắt đầu vượt thời lượng bài hát. Hãy chọn mốc nhỏ hơn.'); } };
         }
@@ -159,6 +188,8 @@
         audio.loop = plan.loop && !plan.end && !plan.start;
         if (endedScene === key && !plan.loop) { updatePlayer(plan, 'Bài hát của cảnh đã phát hết.'); return; }
         if ((audio.ended || endedScene) && (priorContext !== key || plan.loop)) { audio.currentTime = plan.start; endedScene = null; }
+        // Bộ trộn phải được bật ngay trong lần chạm của người xem.
+        if (mediaRouting) { outputOf(audio); context.resume().catch(() => {}); }
         await audio.play(); if (ticket !== playTicket) return;
         if (Number.isFinite(audio.duration) && plan.start >= audio.duration) throw Error('Điểm bắt đầu vượt thời lượng bài hát.');
         fadeTo(plan, changed);
@@ -190,10 +221,10 @@
   }
   function detectScene() {
     if (editor.open) return;
-    const dialogs = [['gift', '#gift-dialog'], ['zoro', '#zoro-dialog'], ['photo', '#photo-dialog']];
+    const dialogs = [['gift', '#gift-dialog'], ['zoro', '#secret-cat-dialog'], ['photo', '#photo-dialog']];
     const open = dialogs.find(([, selector]) => $(selector).open);
     let next;
-    if (open) next = open[0] === 'photo' && currentPhoto ? 'memory:' + currentPhoto.id : open[0];
+    if (open) next = open[0] === 'photo' ? window.BirthdayStory?.current || 'memories' : open[0];
     else if (window.BirthdayStory) next = window.BirthdayStory.current;
     else {
       const sections = [['hero', '.hero'], ['memories', '#memories'], ['bouquet', '#bouquet'], ['wish', '#wish'], ['letter', '#letter'], ['hug', '.hug-section']], anchor = Math.min(innerHeight * .38, 260);
@@ -206,12 +237,12 @@
   function scheduleScene() { cancelAnimationFrame(sceneFrame); sceneFrame = requestAnimationFrame(detectScene); }
   window.addEventListener('scroll', scheduleScene, { passive: true }); window.addEventListener('resize', scheduleScene);
   window.addEventListener('birthday:scene-change', scheduleScene);
-  const observer = new MutationObserver(scheduleScene); for (const selector of ['#gift-dialog', '#zoro-dialog', '#photo-dialog']) { observer.observe($(selector), { attributes: true, attributeFilter: ['open'] }); $(selector).addEventListener('close', scheduleScene); }
+  const observer = new MutationObserver(scheduleScene); for (const selector of ['#gift-dialog', '#secret-cat-dialog', '#photo-dialog']) { observer.observe($(selector), { attributes: true, attributeFilter: ['open'] }); $(selector).addEventListener('close', scheduleScene); }
   window.addEventListener('birthday:photo-change', event => { currentPhoto = event.detail; scheduleScene(); });
   window.addEventListener('birthday:album-change', event => { photoOptions = event.detail.map(({ id, title }) => ({ id, title })); const ids = new Set(photoOptions.map(p => 'memory:' + p.id)); let changed = false; for (const key of Object.keys(config.scenes)) if (key.startsWith('memory:') && !ids.has(key)) { delete config.scenes[key]; changed = true; } if (changed) persist(); renderSceneOptions(); renderEditor(); });
   function openEditor(key = selectedScene) { if (model.validKey(key) || key === 'global') selectedScene = key; renderSceneOptions(); renderEditor(); window.BirthdayMotion ? window.BirthdayMotion.openDialog(editor) : editor.showModal(); }
   function closeEditor() { if (editor.dataset.exporting === 'true') { window.dispatchEvent(new Event('birthday:cancel-export')); return; } window.BirthdayMotion ? window.BirthdayMotion.closeDialog(editor) : editor.close(); }
-  settingsButton.onclick = () => openEditor(); photoSettings.onclick = () => openEditor(currentPhoto ? 'memory:' + currentPhoto.id : 'photo');
+  settingsButton.onclick = () => openEditor(); photoSettings.onclick = () => openEditor(window.BirthdayStory?.current || 'memories');
   $('#music-close').onclick = closeEditor; editor.addEventListener('cancel', event => { event.preventDefault(); closeEditor(); });
   editor.addEventListener('close', () => { preview = false; renderEditor(); detectScene(); apply(); });
   $('#sound-toggle').addEventListener('click', () => { enabled = !enabled; preview = false; if (enabled) { if (currentId === 'builtin' && step >= melody.length) step = 0; if (endedScene && currentId !== 'builtin') audio.currentTime = model.resolve(config, activeScene).start; endedScene = null; } apply(); });
@@ -265,16 +296,33 @@
     await persist({ removed: [id] }); renderEditor(); notify('Đã bỏ bài hát khỏi thư viện; cảnh liên quan quay về nhạc chung.');
   }
   document.addEventListener('visibilitychange', () => apply());
+  // iOS có thể tạm dừng bộ trộn khi chuyển ứng dụng; lần chạm kế tiếp sẽ bật lại.
+  document.addEventListener('pointerdown', () => { if (context && context.state !== 'running' && (enabled || preview) && (mediaRouting || currentId === 'builtin')) context.resume().catch(() => {}); }, true);
   window.addEventListener('pagehide', halt);
   window.addEventListener('pageshow', () => apply());
+  // Bài có sẵn của bản cập nhật được thêm vào thư viện đã lưu một lần; cảnh chưa từng chỉnh thì dùng luôn.
+  // Đánh dấu đã thêm để nếu người dùng xoá bài thì không bị thêm lại.
+  const offeredKey = 'ha-m-default-tracks';
+  function offeredDefaults() { try { return new Set(JSON.parse(localStorage.getItem(offeredKey) || '[]')); } catch { return new Set(); } }
+  function markDefaultsOffered() { try { const offered = offeredDefaults(); for (const track of seed.tracks) if (track.src) offered.add(track.id); localStorage.setItem(offeredKey, JSON.stringify([...offered])); } catch { /* Không lưu được thì lần sau kiểm tra lại. */ } }
+  function mergeDefaults() {
+    const offered = offeredDefaults(); let added = false;
+    for (const track of seed.tracks) {
+      if (!track.src || offered.has(track.id) || config.tracks.some(item => item.id === track.id)) continue;
+      config.tracks.push({ ...track }); added = true;
+      if (track.id === 'track-demo-global' && config.global.track === 'builtin') config.global.track = track.id;
+      for (const [key, scene] of Object.entries(seed.scenes)) if (scene.track === track.id && !config.scenes[key]) config.scenes[key] = { ...scene };
+    }
+    return added;
+  }
   const ready = (async () => {
     try {
       db = await openDatabase(); db.onversionchange = () => { db.close(); db = null; };
       const tx = db.transaction(['tracks', 'settings'], 'readonly');
       const [stored, files] = await Promise.all([resultOf(tx.objectStore('settings').get('current')), resultOf(tx.objectStore('tracks').getAll())]);
-      config = model.normalize(stored || seed); const blobs = new Map(files.map(f => [f.id, f.blob]));
+      config = sceneSoundtracks(model.normalize(stored || seed)); const merged = stored ? mergeDefaults() : false; markDefaultsOffered(); const blobs = new Map(files.map(f => [f.id, f.blob]));
       for (const track of config.tracks) if (track.src || blobs.has(track.id)) library.set(track.id, { ...track, ...(blobs.has(track.id) ? { blob: blobs.get(track.id) } : {}) });
-      syncMetadata(); config = model.normalize(config); $('#music-storage').textContent = 'Nhạc được lưu trên trình duyệt này. Xuất ZIP để gửi sang máy khác.';
+      syncMetadata(); config = model.normalize(config); if (merged) persist(); $('#music-storage').textContent = 'Nhạc được lưu trên trình duyệt này. Xuất ZIP để gửi sang máy khác.';
     } catch { for (const track of seed.tracks) library.set(track.id, { ...track }); $('#music-storage').textContent = 'Chỉ giữ nhạc trong phiên này; xuất ZIP để giữ lựa chọn của bạn.'; }
     initialized = true; renderSceneOptions(); renderEditor(); detectScene(); apply(); document.body.dataset.musicReady = 'true';
   })();
@@ -284,7 +332,7 @@
       await ready; await saveQueue;
       halt(); enabled = false; preview = false; currentId = currentSignature = currentContext = endedScene = null;
       const removed = [...library.keys()]; for (const track of library.values()) if (track.url?.startsWith('blob:')) URL.revokeObjectURL(track.url);
-      config = model.normalize(snapshot.config); library = new Map(snapshot.tracks.map(t => [t.id, { ...t }]));
+      config = sceneSoundtracks(model.normalize(snapshot.config)); library = new Map(snapshot.tracks.filter(t => config.tracks.some(track => track.id === t.id)).map(t => [t.id, { ...t }]));
       await persist({ added: [...library.values()].filter(t => t.blob), removed }); renderSceneOptions(); renderEditor(); apply();
     },
     async exportSnapshot({ all = false } = {}) {

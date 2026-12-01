@@ -1,0 +1,53 @@
+.album-guest {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 9%;
+  inset-block-end: calc(100% - 1px);
+  inline-size: clamp(3rem, 14vw, 4.5rem);
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.album-guest-art {
+  position: absolute;
+  inset-inline-start: -30%;
+  inset-block-start: -13%;
+  inline-size: 160%;
+  aspect-ratio: 450 / 490;
+  background: url('assets/cat-gift.svg') center top / contain no-repeat;
+  transform-origin: center 42%;
+  animation: album-guest-peek 2.3s ease-in-out both;
+}
+
+.album-guest-art::before,
+.album-guest-art::after {
+  position: absolute;
+  content: '';
+  inset-block-start: 31.7%;
+  inline-size: 7%;
+  block-size: 4.3%;
+  border-radius: 40%;
+  background: radial-gradient(ellipse 20% 42% at center, #71575c 96%, transparent) #fffaf0;
+  animation: album-guest-blink 2.3s linear both;
+}
+
+.album-guest-art::before { inset-inline-start: 36.8%; }
+.album-guest-art::after { inset-inline-start: 54.2%; }
+
+@keyframes album-guest-peek {
+  0%, 100% { transform: translateY(50%) rotate(-6deg); }
+  24%, 79% { transform: translateY(0) rotate(3deg); }
+  55%, 62% { transform: translateY(2%) rotate(0); }
+}
+
+@keyframes album-guest-blink {
+  0%, 53%, 61%, 100% { opacity: 1; }
+  54%, 60% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-guest-art,
+  .album-guest-art::before,
+  .album-guest-art::after { animation: none; }
+}

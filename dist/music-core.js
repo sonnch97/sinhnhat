@@ -1,6 +1,7 @@
 ((root) => {
   'use strict';
-  const SCENES = [['hero', 'Lời chào đầu trang'], ['memories', 'Hộp kỷ niệm'], ['bouquet', 'Bó hoa'], ['wish', 'Bánh sinh nhật & điều ước'], ['letter', 'Lá thư'], ['hug', 'Cái ôm cuối trang'], ['gift', 'Hộp quà mở đầu'], ['zoro', 'Bất ngờ mèo Zoro'], ['photo', 'Xem ảnh lớn — nhạc chung cho ảnh']];
+  // Keep the historical zoro key so previously assigned music follows the cat surprise.
+  const SCENES = [['hero', 'Lời chào đầu trang'], ['memories', 'Hộp kỷ niệm'], ['bouquet', 'Bó hoa'], ['wish', 'Bánh sinh nhật & điều ước'], ['letter', 'Lá thư'], ['hug', 'Cái ôm cuối trang'], ['journey', 'Hành trình 4 năm'], ['summit', 'Đỉnh núi'], ['gift', 'Hộp quà mở đầu'], ['zoro', 'Bất ngờ của Mèo M'], ['photo', 'Xem ảnh lớn — nhạc chung cho ảnh']];
   const number = (n, fallback) => Number.isFinite(Number(n)) ? Math.min(100, Math.max(0, Number(n))) : fallback;
   const validKey = key => SCENES.some(([id]) => id === key) || /^memory:[a-zA-Z0-9_-]{1,100}$/.test(key);
   const validPath = path => typeof path === 'string' && path.startsWith('assets/music/') && !path.includes('..') && !/[\\:#?]/.test(path);

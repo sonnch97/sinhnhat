@@ -28,8 +28,6 @@
 .surprise-final-quote>span{font:700 9px 'Segoe UI',sans-serif;letter-spacing:1.3px;color:var(--gift-accent)}
 .surprise-final-quote p{font:20px/1.5 var(--gift-heading);margin-top:7px}
 .surprise-final-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-body:is([data-theme=zoro],[data-theme=zoro-pink]) .surprise-postcard{background:var(--voyage-panel,#fffdf3f4)}
-body:is([data-theme=zoro],[data-theme=zoro-pink]) .surprise-dialog{background:var(--voyage-paper,#fffdf3)}
 @keyframes surprise-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes surprise-wink{50%{transform:scale(1.08);opacity:.7}}
 @media(max-width:650px){.surprise-bottle{right:0;bottom:10%;padding:8px 11px;font-size:10px}.surprise-postcard{margin-block:16px;padding:15px;gap:10px}.surprise-postcard h3{font-size:19px}.surprise-postcard .surprise-reveal{font-size:17px}.surprise-stamp{width:42px;height:42px;font-size:21px}.surprise-small-button{width:100%}.surprise-star{margin:17px auto 0;text-align:left}.surprise-fold p{font-size:17px}.surprise-dialog{padding:27px 20px}.surprise-final-dialog>img{width:125px;height:125px}.surprise-final-quote p{font-size:18px}.surprise-final-actions>*{width:100%}}

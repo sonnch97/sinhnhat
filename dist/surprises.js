@@ -15,7 +15,7 @@
 
   const postcard = make('aside', 'surprise-postcard'); postcard.id = 'surprise-postcard';
   postcard.innerHTML = '<span class="surprise-stamp" aria-hidden="true">✦</span><div><span class="surprise-kicker">MỘT BƯU THIẾP BỊ BỎ QUÊN</span><h3>Có gì phía sau tấm thiệp?</h3><p>Chỉ người tò mò mới đọc được dòng chữ bé xíu.</p></div><button id="surprise-memories" class="surprise-small-button" type="button">Lật bưu thiếp ↗</button><p id="surprise-postcard-reveal" class="surprise-reveal" hidden>Hãy cười thật nhiều nhé! ♡</p>';
-  $('.zoro-moments').after(postcard);
+  $('#memories .section-heading').after(postcard);
   $('#surprise-memories').onclick = () => { discover('memories'); postcard.classList.add('is-open'); $('#surprise-postcard-reveal').hidden = false; $('#surprise-memories').textContent = 'Đã tìm thấy ♡'; };
 
   const star = make('div', 'surprise-star'); star.id = 'surprise-wish'; star.hidden = true;
@@ -36,8 +36,7 @@
   const finalDialog = make('dialog', 'surprise-dialog surprise-final-dialog'); finalDialog.id = 'surprise-final-dialog'; finalDialog.setAttribute('aria-labelledby', 'surprise-final-title');
   finalDialog.innerHTML = '<button class="surprise-close" type="button" aria-label="Đóng kho báu">×</button><img id="surprise-final-art" src="assets/cat-gift.svg" alt="Món quà bí mật" width="190" height="190"><h2 id="surprise-final-title">Cậu tìm thấy kho báu rồi!</h2><p id="surprise-final-message"></p><div class="surprise-final-quote"><span>✦ MỘT LỜI CHÚC RIÊNG</span><p id="surprise-final-wish"></p></div><div class="surprise-final-actions"><button id="surprise-another-wish" class="surprise-small-button" type="button">Rút thêm lời chúc ✦</button><button class="surprise-continue" type="button">Mang theo niềm vui này ♡</button></div>';
   document.body.append(finalDialog);
-  let wishIndex = 0, finalOpened = false, finalTimer;
-  function updateArt() { $('#surprise-final-art').src = window.BirthdayStudioModel.isOnePiece(document.body.dataset.theme) ? 'assets/themes/zoro/zoro-gift.png' : 'assets/cat-gift.svg'; }
+  let wishIndex = 0, finalOpened = false, pendingFinal = false;
   function nextWish() {
     const wishes = [...window.BIRTHDAY.wishes, ...window.BIRTHDAY.compliments].filter(Boolean);
     const wish = wishes.length ? wishes[wishIndex++ % wishes.length] : 'Mong mỗi ngày của cậu đều có một điều đáng yêu.';
@@ -45,13 +44,12 @@
   }
   function finale() {
     if (found.size !== ids.length) return;
-    updateArt(); const name = window.BIRTHDAY.recipient || 'cậu';
+    const name = window.BIRTHDAY.recipient || 'cậu';
     $('#surprise-final-message').textContent = `Sau mọi cảnh, kho báu là nụ cười của ${name}. Mong chặng đường phía trước có thật nhiều ngày bình yên, những người để thương và điều đẹp đẽ để nhớ.`;
     nextWish(); finalOpened = true; open(finalDialog);
   }
   treasureButton.onclick = finale;
   $('#surprise-another-wish').onclick = nextWish;
-  window.addEventListener('birthday:theme-change', updateArt);
 
   function refresh() {
     for (const id of ids) $(`#surprise-${id}`)?.setAttribute('data-found', String(found.has(id)));
@@ -59,11 +57,18 @@
   }
   function discover(id) { if (found.has(id)) return false; found.add(id); refresh(); return true; }
   window.addEventListener('birthday:hug-sent', () => {
-    const fresh = discover('hug');
-    if (fresh && found.size === ids.length) { clearTimeout(finalTimer); finalTimer = setTimeout(() => { if (window.BirthdayStory.current === 'hug' && !document.querySelector('dialog[open]')) finale(); }, 750); }
+    if (discover('hug') && found.size === ids.length) pendingFinal = true;
+  });
+  window.addEventListener('birthday:hug-settled', () => {
+    if (!pendingFinal) return;
+    pendingFinal = false;
+    if (!finalOpened && window.BirthdayStory.current === 'hug' && !document.querySelector('dialog[open]')) finale();
+  });
+  window.addEventListener('birthday:scene-change', event => {
+    if (event.detail?.id !== 'hug') pendingFinal = false;
   });
   window.addEventListener('birthday:project-loaded', () => {
-    clearTimeout(finalTimer); finalDialog.close(); bottleDialog.close(); found.clear(); wishIndex = 0; finalOpened = false;
+    finalDialog.close(); bottleDialog.close(); found.clear(); wishIndex = 0; finalOpened = pendingFinal = false;
     postcard.classList.remove('is-open'); $('#surprise-postcard-reveal').hidden = true; $('#surprise-memories').textContent = 'Lật bưu thiếp ↗';
     star.hidden = true; star.classList.remove('is-open'); $('#surprise-letter-reveal').hidden = true; $('#surprise-letter').setAttribute('aria-expanded', 'false'); $('#surprise-letter').innerHTML = '<span aria-hidden="true">✉</span> Chạm vào dấu niêm phong';
     refresh();
@@ -73,5 +78,5 @@
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   }
   window.BirthdaySurprises = { get found() { return [...found]; }, get finalOpened() { return finalOpened; } };
-  updateArt(); refresh();
+  refresh();
 })();

@@ -28,8 +28,17 @@ Không cần cài đặt, Node.js, chạy lệnh hoặc kết nối mạng.
 Chỉ cần EXE để dùng app hoặc chép sang máy khác.
 Nếu bản cũ đang mở, đóng bản cũ trước khi mở EXE mới.
 
+MỞ QUÀ
+Món quà bắt đầu bằng màn Chạm để mở, có đếm ngược đến 0h ngày sinh nhật.
+Lần chạm đó bật nhạc luôn. Website ZIP và link đã đăng là bản dành cho người nhận:
+các nút làm quà được ẩn. Muốn xem đúng bản đó, mở Tạo món quà > Giao diện >
+Xem trước trên điện thoại, hoặc mở website ZIP đã xuất.
+
 ĐI QUA CÁC CẢNH
-Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm.
+Lời chào → Hộp kỷ niệm → Bó hoa → Một điều ước → Lá thư → Một cái ôm → Hành trình.
+Nền đổi theo một ngày: sáng, chiều, hoàng hôn, ánh nến, đêm sao rồi bình minh.
+Cảnh Điều ước tắt đèn khi nến cháy; cảnh Hành trình nối ảnh thành con đường 4 năm.
+Chạm ảnh trong album để xem toàn màn hình; vuốt ngang đổi ảnh, vuốt xuống để đóng.
 Cảnh Bó hoa hiển thị ảnh bó hoa và lời chúc sinh nhật.
 Bấm Tiếp / Quay lại, phím ← →, chọn số cảnh hoặc vuốt ngang trên điện thoại.
 Chỉ một cảnh hiển thị; album nhiều ảnh và thư dài cuộn bên trong cảnh đó.
@@ -42,7 +51,7 @@ dấu niêm phong và cái ôm. Tìm đủ để mở kho báu cuối với lờ
 1. TẠO MÓN QUÀ: nút ở thanh trên.
    Lời nhắn: tên, ngày sinh nhật, lời mở đầu, lá thư, chữ ký và lời chúc.
    Album: thêm ảnh, kéo thả/↑↓ sắp xếp, Chỉnh để cắt/xoay/chú thích.
-   Giao diện: theme Mặc định, One Piece · Zoro và One Piece · Hồng, phông chữ, ảnh bìa, xem trước điện thoại.
+   Giao diện: kiểu mèo mặc định, phông chữ, chuyển ảnh, ảnh bìa, xem trước điện thoại.
    Trình chiếu: thời lượng từng ảnh/cảnh, tự chuyển và tạm dừng/tiếp tục.
 2. NHẠC TỪNG CẢNH: chọn bài cho từng đoạn, hộp quà và từng ảnh.
    Chỉnh âm lượng, phát lặp, điểm bắt đầu/kết thúc và chuyển nhạc mượt 0–5 giây.
@@ -56,16 +65,11 @@ dấu niêm phong và cái ôm. Tìm đủ để mở kho báu cuối với lờ
 Ctrl+E: chỉnh món quà. Ctrl+O: mở project. Ctrl+S: lưu project.
 Ctrl+Shift+S: đến phần xuất website.
 
-ĐỔI THEME
-Bấm Đổi theme ở thanh trên, hoặc Tạo món quà > Giao diện.
-Mặc định: thiệp hồng lãng mạn.
-One Piece · Zoro: biển Grand Line, tàu Sunny, ba khoảnh khắc Zoro chibi màu nước.
-One Piece · Hồng: hải trình Zoro với nền và khung viền hồng.
-Tranh có sẵn trong EXE và ZIP, xem được ngoại tuyến; ảnh bìa riêng vẫn được ưu tiên.
-Chọn thẻ để áp dụng nền, kiểu chữ, khung ảnh và chuyển ảnh theo theme.
-Có thể chỉnh riêng phông chữ/chuyển ảnh sau khi chọn theme.
-Theme được giữ khi lưu project và xuất website.
-Project dùng theme đã bỏ sẽ mở bằng theme Mặc định.
+GIAO DIỆN
+Bấm Giao diện ở thanh trên hoặc mở Tạo món quà > Giao diện.
+Giao diện mèo mặc định có nền hồng và tranh mèo đi cùng EXE và ZIP.
+Phông chữ, chuyển ảnh và ảnh bìa được giữ khi lưu project và xuất website.
+Project cũ mở với giao diện mèo, giữ các thiết lập đã lưu.
 
 Album tối đa 100 ảnh; mỗi ảnh đầu vào tối đa 20 MB, tự thu về 1920 px.
 Ảnh gốc trên máy không bị sửa. GIF khi xử lý chuyển thành ảnh tĩnh.

@@ -1,0 +1,139 @@
+/* Album cảnh đỉnh núi */
+.summit-section,
+body.story-mode .summit-section.story-scene {
+  padding: clamp(20px, 4dvh, 36px) 16px 30px;
+  background: radial-gradient(ellipse at center top, #f5d9cd 0, #fcf1f3 42rem, #fcf1f3 100%);
+}
+.summit-section[hidden],
+body.story-mode .summit-section.story-scene[hidden] { display: none; }
+.summit-album { width: min(100%, 1000px); margin-inline: auto; }
+.summit-intro { margin: 0 auto clamp(18px, 4vw, 30px); text-align: center; }
+.summit-intro h2 {
+  margin: 0;
+  color: #62404c;
+  font: 700 clamp(2.25rem, 6vw, 3.55rem)/1.12 var(--gift-heading, var(--hand, cursive));
+}
+.summit-intro p {
+  max-width: 55ch;
+  margin: 11px auto 0;
+  color: #745360;
+  font-size: clamp(.86rem, 2.6vw, 1rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.summit-open:focus-visible { outline: 2px solid #a13d63; outline-offset: 3px; }
+.summit-chapter {
+  --chapter-panel: #fff1e9;
+  --chapter-line: #e9bcaa;
+  margin: 0 0 18px;
+  padding: clamp(10px, 2.5vw, 20px);
+  border: 1px solid var(--chapter-line);
+  border-radius: 18px;
+  background: var(--chapter-panel);
+  box-shadow: 0 6px 22px #6a415112;
+}
+.summit-chapter[data-summit-mood=night] {
+  --chapter-panel: #29243f;
+  --chapter-line: #4b4562;
+}
+.summit-chapter[data-summit-mood=dawn] {
+  --chapter-panel: #fff3d8;
+  --chapter-line: #ead0a4;
+}
+.summit-chapter[data-summit-mood=night] .summit-open:focus-visible { outline-color: #ffdfeb; }
+.summit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 14px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.summit-card { min-width: 0; }
+.summit-open {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--chapter-line);
+  border-radius: 11px;
+  background: var(--chapter-panel);
+  cursor: zoom-in;
+}
+.summit-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: var(--chapter-panel);
+}
+@media (hover: hover) {
+  .summit-open:hover { box-shadow: 0 3px 9px #512e3940; }
+}
+.summit-viewer {
+  width: min(100vw - 24px, 960px, max(360px, 110dvh));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #625065;
+  border-radius: 15px;
+  background: #171321;
+  color: #fff3ea;
+  box-shadow: 0 22px 76px #100a20ad;
+}
+.summit-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.summit-viewer::backdrop { background: #120e19b8; backdrop-filter: blur(4px); }
+.summit-viewer-head,
+.summit-viewer-foot { display: grid; align-items: center; gap: 8px; padding: 7px 10px; background: #211a2c; }
+.summit-viewer-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  grid-template-columns: 1fr auto;
+}
+.summit-viewer-foot {
+  position: sticky;
+  bottom: 0;
+  grid-template-columns: 1fr 1fr;
+}
+.summit-viewer-foot #summit-prev { justify-self: start; }
+.summit-viewer-foot #summit-next { justify-self: end; }
+.summit-viewer-head span { color: #e2cbd9; font-size: .76rem; font-weight: 600; }
+.summit-viewer #summit-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: max(65px, calc(100dvh - 144px));
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #110e19;
+  touch-action: pan-y;
+}
+.summit-viewer button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px 7px;
+  border: 1px solid #8b738a;
+  border-radius: 10px;
+  background: #3b2c45;
+  color: #fff6ef;
+  font: 650 1.1rem/1.1 var(--body, sans-serif);
+  cursor: pointer;
+}
+.summit-viewer button:focus-visible { outline: 2px solid #ffccdf; outline-offset: 1px; }
+.summit-viewer button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 650px) {
+  .summit-section, body.story-mode .summit-section.story-scene { padding-inline: 12px; }
+  .summit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summit-card:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summit-section,
+  body.story-mode .summit-section.story-scene { scroll-behavior: auto; }
+}
